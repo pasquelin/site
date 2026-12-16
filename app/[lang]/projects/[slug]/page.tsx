@@ -10,6 +10,7 @@ import {
   InspectorSection,
   InspectorTags,
 } from '@/components/ui/Inspector'
+import { ShotGallery } from '@/components/ui/ShotGallery'
 import { SourceSection } from '@/components/ui/SourceSection'
 import { PROJECTS, projectBySlug } from '@/content/projects'
 import { LANGS } from '@/content/site'
@@ -80,6 +81,9 @@ export default async function ProjectPage({
     >
       <div className="space-y-8">
         <Answer>{project.lead[lang]}</Answer>
+        {project.shots?.length ? (
+          <ShotGallery slug={project.slug} shots={project.shots} lang={lang} label={project.name} />
+        ) : null}
         <SourceSection
           signature={project.fn}
           docTitle={`${project.name} · ${project.tagline[lang]}`}
