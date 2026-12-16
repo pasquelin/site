@@ -1,8 +1,14 @@
 import type { I18n, I18nList, Metric } from './types'
 
 export const AI_TITLE: I18n = {
-  fr: "Travailler avec l'IA",
-  en: 'Working with AI',
+  fr: 'IA : agents, MCP et modèles locaux',
+  en: 'AI: agents, MCP and local models',
+}
+
+/** La balise <title> de la page IA : les mots qu'un client tape, nom en suffixe. */
+export const AI_SEO_TITLE: I18n = {
+  fr: 'Freelance IA : agents, MCP, LLM locaux et fine-tuning LoRA',
+  en: 'AI freelance: agents, MCP, local LLMs and LoRA fine-tuning',
 }
 
 export const AI_ANSWER: I18n = {

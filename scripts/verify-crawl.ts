@@ -8,6 +8,7 @@
  */
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { AI_TOPICS } from '../content/ai-topics.ts'
 import { EXPERIENCE } from '../content/experience.ts'
 import { PROJECTS } from '../content/projects.ts'
 import { ANSWER } from '../content/profile.ts'
@@ -40,6 +41,10 @@ function checksFor(lang: Lang): Check[] {
     ...PROJECTS.map((p) => ({
       path: `${lang}/projects/${p.slug}`,
       needles: [p.answer[lang].slice(0, 60), p.body[lang][0].slice(0, 60)],
+    })),
+    ...AI_TOPICS.map((t) => ({
+      path: `${lang}/ai/${t.slug}`,
+      needles: [t.answer[lang].slice(0, 60), t.sections[0].paragraphs[lang][0].slice(0, 60), t.faq[0].a[lang].slice(0, 60)],
     })),
   ]
 }

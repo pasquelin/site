@@ -9,8 +9,8 @@ import { track } from '@/lib/analytics'
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
 
 const GROUP_LABEL = {
-  fr: { section: 'Sections', experience: 'Parcours', project: 'Projets' },
-  en: { section: 'Sections', experience: 'Experience', project: 'Projects' },
+  fr: { section: 'Sections', experience: 'Parcours', project: 'Projets', ai: 'IA' },
+  en: { section: 'Sections', experience: 'Experience', project: 'Projects', ai: 'AI' },
 } as const
 
 export function CommandPalette({ catalog }: { catalog: readonly CatalogItem[] }) {

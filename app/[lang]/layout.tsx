@@ -9,7 +9,7 @@ import { LANGS, PERSON, SITE_URL } from '@/content/site'
 import type { Lang } from '@/content/types'
 import { buildCatalog } from '@/lib/catalog'
 import { isLang } from '@/lib/i18n'
-import { faqLd, personLd } from '@/lib/jsonld'
+import { personLd } from '@/lib/jsonld'
 
 /* Chrome and code. Plex Mono has a warmth that the usual editor faces lack. */
 const mono = IBM_Plex_Mono({
@@ -115,10 +115,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           type="application/ld+json"
           // The identity graph. Static, so crawlers that never run JS still read it.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd(lang)) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd(lang)) }}
         />
       </body>
     </html>

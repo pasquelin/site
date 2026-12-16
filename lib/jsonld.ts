@@ -2,6 +2,7 @@ import { EXPERIENCE } from '@/content/experience'
 import { PROJECTS } from '@/content/projects'
 import { ANSWER, AWARDS, EDUCATION, HEADLINE, KNOWS_ABOUT } from '@/content/profile'
 import { AVAILABILITY, COMPANIES, PERSON, RATES, SHOW_PHONE, SHOW_RATES, SITE_URL, SOCIALS } from '@/content/site'
+import type { AiTopic } from '@/content/ai-topics'
 import type { Experience, Lang, Project } from '@/content/types'
 import { LASTMOD } from './lastmod'
 import { abs } from './seo'
@@ -164,9 +165,10 @@ export function breadcrumbLd(lang: Lang, trail: readonly { name: string; path: s
 /**
  * FAQ blocks are disproportionately represented in what language models
  * quote, so the questions here are the ones a recruiter actually asks.
+ * L'accueil les affiche et les balise ; aucune autre page ne les déclare.
  */
-export function faqLd(lang: Lang) {
-  const qa =
+export function homeFaq(lang: Lang): readonly { q: string; a: string }[] {
+  return (
     lang === 'fr'
       ? [
           {
@@ -188,6 +190,10 @@ export function faqLd(lang: Lang) {
           {
             q: 'Sur quelles technologies travaille Alban Pasquelin ?',
             a: `Principalement ${KNOWS_ABOUT.slice(0, 8).join(', ')}. Il construit des produits complets seul, du moteur temps réel jusqu'à l'interface.`,
+          },
+          {
+            q: 'Quelle est l’expertise d’Alban Pasquelin en intelligence artificielle ?',
+            a: 'Il rend des logiciels pilotables par des agents IA (310 actions MCP dans AI Desktop Studio, environ 600 en MCP et WebMCP dans Trillion3D Editor, un moteur Rust conçu pour MCP et UTCP), intègre des LLM locaux avec Ollama et llama.cpp, évalue les agents sur un banc reproductible en machines virtuelles, et spécialise des modèles Qwen par fine-tuning LoRA avec MLX sur Apple Silicon.',
           },
           {
             q: 'Quels projets Alban Pasquelin a-t-il construits ?',
@@ -217,6 +223,10 @@ export function faqLd(lang: Lang) {
             a: `Mainly ${KNOWS_ABOUT.slice(0, 8).join(', ')}. He builds whole products solo, from the real-time engine up to the interface.`,
           },
           {
+            q: 'What is Alban Pasquelin’s expertise in artificial intelligence?',
+            a: 'He makes software drivable by AI agents (310 MCP actions in AI Desktop Studio, about 600 over MCP and WebMCP in Trillion3D Editor, a Rust engine designed around MCP and UTCP), integrates local LLMs with Ollama and llama.cpp, evaluates agents on a reproducible bench in virtual machines, and specialises Qwen models with LoRA fine-tuning using MLX on Apple Silicon.',
+          },
+          {
             q: 'What has Alban Pasquelin built?',
             a: PROJECTS.map((p) => `${p.name}: ${p.tagline.en}`).join(' · '),
           },
@@ -225,7 +235,14 @@ export function faqLd(lang: Lang) {
             a: `${EXPERIENCE.map((e) => e.company).join(', ')}, plus Molotov TV, Arte, Ardian, Equidia, Peugeot and Leroy Merlin.`,
           },
         ]
+  )
+}
 
+/**
+ * Une FAQ n'est balisée que là où elle est lue : Google exige que chaque
+ * question et sa réponse soient visibles sur la page qui les déclare.
+ */
+export function faqPageLd(lang: Lang, qa: readonly { q: string; a: string }[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -235,5 +252,26 @@ export function faqLd(lang: Lang) {
       name: item.q,
       acceptedAnswer: { '@type': 'Answer', text: item.a },
     })),
+  }
+}
+
+export function aiTopicLd(topic: AiTopic, lang: Lang) {
+  const path = `ai/${topic.slug}`
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: topic.title[lang],
+    description: topic.description[lang],
+    abstract: topic.answer[lang],
+    inLanguage: lang,
+    url: abs(lang, path),
+    image: ogImage,
+    ...modified(path),
+    keywords: topic.stack.join(', '),
+    proficiencyLevel: 'Expert',
+    isPartOf: { '@id': websiteId },
+    author: { '@type': 'Person', '@id': personId, name: PERSON.name, url: `${SITE_URL}/` },
+    about: topic.stack.map((name) => ({ '@type': 'Thing', name })),
+    citation: topic.links.map((l) => l.href),
   }
 }

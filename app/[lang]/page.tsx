@@ -11,6 +11,7 @@ import { ModeOnly } from '@/components/ui/ModeOnly'
 import { ProjectCard } from '@/components/ui/ProjectCard'
 import { ShowMoreList } from '@/components/ui/ShowMoreList'
 import { AI_AT_WORK } from '@/content/ai'
+import { AI_TOPICS } from '@/content/ai-topics'
 import { BRANDS } from '@/content/brands'
 import { EXPERIENCE } from '@/content/experience'
 import { PROJECTS } from '@/content/projects'
@@ -33,7 +34,7 @@ import { AVAILABILITY, CV, LANGS, PERSON } from '@/content/site'
 import { UI } from '@/content/ui'
 import type { Lang } from '@/content/types'
 import { isLang } from '@/lib/i18n'
-import { profilePageLd, websiteLd } from '@/lib/jsonld'
+import { faqPageLd, homeFaq, profilePageLd, websiteLd } from '@/lib/jsonld'
 import { formatPeriod } from '@/lib/period'
 import { pageMeta } from '@/lib/seo'
 import { keepTogether } from '@/lib/typo'
@@ -98,6 +99,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const { lang: raw } = await params
   if (!isLang(raw)) notFound()
   const lang: Lang = raw
+  const faq = homeFaq(lang)
 
   return (
     <>
@@ -344,6 +346,31 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             ))}
           </dl>
         </section>
+
+        <section className={SECTION}>
+          <h2 className={HEADING}>{UI.headings.aiTopics[lang]}</h2>
+          <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
+            {AI_TOPICS.map((t) => (
+              <li key={t.slug}>
+                <Link href={`/${lang}/ai/${t.slug}/`} className="text-[14px] leading-relaxed text-amber hover:underline">
+                  {t.title[lang]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={SECTION}>
+          <h2 className={HEADING}>{UI.headings.faq[lang]}</h2>
+          <dl className="measure space-y-5">
+            {faq.map((item) => (
+              <div key={item.q}>
+                <dt className="mb-1 text-[15px] font-medium text-fg-bright">{item.q}</dt>
+                <dd className="text-[14px] leading-relaxed text-fg-muted">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       </div>
 
       <script
@@ -354,6 +381,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd(lang)) }}
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageLd(lang, faq)) }} />
     </>
   )
 }

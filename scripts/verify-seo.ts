@@ -9,6 +9,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { AI_TOPICS } from '../content/ai-topics.ts'
 import { EXPERIENCE } from '../content/experience.ts'
 import { NAV } from '../content/nav.ts'
 import { PROJECTS } from '../content/projects.ts'
@@ -33,6 +34,7 @@ const paths = [
   ...NAV.map((n) => n.path),
   ...EXPERIENCE.map((e) => `experience/${e.slug}`),
   ...PROJECTS.map((p) => `projects/${p.slug}`),
+  ...AI_TOPICS.map((t) => `ai/${t.slug}`),
 ]
 
 /** Chaque ressource déclarée dans le HTML doit exister dans le rendu. */
