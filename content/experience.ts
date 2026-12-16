@@ -67,17 +67,17 @@ export const EXPERIENCE: readonly Experience[] = [
     slug: 'retroroads',
     company: 'RetroRoads',
     brand: 'RetroRoads',
-    role: { fr: 'CTO', en: 'CTO' },
+    role: { fr: 'Cofondateur et CTO', en: 'Co-founder and CTO' },
     period: { from: 2026, to: 'present' },
     pitch: { fr: "Le réseau social des passionnés d'automobile", en: 'The social network for car enthusiasts' },
     fn: 'function buildRetroRoads(schema: GraphQLSchema): [Api, AdminPanel, MobileApp]',
     answer: {
-      fr: "Alban Pasquelin est CTO de RetroRoads depuis mai 2026, le réseau social des passionnés d'automobile publié sur l'App Store, dont il a architecturé l'API GraphQL, le back-office et l'application mobile Expo, avec navigation guidée, CarPlay et vingt langues.",
-      en: 'Alban Pasquelin has been CTO of RetroRoads since May 2026, the social network for car enthusiasts, live on the App Store, whose three parts he architected: a GraphQL API, a back office and an Expo mobile app with turn-by-turn navigation, CarPlay and content in twenty languages.',
+      fr: "Alban Pasquelin est cofondateur et CTO de RetroRoads depuis mai 2026, le réseau social des passionnés d'automobile publié sur l'App Store, dont il a architecturé l'API GraphQL, le back-office et l'application mobile Expo, avec navigation guidée, CarPlay et vingt langues.",
+      en: 'Alban Pasquelin has been co-founder and CTO of RetroRoads since May 2026, the social network for car enthusiasts, live on the App Store, whose three parts he architected: a GraphQL API, a back office and an Expo mobile app with turn-by-turn navigation, CarPlay and content in twenty languages.',
     },
     lead: {
-      fr: "Je suis CTO de RetroRoads depuis mai 2026, le réseau social des passionnés d'automobile, publié sur l'App Store. J'en ai architecturé les trois briques : une API GraphQL, un back-office et une application mobile Expo avec navigation guidée, CarPlay et contenus en vingt langues.",
-      en: 'I have been CTO of RetroRoads since May 2026, the social network for car enthusiasts, live on the App Store. I architected its three parts: a GraphQL API, a back office and an Expo mobile app with turn-by-turn navigation, CarPlay and content in twenty languages.',
+      fr: "Je suis cofondateur et CTO de RetroRoads depuis mai 2026, le réseau social des passionnés d'automobile, publié sur l'App Store. J'en ai architecturé les trois briques : une API GraphQL, un back-office et une application mobile Expo avec navigation guidée, CarPlay et contenus en vingt langues.",
+      en: 'I have been co-founder and CTO of RetroRoads since May 2026, the social network for car enthusiasts, live on the App Store. I architected its three parts: a GraphQL API, a back office and an Expo mobile app with turn-by-turn navigation, CarPlay and content in twenty languages.',
     },
     shots: [
       { file: 'application', caption: { fr: "La communauté, le garage et la création rapide : trois écrans de l'application", en: 'Community, garage and quick create: three screens of the app' } },
@@ -521,5 +521,5 @@ export const EXPERIENCE: readonly Experience[] = [
 export const experienceBySlug = (slug: string): Experience | undefined =>
   EXPERIENCE.find((e) => e.slug === slug)
 
-/** Les startups que je construis comme CTO : elles ouvrent la page Projets. */
+/** Les startups que je construis comme cofondateur et CTO : elles ouvrent la page Projets. */
 export const STARTUPS: readonly Experience[] = ['gosecure', 'retroroads'].flatMap((slug) => EXPERIENCE.filter((e) => e.slug === slug))

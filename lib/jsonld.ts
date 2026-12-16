@@ -83,8 +83,8 @@ export function personLd(lang: Lang) {
     knowsAbout: KNOWS_ABOUT,
     knowsLanguage: ['fr', 'en'],
     worksFor: [
-      { '@type': 'Organization', name: COMPANIES.gosecure.name, url: COMPANIES.gosecure.url },
-      { '@type': 'Organization', name: COMPANIES.retroroads.name, url: COMPANIES.retroroads.url },
+      { '@type': 'Organization', name: COMPANIES.gosecure.name, url: COMPANIES.gosecure.url, founder: { '@id': personId } },
+      { '@type': 'Organization', name: COMPANIES.retroroads.name, url: COMPANIES.retroroads.url, founder: { '@id': personId } },
     ],
     award: AWARDS.map((a) => (a.years.length > 0 ? `${a.title} ${a.years.join(', ')}` : a.title)),
   }

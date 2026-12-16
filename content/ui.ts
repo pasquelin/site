@@ -126,20 +126,20 @@ export const UI = {
       en: 'The engagements and the companies, and what came out of them.',
     },
     experienceDescription: {
-      fr: "Vingt ans de missions d'Alban Pasquelin : cofondateur et CTO de GoSecure, CTO de RetroRoads, architecte IPTV de MyTF1 chez e-TF1, responsable de la refonte du CMS Edito, premier responsable du pôle TV de Molotov TV.",
-      en: 'Twenty years of engagements by Alban Pasquelin: co-founder and CTO of GoSecure, CTO of RetroRoads, IPTV architect of MyTF1 at e-TF1, lead on the Edito CMS rebuild, first head of the TV division at Molotov TV.',
+      fr: "Vingt ans de missions d'Alban Pasquelin : cofondateur et CTO de GoSecure et de RetroRoads, architecte IPTV de MyTF1 chez e-TF1, responsable de la refonte du CMS Edito, premier responsable du pôle TV de Molotov TV.",
+      en: 'Twenty years of engagements by Alban Pasquelin: co-founder and CTO of GoSecure and RetroRoads, IPTV architect of MyTF1 at e-TF1, lead on the Edito CMS rebuild, first head of the TV division at Molotov TV.',
     },
     startupsIntro: {
-      fr: "Deux produits en production dont je tiens l'architecture de bout en bout, comme CTO : le mobile, les montres, les consoles temps réel, l'API et l'exploitation.",
-      en: 'Two products in production whose architecture I own end to end as CTO: mobile, watches, real-time consoles, the API and operations.',
+      fr: "Deux produits en production dont je tiens l'architecture de bout en bout, comme cofondateur et CTO : le mobile, les montres, les consoles temps réel, l'API et l'exploitation.",
+      en: 'Two products in production whose architecture I own end to end as co-founder and CTO: mobile, watches, real-time consoles, the API and operations.',
     },
     projectsIntro: {
       fr: "Coder reste ma passion, et c'est ici que je teste les technologies avant de les proposer à un client. Ces projets, je les mène seul et sur mon temps libre : des produits complets, du moteur jusqu'à l'interface.",
       en: 'Coding is still my passion, and this is where I try technologies out before I bring them to a client. I build these projects alone, in my own time: whole products, from the engine up to the interface.',
     },
     projectsDescription: {
-      fr: "GoSecure et RetroRoads, les startups dont Alban Pasquelin est CTO, et ses projets personnels : AI Desktop Studio, le moteur WebGPU Trillion3D, la cartographie 3D map3D et le châssis panels.",
-      en: 'GoSecure and RetroRoads, the startups where Alban Pasquelin is CTO, and his personal projects: AI Desktop Studio, the Trillion3D WebGPU engine, the map3D 3D mapping library and the panels chassis.',
+      fr: "GoSecure et RetroRoads, les startups qu'Alban Pasquelin a cofondées et dont il est CTO, et ses projets personnels : AI Desktop Studio, le moteur WebGPU Trillion3D, la cartographie 3D map3D et le châssis panels.",
+      en: 'GoSecure and RetroRoads, the startups Alban Pasquelin co-founded and runs as CTO, and his personal projects: AI Desktop Studio, the Trillion3D WebGPU engine, the map3D 3D mapping library and the panels chassis.',
     },
   },
 } as const
