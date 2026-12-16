@@ -1,6 +1,6 @@
 # Alban Pasquelin | Freelance software architect and tech lead (en)
 
-Alban Pasquelin is a freelance software architect and tech lead with twenty years of product engineering across web, mobile, desktop and embedded systems. Co-founder and CTO of GoSecure since 2017 and CTO of RetroRoads, he was the IPTV architect of MyTF1 at e-TF1 and the first head of the TV division at Molotov TV, winner of Apple App of the Year 2016.
+Alban Pasquelin is a freelance software architect and tech lead with twenty years of product engineering across web, mobile, desktop and embedded systems. Co-founder and CTO of GoSecure since 2017 and of RetroRoads, he was the IPTV architect of MyTF1 at e-TF1 and the first head of the TV division at Molotov TV, winner of Apple App of the Year 2016.
 
 I move critical products forward without stopping them: rebuilds, migrations, new screens, AI. I take the work from scoping through to production, and I use AI to deliver faster. Twenty years of experience, at TF1, Molotov, Ardian and in companies of my own.
 
@@ -64,11 +64,11 @@ Results: 2017 in production since · 6 apps in the suite · 2026 Propulse progra
 
 Technologies: React Native, Expo, React 19, GraphQL, Node.js, MySQL, Redis, RabbitMQ, Socket.IO, LiveKit, Kotlin, Swift, Keycloak.
 
-### RetroRoads · CTO (2026–present)
+### RetroRoads · Co-founder and CTO (2026–present)
 
 https://www.pasquelin.com/en/experience/retroroads/
 
-Alban Pasquelin has been CTO of RetroRoads since May 2026, the social network for car enthusiasts, live on the App Store, whose three parts he architected: a GraphQL API, a back office and an Expo mobile app with turn-by-turn navigation, CarPlay and content in twenty languages.
+Alban Pasquelin has been co-founder and CTO of RetroRoads since May 2026, the social network for car enthusiasts, live on the App Store, whose three parts he architected: a GraphQL API, a back office and an Expo mobile app with turn-by-turn navigation, CarPlay and content in twenty languages.
 
 RetroRoads is the social network for car enthusiasts: a digital garage, posts, stories, messaging with audio and video calls, clubs, a meet-up calendar and recorded drives that become shared routes. The app is live on the App Store.
 
@@ -557,7 +557,7 @@ Technologies: LoRA, MLX, MLX-LM, Qwen, Apple Silicon, Ollama, TypeScript. Source
 
 # Alban Pasquelin | Architecte et lead tech freelance (fr)
 
-Alban Pasquelin est architecte et lead tech freelance, avec vingt ans d'ingénierie produit sur le web, le mobile, le desktop et l'embarqué. Cofondateur et CTO de GoSecure depuis 2017 et CTO de RetroRoads, il a été architecte IPTV de MyTF1 chez e-TF1 et premier responsable du pôle TV de Molotov TV, lauréat du prix Apple Application de l'année 2016.
+Alban Pasquelin est architecte et lead tech freelance, avec vingt ans d'ingénierie produit sur le web, le mobile, le desktop et l'embarqué. Cofondateur et CTO de GoSecure depuis 2017 et de RetroRoads, il a été architecte IPTV de MyTF1 chez e-TF1 et premier responsable du pôle TV de Molotov TV, lauréat du prix Apple Application de l'année 2016.
 
 Je fais évoluer des produits qui ne peuvent pas s'arrêter : refonte, migration, nouveaux écrans, IA. Je prends le sujet du cadrage jusqu'à la mise en production, et je travaille avec l'IA pour livrer plus vite. Vingt ans d'expérience, chez TF1, Molotov, Ardian et dans mes propres entreprises.
 
@@ -621,11 +621,11 @@ Results: 2017 en production depuis · 6 applications dans la suite · 2026 laur�
 
 Technologies: React Native, Expo, React 19, GraphQL, Node.js, MySQL, Redis, RabbitMQ, Socket.IO, LiveKit, Kotlin, Swift, Keycloak.
 
-### RetroRoads · CTO (2026–present)
+### RetroRoads · Cofondateur et CTO (2026–present)
 
 https://www.pasquelin.com/fr/experience/retroroads/
 
-Alban Pasquelin est CTO de RetroRoads depuis mai 2026, le réseau social des passionnés d'automobile publié sur l'App Store, dont il a architecturé l'API GraphQL, le back-office et l'application mobile Expo, avec navigation guidée, CarPlay et vingt langues.
+Alban Pasquelin est cofondateur et CTO de RetroRoads depuis mai 2026, le réseau social des passionnés d'automobile publié sur l'App Store, dont il a architecturé l'API GraphQL, le back-office et l'application mobile Expo, avec navigation guidée, CarPlay et vingt langues.
 
 RetroRoads est le réseau social des passionnés d'automobile : garage numérique, publications, stories, messagerie avec appels audio et vidéo, clubs, agenda des rassemblements et balades enregistrées qui deviennent des parcours partagés. L'application est publiée sur l'App Store.
 

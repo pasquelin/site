@@ -1,6 +1,6 @@
 # Alban Pasquelin
 
-> Alban Pasquelin is a freelance software architect and tech lead with twenty years of product engineering across web, mobile, desktop and embedded systems. Co-founder and CTO of GoSecure since 2017 and CTO of RetroRoads, he was the IPTV architect of MyTF1 at e-TF1 and the first head of the TV division at Molotov TV, winner of Apple App of the Year 2016.
+> Alban Pasquelin is a freelance software architect and tech lead with twenty years of product engineering across web, mobile, desktop and embedded systems. Co-founder and CTO of GoSecure since 2017 and of RetroRoads, he was the IPTV architect of MyTF1 at e-TF1 and the first head of the TV division at Molotov TV, winner of Apple App of the Year 2016.
 
 I move critical products forward without stopping them: rebuilds, migrations, new screens, AI. I take the work from scoping through to production, and I use AI to deliver faster. Twenty years of experience, at TF1, Molotov, Ardian and in companies of my own.
 
@@ -11,7 +11,7 @@ Contact: alban.pasquelin@gmail.com
 ## Experience
 
 - [GoSecure · Co-founder and CTO (2017–present)](https://www.pasquelin.com/en/experience/gosecure/): Alban Pasquelin is co-founder and CTO of GoSecure, a connected personal-safety platform in production since 2017: a mobile app, watches, a real-time operator console and a back office, selected by the 2026 Propulse programme of the French Transport Innovation Agency.
-- [RetroRoads · CTO (2026–present)](https://www.pasquelin.com/en/experience/retroroads/): Alban Pasquelin has been CTO of RetroRoads since May 2026, the social network for car enthusiasts, live on the App Store, whose three parts he architected: a GraphQL API, a back office and an Expo mobile app with turn-by-turn navigation, CarPlay and content in twenty languages.
+- [RetroRoads · Co-founder and CTO (2026–present)](https://www.pasquelin.com/en/experience/retroroads/): Alban Pasquelin has been co-founder and CTO of RetroRoads since May 2026, the social network for car enthusiasts, live on the App Store, whose three parts he architected: a GraphQL API, a back office and an Expo mobile app with turn-by-turn navigation, CarPlay and content in twenty languages.
 - [Ardian · React front-end developer on an internal tool rebuild (2025–2026)](https://www.pasquelin.com/en/experience/ardian/): Alban Pasquelin worked at Ardian from July 2025 to January 2026 on the rebuild of a strategic internal tool: stack and user-experience modernisation, a design system, and Figma implementation.
 - [e-TF1 · Edito CMS rebuild lead (2024–2025)](https://www.pasquelin.com/en/experience/tf1-edito/): Alban Pasquelin led the rebuild of TF1's Edito CMS from January 2024 to July 2025, migrating the front end from Vue.js to React with end-to-end TypeScript, preserving data integrity throughout and cutting load times by more than 30%.
 - [e-TF1 · IPTV architect for MyTF1 across all platforms (2021–2024)](https://www.pasquelin.com/en/experience/tf1-mytf1/): Alban Pasquelin was IPTV architect at e-TF1 from January 2021 to January 2024, rebuilding MyTF1 across every French operator set-top box from a single codebase (Android TV, WebOS and WPE), with SCTE-35 dynamic ad insertion integrated into the Freewheel stack.
