@@ -22,6 +22,16 @@ export interface Period {
 }
 
 /** A quantified outcome. Recruiters read these before they read anything else. */
+/**
+ * Une capture d'écran du projet, servie depuis `public/shots/<slug>/<file>.webp`
+ * avec sa miniature `<file>-thumb.webp`, toutes deux en 16:10.
+ */
+export interface Shot {
+  readonly file: string
+  /** Ce que montre l'image : légende à l'écran, texte alternatif pour les moteurs. */
+  readonly caption: I18n
+}
+
 export interface Metric {
   /** The number itself, pre-formatted: `'1'`, `'310'`, `'8 kB'`. */
   readonly value: string
@@ -134,6 +144,8 @@ export interface Project {
    * longue pour ce rôle. Sans elle, `answer` sert des deux.
    */
   readonly meta?: I18n
+  /** La galerie du projet, dans l'ordre d'affichage. La première sert de couverture. */
+  readonly shots?: readonly Shot[]
   readonly body: I18nList
   /** One statement per paragraph of `body`, in order. */
   readonly code?: readonly string[]

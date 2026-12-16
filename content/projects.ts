@@ -22,6 +22,13 @@ export const PROJECTS: readonly Project[] = [
       fr: "Un studio de création générative sur le bureau, construit seul : 310 actions pilotables par un agent via MCP, sept espaces de travail, et des modèles qui tournent en local. Electron, React 19, Three.js.",
       en: 'A generative creation studio on the desktop, built solo: 310 agent-drivable actions over MCP, seven workspaces, and models that run locally. Electron, React 19, Three.js.',
     },
+    shots: [
+      { file: 'modele-3d', caption: { fr: "Un personnage 3D dans la visionneuse, avec ses animations et son inspecteur", en: "A 3D character in the viewer, with its animations and inspector" } },
+      { file: 'scene', caption: { fr: "Une scène 3D assemblée : le personnage posé dans un décor, éclairé en temps réel", en: "An assembled 3D scene: the character placed in a set, lit in real time" } },
+      { file: 'skyboxes', caption: { fr: "L'atelier des skyboxes : un panorama, son soleil et des sphères test éclairées sur place", en: "The skybox workshop: a panorama, its sun and test spheres lit on the spot" } },
+      { file: 'image', caption: { fr: "L'éditeur d'image : un canevas à calques, avec document, calque et transformation dans l'inspecteur", en: "The image editor: a layered canvas, with document, layer and transform in the inspector" } },
+      { file: 'accueil', caption: { fr: "L'accueil : les projets, les outils et ce que couvrent les modèles installés", en: "Home: the projects, the tools and what the installed models cover" } },
+    ],
     body: {
       fr: [
         "Une application de bureau où l'on génère et retravaille des images, des vidéos, des scènes 3D, du son, des matières et des ciels, sans quitter la fenêtre. Les modèles peuvent tourner en local, sur la machine, plutôt que dans un service distant.",
@@ -71,6 +78,14 @@ export const PROJECTS: readonly Project[] = [
       fr: "Un moteur de rendu web qui affiche des scènes massives sous un budget mémoire fixe : compilateur natif en Rust, moteur WebGPU en TypeScript, chaque chiffre prouvé par un banc de mesure.",
       en: 'A web rendering engine that draws massive scenes under a fixed memory budget: a native Rust compiler, a WebGPU engine in TypeScript, every number proven by a bench.',
     },
+    shots: [
+      { file: 'ciel-atmospherique', caption: { fr: "Un ciel atmosphérique au soleil couchant, ombres longues sur un désert", en: "An atmospheric sky at sunset, long shadows across a desert" } },
+      { file: 'dix-mille-lampes', caption: { fr: "Dix mille lampes dynamiques au-dessus d'une rue, rendues en temps réel", en: "Ten thousand dynamic lights above a street, rendered in real time" } },
+      { file: 'rayons-sous-les-arbres', caption: { fr: "Des rayons de lumière volumétriques à travers une forêt", en: "Volumetric light shafts through a forest" } },
+      { file: 'rue-du-bistro', caption: { fr: "Une rue de bistro parisien, géométrie virtualisée streamée dans le navigateur", en: "A Parisian bistro street, virtualised geometry streamed into the browser" } },
+      { file: 'pluie-et-neige', caption: { fr: "Pluie et neige de nuit sur une place, avec reflets sur les pavés", en: "Rain and snow at night over a square, with reflections on the cobbles" } },
+      { file: 'eclairage-hdr', caption: { fr: "Des matériaux éclairés par une image HDR : métal, verre, céramique", en: "Materials lit by an HDR image: metal, glass, ceramic" } },
+    ],
     body: {
       fr: [
         "Les meilleurs moteurs de jeu savent afficher des scènes de milliards de triangles : la géométrie est découpée en petites grappes, et à chaque image on ne charge et on ne dessine que ce qui se voit vraiment. Rien de cela n'existait pour le navigateur. Trillion3D le construit à partir de la seule littérature publiée, pour les contraintes du web : pas de lancer de rayons matériel, une mémoire graphique bornée, une seule image à la fois.",
@@ -116,6 +131,13 @@ export const PROJECTS: readonly Project[] = [
       fr: "map3D est ma bibliothèque de cartographie 3D temps réel pour React : globe photoréaliste sur les tuiles 3D Google jusqu'au niveau de la rue, marqueurs et regroupements en DOM, éditeur de dessin géospatial, moteur Three.js impératif sous une surface déclarative.",
       en: "map3D is my real-time 3D mapping library for React: a photorealistic globe on Google 3D Tiles down to street level, DOM markers and clusters, a geospatial drawing editor, an imperative Three.js engine under a declarative surface.",
     },
+    shots: [
+      { file: 'paris-photorealiste', caption: { fr: "Paris en 3D photoréaliste, avec zones dessinées et marqueurs regroupés", en: "Photorealistic 3D Paris, with drawn zones and clustered markers" } },
+      { file: 'globe', caption: { fr: "Le globe entier, les regroupements de marqueurs suivent le zoom", en: "The whole globe, marker clusters following the zoom" } },
+      { file: 'clusters', caption: { fr: "Des regroupements de marqueurs en anneaux, colorés par catégorie", en: "Ring-shaped marker clusters, coloured by category" } },
+      { file: 'dessin', caption: { fr: "L'éditeur de dessin géospatial : sélection de formes sur la carte", en: "The geospatial drawing editor: selecting shapes on the map" } },
+      { file: 'horizon', caption: { fr: "Vue rasante sur la ville, les marqueurs restent lisibles à l'horizon", en: "A low view over the city, markers still readable on the horizon" } },
+    ],
     body: {
       fr: [
         "Un globe photoréaliste que l'on traverse de l'orbite jusqu'au trottoir, sans coupure. Les bâtiments sont les vrais bâtiments, texturés depuis les tuiles 3D de Google.",
@@ -159,6 +181,13 @@ export const PROJECTS: readonly Project[] = [
       fr: "panels est ma bibliothèque React qui fournit le châssis d'une application outil (rails d'icônes, zones redimensionnables, centre libre avec onglets déplaçables) en 8 kB compressés, sans aucune dépendance, sous licence MIT.",
       en: "panels is my React library providing the chassis of a tool application (icon rails, resizable zones, a free centre with draggable tabs) in 8 kB gzipped, with zero dependencies, MIT licensed.",
     },
+    shots: [
+      { file: 'chassis', caption: { fr: "Le châssis en direct : rails d'icônes, zones redimensionnables et un centre libre", en: "The live chassis: icon rails, resizable zones and a free centre" } },
+      { file: 'theme-brass', caption: { fr: "Le même châssis, palette Brass : gris chauds et accent ambre", en: "The same chassis, Brass palette: warm greys and an amber accent" } },
+      { file: 'theme-plum', caption: { fr: "Palette Plum : rayons plus grands, rail plus large, en-tête plus haut", en: "Plum palette: larger radius, wider rail, roomier header" } },
+      { file: 'theme-paper', caption: { fr: "Palette Paper : thème clair, sans remplacer un seul composant", en: "Paper palette: a light theme, without replacing a single component" } },
+      { file: 'accueil', caption: { fr: "La page du projet : 8 kB compressés, aucune dépendance", en: "The project page: 8 kB gzipped, no dependencies" } },
+    ],
     body: {
       fr: [
         "Toutes les applications outil se ressemblent : des barres d'icônes sur les côtés, des panneaux que l'on redimensionne, et au centre des documents en onglets que l'on déplace. Tout le monde le réécrit, mal, à chaque projet.",
@@ -240,6 +269,9 @@ export const PROJECTS: readonly Project[] = [
       fr: "Enigma Cube est un jeu de rôle et de réflexion en WebGL que j'ai construit avec mon propre moteur Three.js : héros, personnages non joueurs et leur intelligence, éditeur de niveaux, éditeur de cartes et banque de 43 modèles 3D.",
       en: "Enigma Cube is a WebGL puzzle role-playing game I built with my own Three.js engine: hero, non-player characters and their behaviour, a level editor, a map editor and a bank of 43 3D models.",
     },
+    shots: [
+      { file: 'donjon', caption: { fr: "En jeu, en 2013 : un donjon de cubes rendu en WebGL à 60 images par seconde", en: "In game, in 2013: a dungeon of cubes rendered in WebGL at 60 frames per second" } },
+    ],
     body: {
       fr: [
         "Un monde fait de cubes, où l'on résout des énigmes. Le moteur, l'éditeur de niveaux, l'éditeur de cartes et les modèles 3D ont été construits pour l'occasion.",
@@ -312,6 +344,12 @@ export const PROJECTS: readonly Project[] = [
       fr: "J'ai construit un harnais de préparation et d'évaluation pour spécialiser un modèle Qwen multilingue destiné à piloter AI Desktop Studio, exécuté localement sur Apple Silicon dans des machines virtuelles Tart.",
       en: "I built a preparation and evaluation harness to specialise a multilingual Qwen model driving AI Desktop Studio, run locally on Apple Silicon inside Tart virtual machines.",
     },
+    shots: [
+      { file: 'vm-en-direct', caption: { fr: "Le bureau de la VM jetable à gauche, étapes et journaux en direct à droite", en: "The disposable VM's desktop on the left, live steps and logs on the right" } },
+      { file: 'vue-d-ensemble', caption: { fr: "La vue d'ensemble : 5 165 fiches, 63 parcours, couverture par langue", en: "The overview: 5,165 sheets, 63 journeys, coverage per language" } },
+      { file: 'scenarios', caption: { fr: "Le catalogue des scénarios et son éditeur, parcours par parcours", en: "The scenario catalogue and its editor, journey by journey" } },
+      { file: 'campagne-qa', caption: { fr: "Une campagne de QA guidée : choix du modèle local et des scénarios", en: "A guided QA campaign: choosing the local model and the scenarios" } },
+    ],
     body: {
       fr: [
         "Un modèle généraliste ne sait pas piloter une application précise. Celui-ci est spécialisé pour comprendre les 310 actions d'AI Desktop Studio, dans plusieurs langues.",

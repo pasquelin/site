@@ -535,3 +535,97 @@ a[href] {
     animation: none !important;
   }
 }
+
+/*
+  La galerie d'un projet. Un aperçu d'éditeur plutôt qu'un diaporama : le
+  cadre reste sobre, et le mouvement tient dans l'image — un fondu, un zoom
+  lent, un reflet qui passe quand on change d'image.
+*/
+.shot-frame {
+  transition: border-color 0.3s, box-shadow 0.4s;
+}
+.shot-frame:hover {
+  box-shadow:
+    0 0 0 1px rgb(245 167 66 / 0.18),
+    0 24px 60px -28px rgb(245 167 66 / 0.35),
+    0 0 80px -40px rgb(79 209 224 / 0.35);
+}
+.shot-img {
+  opacity: 0;
+  transform: scale(1.04);
+  filter: saturate(0.6) blur(2px);
+  transition:
+    opacity 0.7s ease,
+    filter 0.9s ease;
+}
+.shot-img-active {
+  opacity: 1;
+  filter: none;
+  animation: shot-drift 9s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+@keyframes shot-drift {
+  from { transform: scale(1.04) translate3d(0, 0, 0); }
+  to { transform: scale(1.1) translate3d(-1.2%, -0.8%, 0); }
+}
+/* Une trame d'écran à peine visible et une vignette : le verre, pas un filtre. */
+.shot-glass {
+  background:
+    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(11 14 20 / 0.55) 100%),
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 3px);
+  mix-blend-mode: normal;
+}
+.shot-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgb(245 167 66 / 0.55);
+  opacity: 0.5;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.shot-frame:hover .shot-corner {
+  opacity: 1;
+}
+.shot-sweep {
+  left: 0;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.09), transparent);
+  animation: shot-sweep 1.1s ease-out both;
+}
+@keyframes shot-sweep {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(420%); }
+}
+.shot-progress {
+  box-shadow: 0 0 10px rgb(245 167 66 / 0.8);
+  animation: shot-progress 6s linear both;
+}
+@keyframes shot-progress {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot-img,
+  .shot-img-active {
+    animation: none;
+    transform: none;
+    filter: none;
+    transition: opacity 0.2s;
+  }
+  .shot-sweep {
+    display: none;
+  }
+}
+
+/* La couverture d'une carte de projet : elle s'éclaire et avance sous le pointeur. */
+.card-cover img {
+  transition: transform 0.7s cubic-bezier(0.16, 0.84, 0.44, 1), filter 0.5s;
+  filter: saturate(0.8) brightness(0.85);
+}
+.group:hover .card-cover img {
+  transform: scale(1.06);
+  filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .card-cover img {
+    transform: none;
+  }
+}
