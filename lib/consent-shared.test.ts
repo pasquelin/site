@@ -69,6 +69,10 @@ type Page = {
   ga?: string | null
   /** Le rendu que `getComputedStyle` renverra pour la page. */
   style?: { backgroundColor?: string; color?: string; fontFamily?: string; borderRadius?: string }
+  /** Les liens et boutons du contenu, ou le script lit la couleur d'accent du site. */
+  links?: Array<{ color?: string; backgroundColor?: string }>
+  /** Les variables `--consent-*` declarees par le site, sans le prefixe. */
+  settings?: Record<string, string>
 }
 
 type World = {
@@ -98,13 +102,23 @@ function run(page: Page = {}): World {
   if (page.choice) cookies['site-analytics'] = page.choice
   let reloaded = false
 
+  const styles = new Map<Node, Record<string, string>>()
   const computed = {
     backgroundColor: page.style?.backgroundColor ?? 'rgb(12, 13, 15)',
     color: page.style?.color ?? 'rgb(230, 232, 236)',
     fontFamily: page.style?.fontFamily ?? 'Archivo, sans-serif',
     borderRadius: page.style?.borderRadius ?? '0px',
-    getPropertyValue: () => '',
+    getPropertyValue: (name: string) => page.settings?.[name.replace(/^--consent-/, '')] ?? '',
   }
+  const links = (page.links ?? []).map((one) => {
+    const link = element('a')
+    styles.set(link, {
+      backgroundColor: one.backgroundColor ?? 'rgba(0, 0, 0, 0)',
+      color: one.color ?? computed.color,
+      borderRadius: '0px',
+    })
+    return link
+  })
 
   const document = {
     /* Le script attend la peinture de la page ; dans ces cas elle a deja eu lieu. */
@@ -114,7 +128,7 @@ function run(page: Page = {}): World {
     body,
     head,
     querySelector: () => null,
-    querySelectorAll: () => [] as Node[],
+    querySelectorAll: (selector: string) => (selector === 'a[href], button' ? links : []),
     createElement: element,
     addEventListener: () => {},
     get cookie() {
@@ -131,7 +145,7 @@ function run(page: Page = {}): World {
 
   const context = {
     document,
-    getComputedStyle: () => computed,
+    getComputedStyle: (node: Node) => styles.get(node) ?? computed,
     setTimeout: (fn: () => void) => fn(),
     matchMedia: () => ({ matches: false }),
     location: {
@@ -237,4 +251,111 @@ test('les couleurs du panneau viennent de la page', () => {
 test('la police et l’arrondi du site sont repris', () => {
   const world = run({ style: { fontFamily: 'IBM Plex Sans, sans-serif' } })
   assert.match(world.panel()!.style.cssText, /font-family:IBM Plex Sans, sans-serif/)
+})
+
+/* ------------------------------------------------------------------ contraste WCAG AA
+ *
+ * Calcul independant de celui du script : luminance relative des canaux sRGB linearises,
+ * rapport (L1 + 0,05) / (L2 + 0,05). Les couleurs sont relues dans le style ecrit sur chaque
+ * element, la ou un audit les lit aussi. */
+
+type Rgb = [number, number, number]
+
+function luminance([r, g, b]: Rgb): number {
+  const lin = (c: number) => {
+    const v = c / 255
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+  }
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+}
+
+function ratio(a: Rgb, b: Rgb): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+  return (hi + 0.05) / (lo + 0.05)
+}
+
+function declared(node: Node, property: 'color' | 'background'): Rgb | null {
+  const match = new RegExp(`(?:^|;)${property}:rgb\\((\\d+),(\\d+),(\\d+)\\)`).exec(node.style.cssText)
+  return match ? [Number(match[1]), Number(match[2]), Number(match[3])] : null
+}
+
+/** Chaque texte du panneau avec sa couleur et le fond reel sous lui. */
+function texts(world: World): Record<string, { ink: Rgb; under: Rgb }> {
+  const panel = world.panel()!
+  const [title, body, policy, row] = panel.children
+  const [refuser, accepter] = row.children
+  const paper = declared(panel, 'background')!
+  const fg = declared(panel, 'color')!
+  assert.match(refuser.style.cssText, /background:transparent/, 'le bouton secondaire laisse voir le panneau')
+  return {
+    titre: { ink: declared(title, 'color') ?? fg, under: paper },
+    paragraphe: { ink: declared(body, 'color')!, under: paper },
+    lien: { ink: declared(policy, 'color')!, under: paper },
+    refuser: { ink: declared(refuser, 'color')!, under: paper },
+    accepter: { ink: declared(accepter, 'color')!, under: declared(accepter, 'background')! },
+  }
+}
+
+function assertAA(world: World, page: string) {
+  for (const [name, { ink, under }] of Object.entries(texts(world))) {
+    const value = ratio(ink, under)
+    assert.ok(value >= 4.5, `${page} : ${name} rgb(${ink}) sur rgb(${under}) = ${value.toFixed(2)}:1, il faut 4.5`)
+  }
+}
+
+/* Les couleurs relevees sur www.trillion3d.com en theme sombre : texte de page bleu-gris
+   clair, lien vif. Avant correction : paragraphe 4.0:1, bouton d'accord 3.72:1. */
+const TRILLION_MESURE: Page = {
+  style: { backgroundColor: 'rgb(42, 48, 62)', color: 'rgb(178, 204, 214)' },
+  links: [{ color: 'rgb(159, 229, 140)' }],
+}
+
+/* La meme page decrite autrement : fond #2f343d, texte #c8d9e2, lien vert-gris. */
+const TRILLION_SOMBRE: Page = {
+  style: { backgroundColor: 'rgb(47, 52, 61)', color: 'rgb(200, 217, 226)' },
+  links: [{ color: 'rgb(122, 150, 130)' }],
+}
+
+/* Une page claire au texte gris moyen et au lien bleu pale : les trois trop justes. */
+const CLAIRE: Page = {
+  style: { backgroundColor: 'rgb(255, 255, 255)', color: 'rgb(110, 110, 110)' },
+  links: [{ color: 'rgb(120, 170, 230)' }],
+}
+
+test('contraste AA sur une page sombre comme trillion3d.com', () => {
+  assertAA(run(TRILLION_MESURE), 'trillion3d mesuree')
+  assertAA(run(TRILLION_SOMBRE), 'trillion3d sombre')
+})
+
+test('contraste AA sur une page claire', () => {
+  assertAA(run(CLAIRE), 'claire')
+  assertAA(run({ style: { backgroundColor: 'rgb(255, 255, 255)', color: 'rgb(20, 20, 20)' } }), 'claire nette')
+})
+
+test('une couleur trop pale est rapprochee du blanc sur fond sombre, du noir sur fond clair', () => {
+  const sombre = texts(run(TRILLION_MESURE))
+  assert.ok(luminance(sombre.paragraphe.ink) > luminance([144, 165, 176]), 'le gris secondaire s’eclaircit')
+  assert.ok(luminance(sombre.accepter.ink) > luminance([178, 204, 214]), 'le texte du bouton s’eclaircit')
+  const claire = texts(run(CLAIRE))
+  assert.ok(luminance(claire.lien.ink) < luminance([120, 170, 230]), 'le lien pale fonce')
+})
+
+test('une page dont les couleurs passent deja garde exactement les siennes', () => {
+  const world = run({
+    style: { backgroundColor: 'rgb(12, 13, 15)', color: 'rgb(230, 232, 236)' },
+    links: [{ color: 'rgb(138, 180, 248)' }],
+  })
+  const t = texts(world)
+  assert.deepEqual(declared(world.panel()!, 'color'), [230, 232, 236])
+  assert.deepEqual(t.paragraphe.ink, [176, 177, 181], 'le gris secondaire reste le melange d’origine')
+  assert.deepEqual(t.lien.ink, [138, 180, 248])
+  assert.deepEqual(t.accepter.ink, [230, 232, 236])
+})
+
+test('les reglages --consent-* du site sont repris tels quels', () => {
+  const world = run({ ...TRILLION_MESURE, settings: { fg: 'rgb(150,150,150)', accent: 'rgb(90,110,100)' } })
+  const t = texts(world)
+  assert.deepEqual(declared(world.panel()!, 'color'), [150, 150, 150])
+  assert.deepEqual(t.lien.ink, [90, 110, 100])
+  assert.deepEqual(t.accepter.ink, [150, 150, 150])
 })
