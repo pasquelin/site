@@ -7,6 +7,8 @@ import type { Experience } from './types'
 export const EXPERIENCE: readonly Experience[] = [
   {
     slug: 'gosecure',
+    seoTitle: { fr: "GoSecure : cofondateur et CTO", en: "GoSecure: co-founder and CTO" },
+    meta: { fr: "Cofondateur et CTO de GoSecure depuis 2017 : sécurité personnelle connectée, app mobile, montres, console opérateur temps réel. Lauréate Propulse 2026.", en: "Co-founder and CTO of GoSecure since 2017: connected personal safety, mobile app, watches, real-time operator console. Selected by Propulse 2026." },
     company: 'GoSecure',
     brand: 'GoSecure',
     role: { fr: 'Cofondateur et CTO', en: 'Co-founder and CTO' },
@@ -65,6 +67,8 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'retroroads',
+    seoTitle: { fr: "RetroRoads : cofondateur et CTO", en: "RetroRoads: co-founder and CTO" },
+    meta: { fr: "Cofondateur et CTO de RetroRoads, le réseau social des passionnés d'automobile sur l'App Store : API GraphQL, app Expo, CarPlay, vingt langues.", en: "Co-founder and CTO of RetroRoads, the social network for car enthusiasts on the App Store: GraphQL API, Expo app, CarPlay, twenty languages." },
     company: 'RetroRoads',
     brand: 'RetroRoads',
     role: { fr: 'Cofondateur et CTO', en: 'Co-founder and CTO' },
@@ -115,6 +119,8 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'ardian',
+    seoTitle: { fr: "Ardian : refonte React d'un outil métier", en: "Ardian: React rebuild of a business tool" },
+    meta: { fr: "Chez Ardian (2025-2026), refonte React d'un outil métier stratégique : modernisation de la stack, design system, intégration et expérience utilisateur.", en: "At Ardian (2025-2026), a React rebuild of a strategic business tool: a modernised stack, a design system, integration and user experience." },
     company: 'Ardian',
     brand: 'Ardian',
     role: { fr: 'Développeur front-end React sur une refonte applicative', en: 'React front-end developer on an internal tool rebuild' },
@@ -150,6 +156,8 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'tf1-edito',
+    seoTitle: { fr: "e-TF1 : refonte du CMS Edito en React", en: "e-TF1: Edito CMS rebuild in React" },
+    meta: { fr: "J'ai piloté la refonte du CMS Edito de TF1 (2024-2025) : migration de Vue.js vers React en TypeScript intégral, sans rupture de données ni de service.", en: "I led the rebuild of TF1's Edito CMS (2024-2025): a move from Vue.js to React in strict TypeScript, with no data loss and no service break." },
     company: 'e-TF1',
     brand: 'TF1',
     role: { fr: 'Responsable de la refonte du CMS Edito', en: 'Edito CMS rebuild lead' },
@@ -192,6 +200,8 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'tf1-mytf1',
+    seoTitle: { fr: "e-TF1 : architecte IPTV de MyTF1", en: "e-TF1: IPTV architect for MyTF1" },
+    meta: { fr: "Architecte IPTV chez e-TF1 (2021-2024) : MyTF1 refondu sur toutes les box opérateurs françaises depuis une seule base de code, Android TV, WebOS et WPE.", en: "IPTV architect at e-TF1 (2021-2024): MyTF1 rebuilt for every French operator set-top box from one codebase, on Android TV, WebOS and WPE." },
     company: 'e-TF1',
     brand: 'TF1',
     role: { fr: 'Architecte IPTV de MyTF1 multi-plateformes', en: 'IPTV architect for MyTF1 across all platforms' },
@@ -235,6 +245,8 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'innso',
+    seoTitle: { fr: "Innso : développeur front senior", en: "Innso: senior front-end developer" },
+    meta: { fr: "Développeur front senior chez Innso (2019-2020) : refonte de la plateforme de relation client et création d'un studio de conception de chatbots.", en: "Senior front-end developer at Innso (2019-2020): a rebuild of the customer-service platform and a studio for designing chatbots." },
     company: 'Innso',
     role: { fr: 'Développeur front senior', en: 'Senior front-end developer' },
     period: { from: 2019, to: 2020 },
@@ -266,6 +278,8 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'infopro-digital',
+    seoTitle: { fr: "Infopro Digital : webinars en Vue.js", en: "Infopro Digital: Vue.js webinar platform" },
+    meta: { fr: "Chez Infopro Digital (2018-2019), une plateforme de webinars temps réel en Vue.js et OpenTok, qui a permis au groupe d'internaliser ses événements.", en: "At Infopro Digital (2018-2019), a real-time webinar platform in Vue.js and OpenTok that let the group bring its online events in-house." },
     company: 'Infopro Digital',
     brand: 'Infopro Digital',
     role: { fr: 'Développeur front-end Vue.js, plateforme de webinars', en: 'Vue.js front-end developer, webinar platform' },
@@ -301,6 +315,8 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'staffmatch',
+    seoTitle: { fr: "Staffmatch : back-office Angular", en: "Staffmatch: Angular back office" },
+    meta: { fr: "Chez Staffmatch (2018), j'ai dirigé le développement Angular du back-office de la plateforme qui met en relation entreprises et intérimaires.", en: "At Staffmatch (2018), I led the Angular development of the admin back office for the platform matching companies with temporary workers." },
     company: 'Staffmatch',
     brand: 'Staffmatch',
     role: { fr: 'Développeur front-end Angular, back-office', en: 'Angular front-end developer, back office' },
@@ -336,6 +352,8 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'equidia',
+    seoTitle: { fr: "Equidia : refonte du site en Angular", en: "Equidia: Angular site rebuild" },
+    meta: { fr: "Refonte complète du site d'Equidia TV (2017-2018), la chaîne des courses hippiques : front-office et back-office en Angular, pour DonkeyCode.", en: "A full rebuild of the Equidia TV website (2017-2018), France's horse-racing channel: front office and back office in Angular, for DonkeyCode." },
     company: 'Equidia',
     brand: 'Equidia',
     role: { fr: 'Développeur front-end Angular, via DonkeyCode', en: 'Angular front-end developer, via DonkeyCode' },
@@ -371,6 +389,8 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'arte',
+    seoTitle: { fr: "Arte : l'application Apple TV", en: "Arte: the Apple TV app" },
+    meta: { fr: "Développement et maintenance de l'application Apple TV d'Arte, écrite en TVML et TVJS, pour le compte de Hubee, de septembre à décembre 2017.", en: "Development and maintenance of Arte's Apple TV app, written in TVML and TVJS, working through Hubee, from September to December 2017." },
     company: 'Arte',
     brand: 'Arte',
     role: { fr: "Développeur de l'application Apple TV, via Hubee", en: 'Apple TV app developer, via Hubee' },
@@ -406,6 +426,8 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'amplement',
+    seoTitle: { fr: "Amplement : directeur R&D et produit", en: "Amplement: R&D and product director" },
+    meta: { fr: "Directeur R&D et stratégie produit chez Amplement (2017), à la tête d'une équipe de développeurs, designers et marketeurs pour refondre le produit.", en: "R&D and product strategy director at Amplement (2017), leading developers, designers and marketers through a rebuild of the product." },
     company: 'Amplement',
     role: { fr: 'Directeur R&D et stratégie produit', en: 'R&D and product strategy director' },
     period: { from: 2017, to: 2017 },
@@ -440,6 +462,8 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'molotov',
+    seoTitle: { fr: "Molotov TV : responsable du pôle TV", en: "Molotov TV: head of the TV division" },
+    meta: { fr: "Premier responsable du pôle TV de Molotov (2015-2016), du démarrage jusqu'au lancement, élu Application de l'année 2016 par Apple.", en: "First head of the TV division at Molotov (2015-2016), from the early days through to launch; the service was named Apple App of the Year 2016." },
     company: 'Molotov TV',
     brand: 'Molotov TV',
     role: {
@@ -481,6 +505,8 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'business-lab',
+    seoTitle: { fr: "Business Lab : lead développeur", en: "Business Lab: lead developer" },
+    meta: { fr: "Lead développeur puis chef de projet technique chez Business Lab (2012-2015), à la tête d'une équipe de dix pour Peugeot et Leroy Merlin.", en: "Lead developer, then technical project manager at Business Lab (2012-2015), leading a team of ten for Peugeot and Leroy Merlin." },
     company: 'Business Lab',
     role: { fr: 'Lead développeur, puis chef de projet technique', en: 'Lead developer, then technical project manager' },
     period: { from: 2012, to: 2015 },

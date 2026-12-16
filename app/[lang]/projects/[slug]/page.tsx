@@ -34,7 +34,7 @@ export async function generateMetadata({
   return pageMeta({
     lang,
     path: `projects/${slug}`,
-    title: `${project.name} · ${project.tagline[lang]}`,
+    title: project.seoTitle?.[lang] ?? `${project.name} · ${project.tagline[lang]}`,
     description: (project.meta ?? project.answer)[lang],
   })
 }

@@ -3,6 +3,8 @@ import type { Project } from './types'
 export const PROJECTS: readonly Project[] = [
   {
     slug: 'ai-desktop-studio',
+    seoTitle: { fr: "AI Desktop Studio : studio IA local", en: "AI Desktop Studio: local AI studio" },
+    meta: { fr: "Un studio de création générative sur votre machine : image, vidéo, 3D et audio, 310 actions MCP qu'un agent IA pilote, et un modèle qui tourne hors ligne.", en: "A generative creation studio on your own machine: image, video, 3D and audio, 310 MCP actions an AI agent can drive, and a model that runs offline." },
     name: 'AI Desktop Studio',
     since: { fr: 'depuis août 2026', en: 'since August 2026' },
     tagline: {
@@ -17,10 +19,6 @@ export const PROJECTS: readonly Project[] = [
     lead: {
       fr: "AI Desktop Studio est un studio de création générative pour ordinateur de bureau, que j'ai construit seul : 310 actions MCP réparties en 26 familles, sept espaces de travail pour l'image, la vidéo, la 3D, l'audio, les matières et les ciels, en Electron, React 19, Three.js, PixiJS et SQLite.",
       en: "AI Desktop Studio is a desktop generative creation studio I built solo: 310 MCP actions across 26 families, seven workspaces covering image, video, 3D, audio, materials and skyboxes, in Electron, React 19, Three.js, PixiJS and SQLite.",
-    },
-    meta: {
-      fr: "Un studio de création générative sur le bureau, construit seul : 310 actions pilotables par un agent via MCP, sept espaces de travail, et des modèles qui tournent en local. Electron, React 19, Three.js.",
-      en: 'A generative creation studio on the desktop, built solo: 310 agent-drivable actions over MCP, seven workspaces, and models that run locally. Electron, React 19, Three.js.',
     },
     shots: [
       { file: 'modele-3d', caption: { fr: "Un personnage 3D dans la visionneuse, avec ses animations et son inspecteur", en: "A 3D character in the viewer, with its animations and inspector" } },
@@ -59,6 +57,8 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: 'trillion3d',
+    seoTitle: { fr: "Trillion3D : moteur 3D WebGPU", en: "Trillion3D: WebGPU 3D engine" },
+    meta: { fr: "Un moteur 3D temps réel pour le web : géométrie virtualisée façon moteur de jeu, WebGPU, physique Jolt, éclairage, particules et animation.", en: "A real-time 3D engine for the web: game-engine virtualised geometry, WebGPU, Jolt physics, lighting, particles and animation." },
     name: 'Trillion3D',
     since: { fr: 'depuis septembre 2026', en: 'since September 2026' },
     tagline: {
@@ -73,10 +73,6 @@ export const PROJECTS: readonly Project[] = [
     lead: {
       fr: "Trillion3D est le moteur de rendu temps réel pour le web que j'ai construit : un compilateur natif en Rust découpe les modèles 3D en grappes de 128 triangles, et un moteur WebGPU en TypeScript, avec repli WebGL2, les diffuse sous un budget mémoire fixe, avec tri par la carte graphique, antialiasing temporel et éclairage dynamique.",
       en: "Trillion3D is the real-time rendering engine for the web I built: a native Rust compiler splits 3D models into clusters of 128 triangles, and a WebGPU engine in TypeScript, with a WebGL2 fallback, streams them under a fixed memory budget with GPU-driven culling, temporal antialiasing and dynamic lighting.",
-    },
-    meta: {
-      fr: "Un moteur de rendu web qui affiche des scènes massives sous un budget mémoire fixe : compilateur natif en Rust, moteur WebGPU en TypeScript, chaque chiffre prouvé par un banc de mesure.",
-      en: 'A web rendering engine that draws massive scenes under a fixed memory budget: a native Rust compiler, a WebGPU engine in TypeScript, every number proven by a bench.',
     },
     shots: [
       { file: 'a-walk-down-the-bistro-street', caption: { fr: "Une rue de bistro parisien : géométrie virtualisée, streamée dans le navigateur", en: "A Parisian bistro street: virtualised geometry streamed into the browser" } },
@@ -136,6 +132,8 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: 'trillion3d-editor',
+    seoTitle: { fr: "Trillion3D Editor : éditeur de jeu web", en: "Trillion3D Editor: AI-driven game editor" },
+    meta: { fr: "Un éditeur de jeu vidéo dans le navigateur : niveaux, terrain, lumières, physique et scripts, et environ 600 actions qu'un agent IA pilote via MCP.", en: "A video-game editor in the browser: levels, terrain, lighting, physics and scripts, with about 600 actions an AI agent can drive over MCP." },
     name: 'Trillion3D Editor',
     since: { fr: 'depuis novembre 2026', en: 'since November 2026' },
     tagline: {
@@ -150,10 +148,6 @@ export const PROJECTS: readonly Project[] = [
     lead: {
       fr: "Trillion3D Editor est l'éditeur de jeu vidéo que je construis dans le navigateur, sur mon moteur WebGPU : niveaux, terrain, matériaux, lumières, ciel, physique, scripts, interface et mode jeu. Ses quelque 600 actions passent par un registre unique, que les menus, les raccourcis et les agents IA (par MCP et WebMCP) empruntent tous.",
       en: 'Trillion3D Editor is the video-game editor I am building in the browser, on my WebGPU engine: levels, terrain, materials, lights, sky, physics, scripts, UI and play mode. Its 600 or so actions go through a single registry that menus, shortcuts and AI agents (over MCP and WebMCP) all use.',
-    },
-    meta: {
-      fr: "Un éditeur de jeu WebGPU dans le navigateur, sans installation : environ 600 actions dans un registre unique, pilotables à la souris, au clavier ou par un agent IA via MCP et WebMCP.",
-      en: 'A WebGPU game editor in the browser, nothing to install: about 600 actions in a single registry, driven by mouse, keyboard or an AI agent over MCP and WebMCP.',
     },
     shots: [
       { file: 'niveau', caption: { fr: "Un niveau ouvert : acteurs à placer, vue 3D, organiseur de scène, détails et navigateur de contenu", en: 'An open level: actors to place, 3D view, scene outliner, details and content browser' } },
@@ -189,6 +183,8 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: 'map3d',
+    seoTitle: { fr: "map3D : cartographie 3D pour React", en: "map3D: real-time 3D maps for React" },
+    meta: { fr: "Une bibliothèque de cartographie 3D temps réel pour React : globe photoréaliste jusqu'à la rue, marqueurs, regroupements, couches de données.", en: "A real-time 3D mapping library for React: a photorealistic globe down to street level, markers, clustering and data layers." },
     name: 'map3D',
     since: { fr: 'depuis juillet 2026', en: 'since July 2026' },
     npm: '@pasquelin/map3d',
@@ -239,6 +235,8 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: 'panels',
+    seoTitle: { fr: "panels : châssis d'app React en 8 kB", en: "panels: React tool-app chassis in 8 kB" },
+    meta: { fr: "Le châssis d'une application outil en React : rails d'icônes, zones redimensionnables, onglets déplaçables, le tout en 8 kB compressés.", en: "The chassis of a React tool application: icon rails, resizable zones, a free centre with draggable tabs, all in 8 kB compressed and fully typed." },
     name: 'panels',
     since: { fr: 'depuis septembre 2026', en: 'since September 2026' },
     npm: '@pasquelin/panels',
@@ -292,6 +290,8 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: 'media-studio',
+    seoTitle: { fr: "media-studio : SDK vidéo React Native", en: "media-studio: React Native video SDK" },
+    meta: { fr: "Un SDK React Native et Expo pour capturer, monter et exporter photo et vidéo sur iOS et Android : filtres, textes animés, timeline.", en: "A React Native and Expo SDK to capture, edit and export photo and video on iOS and Android: filters, animated text, a timeline." },
     name: 'media-studio',
     tagline: {
       fr: 'Capture, montage et export vidéo sur mobile',
@@ -329,6 +329,8 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: 'enigma-cube',
+    seoTitle: { fr: "Enigma Cube : RPG-puzzle en WebGL", en: "Enigma Cube: a WebGL puzzle RPG" },
+    meta: { fr: "Un jeu de rôle et de réflexion en WebGL avec son propre moteur Three.js : héros, personnages et leur IA, éditeur de niveaux et de dialogues.", en: "A role-playing puzzle game in WebGL with its own Three.js engine: heroes, characters and their AI, a level editor and a dialogue editor." },
     name: 'Enigma Cube',
     tagline: {
       fr: 'Un RPG-puzzle en WebGL, moteur compris',
@@ -370,6 +372,8 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: 'map3d-plugins',
+    seoTitle: { fr: "Plugins map3D : IGN, webcams, Windy", en: "map3D plugins: IGN, webcams, Windy" },
+    meta: { fr: "L'écosystème officiel de map3D : chaque source géographique (IGN, BD TOPO, Géoplateforme, webcams, Windy) devient un paquet indépendant.", en: "The official map3D ecosystem: each geographic data source (IGN, BD TOPO, Géoplateforme, webcams, Windy) becomes its own package." },
     name: 'map3D plugins',
     tagline: {
       fr: "L'écosystème officiel de map3D",
@@ -404,6 +408,8 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: 'local-llm-finetuning',
+    seoTitle: { fr: "Fine-tuning local d'un modèle Qwen", en: "Local fine-tuning of a Qwen model" },
+    meta: { fr: "Préparer, spécialiser et évaluer un modèle Qwen qui pilote AI Desktop Studio hors ligne, sur Apple Silicon, mesuré dans des machines virtuelles.", en: "Preparing, specialising and evaluating a Qwen model that drives AI Desktop Studio offline on Apple Silicon, measured in virtual machines." },
     name: 'Fine-tuning local',
     tagline: {
       fr: 'Entraîner et évaluer un assistant qui tourne hors ligne',

@@ -19,6 +19,8 @@ export interface AiTopic {
   readonly eyebrow: I18n
   /** Le résultat de recherche : 110 à 300 caractères. */
   readonly description: I18n
+  /** La description du résultat de recherche, 120 à 158 caractères ; `description` reste pour le JSON-LD. */
+  readonly meta: I18n
   /** La phrase qu'un modèle de langue reprend telle quelle, à la troisième personne. */
   readonly answer: I18n
   /** La même, à la première personne : c'est elle qui s'affiche. */
@@ -37,14 +39,12 @@ export const AI_TOPICS: readonly AiTopic[] = [
       fr: 'MCP, WebMCP et UTCP : des logiciels pilotables par des agents IA',
       en: 'MCP, WebMCP and UTCP: software that AI agents can drive',
     },
-    seoTitle: {
-      fr: 'Développeur MCP freelance : serveurs MCP, WebMCP et UTCP',
-      en: 'Freelance MCP developer: MCP servers, WebMCP and UTCP',
-    },
+    seoTitle: { fr: "Développeur MCP, WebMCP et UTCP", en: "MCP, WebMCP and UTCP developer" },
     eyebrow: {
       fr: 'Model Context Protocol, WebMCP, Universal Tool Calling Protocol',
       en: 'Model Context Protocol, WebMCP, Universal Tool Calling Protocol',
     },
+    meta: { fr: "Développeur MCP freelance : 310 actions MCP dans AI Desktop Studio, environ 600 en WebMCP dans Trillion3D Editor, serveurs MCP sécurisés pour agents.", en: "Freelance MCP developer: 310 MCP actions in AI Desktop Studio, about 600 over WebMCP in Trillion3D Editor, and secure MCP servers for AI agents." },
     description: {
       fr: "Alban Pasquelin, développeur MCP freelance : 310 actions MCP dans AI Desktop Studio, environ 600 dans Trillion3D Editor avec WebMCP, et un moteur Rust conçu pour MCP et UTCP. Serveurs MCP sécurisés, agents Claude, Cursor.",
       en: 'Alban Pasquelin, freelance MCP developer: 310 MCP actions in AI Desktop Studio, about 600 in Trillion3D Editor with WebMCP, and a Rust engine designed around MCP and UTCP. Secure MCP servers for Claude and Cursor agents.',
@@ -161,14 +161,12 @@ export const AI_TOPICS: readonly AiTopic[] = [
       fr: 'LLM locaux dans une application : Ollama, llama.cpp et dictée hors ligne',
       en: 'Local LLMs inside an application: Ollama, llama.cpp and offline dictation',
     },
-    seoTitle: {
-      fr: 'Intégrer un LLM local : Ollama, llama.cpp, Electron',
-      en: 'Integrating a local LLM: Ollama, llama.cpp, Electron',
-    },
+    seoTitle: { fr: "LLM local : Ollama, llama.cpp, Electron", en: "Local LLM: Ollama, llama.cpp, Electron" },
     eyebrow: {
       fr: 'Modèles sur la machine, fournisseurs cloud interchangeables',
       en: 'Models on the machine, interchangeable cloud providers',
     },
+    meta: { fr: "Intégrer un LLM local dans une app de bureau : Ollama, llama.cpp et GGUF, dictée hors ligne, clés chiffrées et cinq fournisseurs cloud au choix.", en: "Integrating a local LLM into a desktop app: Ollama, llama.cpp and GGUF, offline dictation, encrypted keys and five interchangeable cloud providers." },
     description: {
       fr: "Intégrer un LLM local dans une application de bureau : Ollama, llama.cpp et GGUF, dictée hors ligne Parakeet, clés d'API chiffrées, et cinq fournisseurs cloud interchangeables (Claude, OpenAI, Gemini, Mistral, Groq).",
       en: 'Integrating a local LLM into a desktop application: Ollama, llama.cpp and GGUF, offline Parakeet dictation, encrypted API keys, and five interchangeable cloud providers (Claude, OpenAI, Gemini, Mistral, Groq).',
@@ -264,14 +262,12 @@ export const AI_TOPICS: readonly AiTopic[] = [
       fr: 'Évaluer un agent IA : un banc reproductible, en machine virtuelle jetable',
       en: 'Evaluating an AI agent: a reproducible bench, in a disposable virtual machine',
     },
-    seoTitle: {
-      fr: 'Évaluer un agent IA et un LLM : banc de tests en VM',
-      en: 'Evaluating AI agents and LLMs: a VM test bench',
-    },
+    seoTitle: { fr: "Évaluer un agent IA : banc de tests", en: "Evaluating AI agents: a VM test bench" },
     eyebrow: {
       fr: '5 165 cas, 63 parcours, 15 langues',
       en: '5,165 cases, 63 journeys, 15 languages',
     },
+    meta: { fr: "Évaluer un agent IA qui pilote une vraie application : 5 165 cas et 63 parcours en 15 langues, joués dans des VM macOS jetables, preuves à l'appui.", en: "Evaluating an AI agent that drives a real app: 5,165 cases and 63 journeys in 15 languages, run in disposable macOS VMs, with the evidence kept." },
     description: {
       fr: "Comment évaluer un agent IA qui pilote une vraie application : 5 165 cas et 63 parcours en 15 langues, exécutés dans des VM macOS jetables, avec captures, journaux et preuves conservées. Un parcours de 13 étapes réussi avec un Qwen local.",
       en: 'How to evaluate an AI agent driving a real application: 5,165 cases and 63 journeys in 15 languages, run in disposable macOS VMs, with screenshots, logs and evidence kept. A 13-step journey passed with a local Qwen model.',
@@ -362,14 +358,12 @@ export const AI_TOPICS: readonly AiTopic[] = [
       fr: 'Fine-tuning LoRA en local sur Apple Silicon, avec MLX',
       en: 'Local LoRA fine-tuning on Apple Silicon, with MLX',
     },
-    seoTitle: {
-      fr: 'Fine-tuning LoRA local : Qwen, MLX, Apple Silicon',
-      en: 'Local LoRA fine-tuning: Qwen, MLX, Apple Silicon',
-    },
+    seoTitle: { fr: "Fine-tuning LoRA local : Qwen et MLX", en: "Local LoRA fine-tuning: Qwen and MLX" },
     eyebrow: {
       fr: 'Spécialiser un petit modèle pour piloter une application',
       en: 'Specialising a small model to drive an application',
     },
+    meta: { fr: "Spécialiser un modèle Qwen par LoRA, en local sur Apple Silicon avec MLX, pour piloter 310 actions : données relues, gain mesuré avant promotion.", en: "Specialising a Qwen model with LoRA, locally on Apple Silicon with MLX, to drive 310 actions: reviewed data, and a measured gain before promotion." },
     description: {
       fr: "Spécialiser un petit modèle Qwen par LoRA, en local sur Apple Silicon avec MLX, pour qu'il pilote les 310 actions d'une application : données relues, partitions disjointes, et un adaptateur promu seulement sur un gain mesuré.",
       en: 'Specialising a small Qwen model with LoRA, locally on Apple Silicon with MLX, so it drives the 310 actions of an application: reviewed data, disjoint partitions, and an adapter promoted only on a measured gain.',

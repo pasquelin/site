@@ -10,7 +10,7 @@ import {
   InspectorSection,
 } from '@/components/ui/Inspector'
 import { SourceSection } from '@/components/ui/SourceSection'
-import { AI_ANSWER, AI_AT_WORK, AI_BODY, AI_CODE, AI_LEAD, AI_METRICS, AI_PRINCIPLES, AI_SEO_TITLE, AI_TITLE } from '@/content/ai'
+import { AI_AT_WORK, AI_BODY, AI_CODE, AI_LEAD, AI_META, AI_METRICS, AI_PRINCIPLES, AI_SEO_TITLE, AI_TITLE } from '@/content/ai'
 import { AI_TOPICS } from '@/content/ai-topics'
 import { LANGS } from '@/content/site'
 import { UI } from '@/content/ui'
@@ -24,7 +24,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params
   if (!isLang(lang)) return {}
-  return pageMeta({ lang, path: 'ai', title: AI_SEO_TITLE[lang], description: AI_ANSWER[lang] })
+  return pageMeta({ lang, path: 'ai', title: AI_SEO_TITLE[lang], description: AI_META[lang] })
 }
 
 export default async function AiPage({ params }: { params: Promise<{ lang: string }> }) {

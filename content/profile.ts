@@ -41,8 +41,8 @@ export const ANSWER_LEAD: I18n = {
  * les ~70 caractères qu'affiche Google.
  */
 export const SEO_TITLE: I18n = {
-  fr: 'Alban Pasquelin | Architecte et lead dev freelance IA, React, TypeScript',
-  en: 'Alban Pasquelin | Freelance AI architect and tech lead, React, TypeScript',
+  fr: 'Alban Pasquelin | Architecte freelance IA, React, TypeScript',
+  en: 'Alban Pasquelin | Freelance AI architect, React, TypeScript',
 }
 
 /**
@@ -54,8 +54,8 @@ export const SEO_TITLE: I18n = {
  * définit ; les confondre rend l'une trop longue et l'autre trop plate.
  */
 export const META_DESCRIPTION: I18n = {
-  fr: "Architecte et lead tech freelance, vingt ans d'expérience. Je fais évoluer des produits qui ne peuvent pas s'arrêter, pour TF1, Molotov ou Ardian, et je travaille avec l'IA. Paris, Suisse romande ou à distance.",
-  en: 'Freelance software architect and tech lead, twenty years of experience. I move critical products forward without stopping them, for TF1, Molotov or Ardian, and I work with AI. Paris, Switzerland or remote.',
+  fr: "Architecte et lead tech freelance, 20 ans d'expérience : IA, agents MCP, React, TypeScript. TF1, Molotov, Ardian. Paris, Suisse romande ou à distance.",
+  en: 'Freelance architect and tech lead, 20 years of experience: AI, MCP agents, React, TypeScript. TF1, Molotov, Ardian. Paris, Switzerland or remote.',
 }
 
 /** Where he is heading, stated plainly. */

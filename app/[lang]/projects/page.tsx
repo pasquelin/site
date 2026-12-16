@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return pageMeta({
     lang,
     path: 'projects',
-    title: UI.headings.projectsPage[lang],
+    title: UI.meta.projectsTitle[lang],
     description: UI.meta.projectsDescription[lang],
   })
 }
