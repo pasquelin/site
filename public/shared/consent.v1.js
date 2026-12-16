@@ -118,7 +118,7 @@
       if (brush === null) {
         var canvas = document.createElement('canvas')
         canvas.width = canvas.height = 1
-        brush = (canvas.getContext && canvas.getContext('2d')) || false
+        brush = (canvas.getContext && canvas.getContext('2d', { willReadFrequently: true })) || false
       }
       if (!brush) return null
       var onBlack = painted(text, '#000000')
