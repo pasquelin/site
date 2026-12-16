@@ -16,6 +16,10 @@ export const EXPERIENCE: readonly Experience[] = [
       fr: "Alban Pasquelin est cofondateur et CTO de GoSecure, une plateforme de sécurité citoyenne en production depuis 2017 chez des entreprises, des collectivités et des opérateurs de transport, lauréate 2026 du programme Propulse de l'Agence Innovation pour les Transports.",
       en: 'Alban Pasquelin is co-founder and CTO of GoSecure, a public-safety platform in production since 2017 with companies, local authorities and transport operators, selected by the 2026 Propulse programme of the French Transport Innovation Agency.',
     },
+    lead: {
+      fr: "Je suis cofondateur et CTO de GoSecure, une plateforme de sécurité citoyenne en production depuis 2017 chez des entreprises, des collectivités et des opérateurs de transport, lauréate 2026 du programme Propulse de l'Agence Innovation pour les Transports.",
+      en: "I am co-founder and CTO of GoSecure, a public-safety platform in production since 2017 with companies, local authorities and transport operators, selected by the 2026 Propulse programme of the French Transport Innovation Agency.",
+    },
     body: {
       fr: [
         "GoSecure relie une personne en danger aux équipes capables d'intervenir. En cas d'accident, d'incivilité ou de harcèlement, une alerte géolocalisée part du téléphone, avec photo ou vidéo, et arrive sur une console où un opérateur reçoit, qualifie et coordonne la réponse.",
@@ -52,6 +56,10 @@ export const EXPERIENCE: readonly Experience[] = [
     answer: {
       fr: "Alban Pasquelin est CTO de RetroRoads depuis mai 2026, une application grand public dédiée à l'automobile de collection dont il a architecturé les trois briques (API GraphQL, panel d'administration et application mobile Expo), avec un contenu traduit en vingt langues.",
       en: 'Alban Pasquelin has been CTO of RetroRoads since May 2026, a consumer app for classic cars whose three parts he architected (a GraphQL API, an admin panel and an Expo mobile app), with content translated into twenty languages.',
+    },
+    lead: {
+      fr: "Je suis CTO de RetroRoads depuis mai 2026, une application grand public dédiée à l'automobile de collection dont j'ai architecturé les trois briques (API GraphQL, panel d'administration et application mobile Expo), avec un contenu traduit en vingt langues.",
+      en: "I have been CTO of RetroRoads since May 2026, a consumer app for classic cars whose three parts I architected (a GraphQL API, an admin panel and an Expo mobile app), with content translated into twenty languages.",
     },
     body: {
       fr: [
@@ -92,6 +100,10 @@ export const EXPERIENCE: readonly Experience[] = [
       fr: "Alban Pasquelin est intervenu chez Ardian de juillet 2025 à janvier 2026 sur la refonte d'un outil métier stratégique : modernisation de la stack et de l'expérience utilisateur, design system et intégration des maquettes Figma.",
       en: 'Alban Pasquelin worked at Ardian from July 2025 to January 2026 on the rebuild of a strategic internal tool: stack and user-experience modernisation, a design system, and Figma implementation.',
     },
+    lead: {
+      fr: "Chez Ardian, de juillet 2025 à janvier 2026, j'ai travaillé sur la refonte d'un outil métier stratégique : modernisation de la stack et de l'expérience utilisateur, design system et intégration des maquettes Figma.",
+      en: "At Ardian, from July 2025 to January 2026, I worked on the rebuild of a strategic internal tool: stack and user-experience modernisation, a design system, and Figma implementation.",
+    },
     body: {
       fr: [
         "Ardian est une société d'investissement. L'outil refondu est utilisé quotidiennement par les équipes métier : il ne pouvait pas devenir plus lent ni moins fiable en changeant de peau.",
@@ -122,6 +134,10 @@ export const EXPERIENCE: readonly Experience[] = [
     answer: {
       fr: "Alban Pasquelin a piloté la refonte du CMS Edito de TF1 de janvier 2024 à juillet 2025, migrant le front de Vue.js vers React avec un TypeScript intégral, sans rupture d'intégrité des données et avec plus de 30 % de temps de chargement gagnés.",
       en: 'Alban Pasquelin led the rebuild of TF1\'s Edito CMS from January 2024 to July 2025, migrating the front end from Vue.js to React with end-to-end TypeScript, preserving data integrity throughout and cutting load times by more than 30%.',
+    },
+    lead: {
+      fr: "De janvier 2024 à juillet 2025, j'ai piloté la refonte du CMS Edito de TF1 : migration du front de Vue.js vers React avec un TypeScript intégral, sans rupture d'intégrité des données, et plus de 30 % de temps de chargement gagnés.",
+      en: "From January 2024 to July 2025, I led the rebuild of TF1's Edito CMS: the front end moved from Vue.js to React with end-to-end TypeScript, data integrity held throughout, and load times dropped by more than 30%.",
     },
     body: {
       fr: [
@@ -161,6 +177,10 @@ export const EXPERIENCE: readonly Experience[] = [
       fr: "Alban Pasquelin a été architecte IPTV chez e-TF1 de janvier 2021 à janvier 2024, refondant MyTF1 sur l'ensemble des box opérateurs françaises depuis une seule base de code (Android TV, WebOS et WPE), avec publicité dynamique SCTE-35 intégrée à l'écosystème Freewheel.",
       en: 'Alban Pasquelin was IPTV architect at e-TF1 from January 2021 to January 2024, rebuilding MyTF1 across every French operator set-top box from a single codebase (Android TV, WebOS and WPE), with SCTE-35 dynamic ad insertion integrated into the Freewheel stack.',
     },
+    lead: {
+      fr: "De janvier 2021 à janvier 2024, j'ai été architecte IPTV chez e-TF1 : j'ai refondu MyTF1 sur l'ensemble des box opérateurs françaises depuis une seule base de code (Android TV, WebOS et WPE), avec publicité dynamique SCTE-35 intégrée à l'écosystème Freewheel.",
+      en: "From January 2021 to January 2024, I was IPTV architect at e-TF1: I rebuilt MyTF1 across every French operator set-top box from a single codebase (Android TV, WebOS and WPE), with SCTE-35 dynamic ad insertion integrated into the Freewheel stack.",
+    },
     body: {
       fr: [
         "L'application TF1 doit tourner sur les box de tous les opérateurs français. Chaque box a son système, sa télécommande et sa puissance, et certaines ont dix ans. La réponse habituelle est d'écrire une application par système, puis de les maintenir séparément.",
@@ -199,6 +219,10 @@ export const EXPERIENCE: readonly Experience[] = [
       fr: "Alban Pasquelin a été développeur front senior chez Innso de mars 2019 à décembre 2020, refondant la plateforme de relation client et construisant un studio de conception de chatbots.",
       en: 'Alban Pasquelin was a senior front-end developer at Innso from March 2019 to December 2020, rebuilding the customer-relations platform and building a chatbot design studio.',
     },
+    lead: {
+      fr: "De mars 2019 à décembre 2020, j'ai été développeur front senior chez Innso : j'ai refondu la plateforme de relation client et construit un studio de conception de chatbots.",
+      en: "From March 2019 to December 2020, I was a senior front-end developer at Innso: I rebuilt the customer-relations platform and built a chatbot design studio.",
+    },
     body: {
       fr: [
         "Refonte de la plateforme de relation client : architecture front, et un studio dans lequel des équipes non techniques dessinent des parcours de chatbot au lieu de les faire coder.",
@@ -226,6 +250,10 @@ export const EXPERIENCE: readonly Experience[] = [
     answer: {
       fr: "Alban Pasquelin a conçu et développé chez Infopro Digital, de décembre 2018 à mars 2019, une plateforme de webinars en temps réel en Vue.js et OpenTok, qui a permis au groupe d'internaliser les événements virtuels de ses marques médias B2B.",
       en: 'From December 2018 to March 2019, Alban Pasquelin designed and built a real-time webinar platform at Infopro Digital in Vue.js and OpenTok, which let the group bring the virtual events of its B2B media brands in-house.',
+    },
+    lead: {
+      fr: "De décembre 2018 à mars 2019, j'ai conçu et développé chez Infopro Digital une plateforme de webinars en temps réel en Vue.js et OpenTok, qui a permis au groupe d'internaliser les événements virtuels de ses marques médias B2B.",
+      en: "From December 2018 to March 2019, I designed and built a real-time webinar platform at Infopro Digital in Vue.js and OpenTok, which let the group bring the virtual events of its B2B media brands in-house.",
     },
     body: {
       fr: [
@@ -258,6 +286,10 @@ export const EXPERIENCE: readonly Experience[] = [
       fr: "Alban Pasquelin a dirigé chez Staffmatch, de février à décembre 2018, le développement en Angular 5 du back-office administrateur de la plateforme qui met en relation entreprises et intérimaires.",
       en: 'From February to December 2018, Alban Pasquelin led the Angular 5 development of the admin back office at Staffmatch, the platform matching companies with temporary staff.',
     },
+    lead: {
+      fr: "De février à décembre 2018, j'ai dirigé chez Staffmatch le développement en Angular 5 du back-office administrateur de la plateforme qui met en relation entreprises et intérimaires.",
+      en: "From February to December 2018, I led the Angular 5 development of the admin back office at Staffmatch, the platform matching companies with temporary staff.",
+    },
     body: {
       fr: [
         "Staffmatch met en relation des entreprises et du personnel intérimaire. Le back-office est le cœur du système : c'est là que les missions d'intérim se gèrent et s'optimisent.",
@@ -288,6 +320,10 @@ export const EXPERIENCE: readonly Experience[] = [
     answer: {
       fr: "Alban Pasquelin a piloté pour DonkeyCode, d'août 2017 à janvier 2018, la refonte complète du site d'Equidia TV, la chaîne de référence des courses hippiques en France : front-office et back-office en Angular 5, sur une API PHP et Symfony.",
       en: "From August 2017 to January 2018, for DonkeyCode, Alban Pasquelin led the complete rebuild of the Equidia TV website, France's reference channel for horse racing: front office and back office in Angular 5, on a PHP and Symfony API.",
+    },
+    lead: {
+      fr: "D'août 2017 à janvier 2018, pour DonkeyCode, j'ai piloté la refonte complète du site d'Equidia TV, la chaîne de référence des courses hippiques en France : front-office et back-office en Angular 5, sur une API PHP et Symfony.",
+      en: "From August 2017 to January 2018, for DonkeyCode, I led the complete rebuild of the Equidia TV website, France's reference channel for horse racing: front office and back office in Angular 5, on a PHP and Symfony API.",
     },
     body: {
       fr: [
@@ -320,6 +356,10 @@ export const EXPERIENCE: readonly Experience[] = [
       fr: "Alban Pasquelin a développé et maintenu pour Hubee, de septembre à décembre 2017, l'application Apple TV d'Arte, écrite en TVML et TVJS.",
       en: "From September to December 2017, working through Hubee, Alban Pasquelin built and maintained Arte's Apple TV app, written in TVML and TVJS.",
     },
+    lead: {
+      fr: "De septembre à décembre 2017, pour Hubee, j'ai développé et maintenu l'application Apple TV d'Arte, écrite en TVML et TVJS.",
+      en: "From September to December 2017, working through Hubee, I built and maintained Arte's Apple TV app, written in TVML and TVJS.",
+    },
     body: {
       fr: [
         "L'application Apple TV d'Arte donne accès au catalogue de la chaîne depuis le salon. Elle est écrite en TVML et TVJS, les technologies d'Apple pour les applications tvOS.",
@@ -349,6 +389,10 @@ export const EXPERIENCE: readonly Experience[] = [
     answer: {
       fr: "Alban Pasquelin a été directeur R&D et stratégie produit chez Amplement de janvier à mai 2017, à la tête d'une équipe de développeurs, de designers et de spécialistes marketing, sur la refonte de l'expérience utilisateur et l'exploitation des données.",
       en: 'Alban Pasquelin was R&D and product strategy director at Amplement from January to May 2017, leading a team of developers, designers and marketing specialists on the user-experience overhaul and the use of data.',
+    },
+    lead: {
+      fr: "De janvier à mai 2017, j'ai été directeur R&D et stratégie produit chez Amplement, à la tête d'une équipe de développeurs, de designers et de spécialistes marketing, sur la refonte de l'expérience utilisateur et l'exploitation des données.",
+      en: "From January to May 2017, I was R&D and product strategy director at Amplement, leading a team of developers, designers and marketing specialists on the user-experience overhaul and the use of data.",
     },
     body: {
       fr: [
@@ -384,6 +428,10 @@ export const EXPERIENCE: readonly Experience[] = [
       fr: "Alban Pasquelin a été le premier responsable du pôle TV de Molotov TV de février 2015 à décembre 2016, de la phase de démarrage jusqu'à la sortie du service, qui a reçu le prix Apple Application de l'année 2016.",
       en: 'Alban Pasquelin was the first head of the TV division at Molotov TV from February 2015 to December 2016, from the startup\'s early phase through to the launch of the service, which won Apple App of the Year 2016.',
     },
+    lead: {
+      fr: "De février 2015 à décembre 2016, j'ai été le premier responsable du pôle TV de Molotov TV, de la phase de démarrage jusqu'à la sortie du service, qui a reçu le prix Apple Application de l'année 2016.",
+      en: "From February 2015 to December 2016, I was the first head of the TV division at Molotov TV, from the startup's early phase through to the launch of the service, which won Apple App of the Year 2016.",
+    },
     body: {
       fr: [
         "Molotov réinventait la télévision en France. Je suis arrivé au démarrage et j'ai structuré le pôle TV : l'équipe, le backlog produit, la méthode de développement.",
@@ -416,6 +464,10 @@ export const EXPERIENCE: readonly Experience[] = [
     answer: {
       fr: "De 2012 à 2015, chez Business Lab, Alban Pasquelin a été lead développeur puis chef de projet technique, à la tête d'une équipe de dix personnes pour Peugeot, Leroy Merlin et le comparateur de prix d'E.Leclerc, avec deux TOPCOM d'Or et le Grand prix Stratégies du digital.",
       en: "From 2012 to 2015, at Business Lab, Alban Pasquelin was lead developer and then technical project manager, heading a team of ten for Peugeot, Leroy Merlin and the E.Leclerc price comparator, winning two TOPCOM d'Or awards and the Grand prix Stratégies du digital.",
+    },
+    lead: {
+      fr: "De 2012 à 2015, chez Business Lab, j'ai été lead développeur puis chef de projet technique, à la tête d'une équipe de dix personnes pour Peugeot, Leroy Merlin et le comparateur de prix d'E.Leclerc, avec deux TOPCOM d'Or et le Grand prix Stratégies du digital.",
+      en: "From 2012 to 2015, at Business Lab, I was lead developer and then technical project manager, heading a team of ten for Peugeot, Leroy Merlin and the E.Leclerc price comparator, winning two TOPCOM d'Or awards and the Grand prix Stratégies du digital.",
     },
     body: {
       fr: [

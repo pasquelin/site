@@ -95,6 +95,13 @@ export interface Experience {
    * page on its own.
    */
   readonly answer: I18n
+  /**
+   * La même chose, à la première personne : c'est elle qui s'affiche. Le site
+   * est le mien et parle avec ma voix ; `answer`, à la troisième personne,
+   * reste réservée aux machines (JSON-LD, llms.txt, cv.json), où une phrase
+   * sortie de son contexte doit encore dire de qui elle parle.
+   */
+  readonly lead: I18n
   /** Plain-language body. Each entry is a paragraph. No jargon without a gloss. */
   readonly body: I18nList
   readonly metrics: readonly Metric[]
@@ -115,6 +122,13 @@ export interface Project {
   /** Rendered as the TypeScript signature in dev mode. */
   readonly fn: string
   readonly answer: I18n
+  /**
+   * La même chose, à la première personne : c'est elle qui s'affiche. Le site
+   * est le mien et parle avec ma voix ; `answer`, à la troisième personne,
+   * reste réservée aux machines (JSON-LD, llms.txt, cv.json), où une phrase
+   * sortie de son contexte doit encore dire de qui elle parle.
+   */
+  readonly lead: I18n
   /**
    * Description pour les résultats de recherche, quand `answer` est trop
    * longue pour ce rôle. Sans elle, `answer` sert des deux.

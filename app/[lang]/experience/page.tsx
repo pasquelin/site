@@ -53,7 +53,7 @@ export default async function ExperienceIndex({ params }: { params: Promise<{ la
                       </span>
                     ) : null}
                   </div>
-                  <p className="measure mt-2 text-[14px] leading-relaxed text-fg">{e.answer[lang]}</p>
+                  <p className="measure mt-2 text-[14px] leading-relaxed text-fg">{e.lead[lang]}</p>
                 </div>
               </div>
             </Link>

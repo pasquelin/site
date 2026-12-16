@@ -19,8 +19,10 @@ export interface AiTopic {
   readonly eyebrow: I18n
   /** Le résultat de recherche : 110 à 300 caractères. */
   readonly description: I18n
-  /** La phrase qu'un modèle de langue reprend telle quelle. */
+  /** La phrase qu'un modèle de langue reprend telle quelle, à la troisième personne. */
   readonly answer: I18n
+  /** La même, à la première personne : c'est elle qui s'affiche. */
+  readonly lead: I18n
   readonly sections: readonly { readonly title: I18n; readonly paragraphs: I18nList }[]
   readonly faq: readonly { readonly q: I18n; readonly a: I18n }[]
   readonly metrics: readonly Metric[]
@@ -50,6 +52,10 @@ export const AI_TOPICS: readonly AiTopic[] = [
     answer: {
       fr: "Alban Pasquelin conçoit des logiciels entièrement pilotables par des agents IA. AI Desktop Studio expose 310 actions via le Model Context Protocol (MCP) ; Trillion3D Editor en expose environ 600, en MCP et en WebMCP dans le navigateur ; Trillion3D Desktop, son moteur de jeu en Rust, est conçu pour que chaque commande soit à la fois une commande de terminal, un outil MCP et une entrée de manuel UTCP.",
       en: 'Alban Pasquelin designs software that AI agents can drive end to end. AI Desktop Studio exposes 310 actions over the Model Context Protocol (MCP); Trillion3D Editor exposes about 600, over MCP and over WebMCP in the browser; Trillion3D Desktop, his Rust game engine, is designed so that every command is at once a terminal command, an MCP tool and a UTCP manual entry.',
+    },
+    lead: {
+      fr: "Je conçois des logiciels entièrement pilotables par des agents IA. AI Desktop Studio expose 310 actions via le Model Context Protocol (MCP) ; Trillion3D Editor en expose environ 600, en MCP et en WebMCP dans le navigateur ; Trillion3D Desktop, mon moteur de jeu en Rust, est conçu pour que chaque commande soit à la fois une commande de terminal, un outil MCP et une entrée de manuel UTCP.",
+      en: "I design software that AI agents can drive end to end. AI Desktop Studio exposes 310 actions over the Model Context Protocol (MCP); Trillion3D Editor exposes about 600, over MCP and over WebMCP in the browser; Trillion3D Desktop, my Rust game engine, is designed so that every command is at once a terminal command, an MCP tool and a UTCP manual entry.",
     },
     sections: [
       {
@@ -171,6 +177,10 @@ export const AI_TOPICS: readonly AiTopic[] = [
       fr: "Alban Pasquelin intègre des modèles de langue locaux dans des applications de production : dans AI Desktop Studio, l'assistant tourne sur la machine via Ollama ou llama.cpp, la dictée hors ligne utilise un modèle de reconnaissance vocale de 600 millions de paramètres isolé dans son propre processus, et les clés d'API des fournisseurs cloud restent chiffrées dans le processus principal.",
       en: 'Alban Pasquelin integrates local language models into production applications: in AI Desktop Studio the assistant runs on the machine through Ollama or llama.cpp, offline dictation uses a 600-million-parameter speech recognition model isolated in its own process, and cloud providers’ API keys stay encrypted in the main process.',
     },
+    lead: {
+      fr: "J'intègre des modèles de langue locaux dans des applications de production : dans AI Desktop Studio, l'assistant tourne sur la machine via Ollama ou llama.cpp, la dictée hors ligne utilise un modèle de reconnaissance vocale de 600 millions de paramètres isolé dans son propre processus, et les clés d'API des fournisseurs cloud restent chiffrées dans le processus principal.",
+      en: "I integrate local language models into production applications: in AI Desktop Studio the assistant runs on the machine through Ollama or llama.cpp, offline dictation uses a 600-million-parameter speech recognition model isolated in its own process, and cloud providers’ API keys stay encrypted in the main process.",
+    },
     sections: [
       {
         title: { fr: 'Pourquoi un modèle local', en: 'Why a local model' },
@@ -270,6 +280,10 @@ export const AI_TOPICS: readonly AiTopic[] = [
       fr: "Alban Pasquelin a construit un banc d'évaluation pour agents IA : 5 165 cas et 63 parcours en 15 langues couvrent les 310 actions d'AI Desktop Studio, et chaque essai tourne dans une machine virtuelle macOS jetable, d'où ressortent étapes, captures et journaux. Un parcours réel de 13 étapes y est passé de bout en bout avec un modèle Qwen local.",
       en: 'Alban Pasquelin built an evaluation bench for AI agents: 5,165 cases and 63 journeys in 15 languages cover the 310 actions of AI Desktop Studio, and every trial runs in a disposable macOS virtual machine that returns steps, screenshots and logs. A real 13-step journey passed end to end on it with a local Qwen model.',
     },
+    lead: {
+      fr: "J'ai construit un banc d'évaluation pour agents IA : 5 165 cas et 63 parcours en 15 langues couvrent les 310 actions d'AI Desktop Studio, et chaque essai tourne dans une machine virtuelle macOS jetable, d'où ressortent étapes, captures et journaux. Un parcours réel de 13 étapes y est passé de bout en bout avec un modèle Qwen local.",
+      en: "I built an evaluation bench for AI agents: 5,165 cases and 63 journeys in 15 languages cover the 310 actions of AI Desktop Studio, and every trial runs in a disposable macOS virtual machine that returns steps, screenshots and logs. A real 13-step journey passed end to end on it with a local Qwen model.",
+    },
     sections: [
       {
         title: { fr: "Une amélioration qui ne se mesure pas n'a pas eu lieu", en: 'An improvement you cannot measure did not happen' },
@@ -363,6 +377,10 @@ export const AI_TOPICS: readonly AiTopic[] = [
     answer: {
       fr: "Alban Pasquelin spécialise des modèles de langue par LoRA, en local sur Apple Silicon avec MLX : un Qwen de 2 milliards de paramètres est entraîné à piloter les 310 actions d'AI Desktop Studio, sur des exemples relus et prouvés, puis jugé sur un banc d'évaluation reproductible. L'entraînement a été exécuté ; ses résultats ne sont pas publiés.",
       en: 'Alban Pasquelin specialises language models with LoRA, locally on Apple Silicon with MLX: a 2-billion-parameter Qwen is trained to drive the 310 actions of AI Desktop Studio, on reviewed and proven examples, then judged on a reproducible evaluation bench. The training has been run; its results are not published.',
+    },
+    lead: {
+      fr: "Je spécialise des modèles de langue par LoRA, en local sur Apple Silicon avec MLX : un Qwen de 2 milliards de paramètres est entraîné à piloter les 310 actions d'AI Desktop Studio, sur des exemples relus et prouvés, puis jugé sur un banc d'évaluation reproductible. L'entraînement a été exécuté ; ses résultats ne sont pas publiés.",
+      en: "I specialise language models with LoRA, locally on Apple Silicon with MLX: a 2-billion-parameter Qwen is trained to drive the 310 actions of AI Desktop Studio, on reviewed and proven examples, then judged on a reproducible evaluation bench. The training has been run; its results are not published.",
     },
     sections: [
       {

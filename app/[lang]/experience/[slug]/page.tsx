@@ -82,7 +82,7 @@ export default async function ExperiencePage({
       }
     >
       <div className="space-y-8">
-        <Answer>{exp.answer[lang]}</Answer>
+        <Answer>{exp.lead[lang]}</Answer>
         <SourceSection
           signature={exp.fn}
           docTitle={[exp.company, exp.role[lang], period].filter(Boolean).join(' · ')}

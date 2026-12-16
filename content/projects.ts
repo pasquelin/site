@@ -14,6 +14,10 @@ export const PROJECTS: readonly Project[] = [
       fr: "AI Desktop Studio est un studio de création générative pour ordinateur de bureau, construit seul par Alban Pasquelin : 310 actions MCP réparties en 26 familles, sept espaces de travail pour l'image, la vidéo, la 3D, l'audio, les matières et les ciels, en Electron, React 19, Three.js, PixiJS et SQLite.",
       en: 'AI Desktop Studio is a desktop generative creation studio built solo by Alban Pasquelin: 310 MCP actions across 26 families, seven workspaces covering image, video, 3D, audio, materials and skyboxes, in Electron, React 19, Three.js, PixiJS and SQLite.',
     },
+    lead: {
+      fr: "AI Desktop Studio est un studio de création générative pour ordinateur de bureau, que j'ai construit seul : 310 actions MCP réparties en 26 familles, sept espaces de travail pour l'image, la vidéo, la 3D, l'audio, les matières et les ciels, en Electron, React 19, Three.js, PixiJS et SQLite.",
+      en: "AI Desktop Studio is a desktop generative creation studio I built solo: 310 MCP actions across 26 families, seven workspaces covering image, video, 3D, audio, materials and skyboxes, in Electron, React 19, Three.js, PixiJS and SQLite.",
+    },
     meta: {
       fr: "Un studio de création générative sur le bureau, construit seul : 310 actions pilotables par un agent via MCP, sept espaces de travail, et des modèles qui tournent en local. Electron, React 19, Three.js.",
       en: 'A generative creation studio on the desktop, built solo: 310 agent-drivable actions over MCP, seven workspaces, and models that run locally. Electron, React 19, Three.js.',
@@ -58,6 +62,10 @@ export const PROJECTS: readonly Project[] = [
     answer: {
       fr: "Trillion3D est un moteur de rendu temps réel pour le web construit par Alban Pasquelin : un compilateur natif en Rust découpe les modèles 3D en grappes de 128 triangles, et un moteur WebGPU en TypeScript, avec repli WebGL2, les diffuse sous un budget mémoire fixe, avec tri par la carte graphique, antialiasing temporel et éclairage dynamique.",
       en: 'Trillion3D is a real-time rendering engine for the web built by Alban Pasquelin: a native Rust compiler splits 3D models into clusters of 128 triangles, and a WebGPU engine in TypeScript, with a WebGL2 fallback, streams them under a fixed memory budget with GPU-driven culling, temporal antialiasing and dynamic lighting.',
+    },
+    lead: {
+      fr: "Trillion3D est le moteur de rendu temps réel pour le web que j'ai construit : un compilateur natif en Rust découpe les modèles 3D en grappes de 128 triangles, et un moteur WebGPU en TypeScript, avec repli WebGL2, les diffuse sous un budget mémoire fixe, avec tri par la carte graphique, antialiasing temporel et éclairage dynamique.",
+      en: "Trillion3D is the real-time rendering engine for the web I built: a native Rust compiler splits 3D models into clusters of 128 triangles, and a WebGPU engine in TypeScript, with a WebGL2 fallback, streams them under a fixed memory budget with GPU-driven culling, temporal antialiasing and dynamic lighting.",
     },
     meta: {
       fr: "Un moteur de rendu web qui affiche des scènes massives sous un budget mémoire fixe : compilateur natif en Rust, moteur WebGPU en TypeScript, chaque chiffre prouvé par un banc de mesure.",
@@ -104,6 +112,10 @@ export const PROJECTS: readonly Project[] = [
       fr: "map3D est une bibliothèque de cartographie 3D temps réel pour React, écrite par Alban Pasquelin : globe photoréaliste sur les tuiles 3D Google jusqu'au niveau de la rue, marqueurs et regroupements en DOM, éditeur de dessin géospatial, moteur Three.js impératif sous une surface déclarative.",
       en: 'map3D is a real-time 3D mapping library for React by Alban Pasquelin: a photorealistic globe on Google 3D Tiles down to street level, DOM markers and clusters, a geospatial drawing editor, an imperative Three.js engine under a declarative surface.',
     },
+    lead: {
+      fr: "map3D est ma bibliothèque de cartographie 3D temps réel pour React : globe photoréaliste sur les tuiles 3D Google jusqu'au niveau de la rue, marqueurs et regroupements en DOM, éditeur de dessin géospatial, moteur Three.js impératif sous une surface déclarative.",
+      en: "map3D is my real-time 3D mapping library for React: a photorealistic globe on Google 3D Tiles down to street level, DOM markers and clusters, a geospatial drawing editor, an imperative Three.js engine under a declarative surface.",
+    },
     body: {
       fr: [
         "Un globe photoréaliste que l'on traverse de l'orbite jusqu'au trottoir, sans coupure. Les bâtiments sont les vrais bâtiments, texturés depuis les tuiles 3D de Google.",
@@ -142,6 +154,10 @@ export const PROJECTS: readonly Project[] = [
     answer: {
       fr: "panels est une bibliothèque React d'Alban Pasquelin qui fournit le châssis d'une application outil (rails d'icônes, zones redimensionnables, centre libre avec onglets déplaçables) en 8 kB compressés, sans aucune dépendance, sous licence MIT.",
       en: 'panels is a React library by Alban Pasquelin providing the chassis of a tool application (icon rails, resizable zones, a free centre with draggable tabs) in 8 kB gzipped, with zero dependencies, MIT licensed.',
+    },
+    lead: {
+      fr: "panels est ma bibliothèque React qui fournit le châssis d'une application outil (rails d'icônes, zones redimensionnables, centre libre avec onglets déplaçables) en 8 kB compressés, sans aucune dépendance, sous licence MIT.",
+      en: "panels is my React library providing the chassis of a tool application (icon rails, resizable zones, a free centre with draggable tabs) in 8 kB gzipped, with zero dependencies, MIT licensed.",
     },
     body: {
       fr: [
@@ -183,6 +199,10 @@ export const PROJECTS: readonly Project[] = [
       fr: "media-studio est un SDK React Native et Expo d'Alban Pasquelin pour la capture photo et vidéo, le montage et l'export sur iOS et Android : filtres, textes animés, autocollants, transitions, timeline et export en tâche de fond, avec un cœur entièrement sans interface.",
       en: 'media-studio is a React Native and Expo SDK by Alban Pasquelin for photo and video capture, editing and export on iOS and Android: filters, animated text, stickers, transitions, a timeline and background export, with a fully headless core.',
     },
+    lead: {
+      fr: "media-studio est mon SDK React Native et Expo pour la capture photo et vidéo, le montage et l'export sur iOS et Android : filtres, textes animés, autocollants, transitions, timeline et export en tâche de fond, avec un cœur entièrement sans interface.",
+      en: "media-studio is my React Native and Expo SDK for photo and video capture, editing and export on iOS and Android: filters, animated text, stickers, transitions, a timeline and background export, with a fully headless core.",
+    },
     body: {
       fr: [
         "Tout ce qu'attend un utilisateur d'application mobile en 2026 : filmer, couper, ajouter du texte animé, des autocollants, des transitions, puis exporter, sans que l'application ne bloque pendant le rendu.",
@@ -215,6 +235,10 @@ export const PROJECTS: readonly Project[] = [
     answer: {
       fr: "Enigma Cube est un jeu de rôle et de réflexion en WebGL construit par Alban Pasquelin, avec son propre moteur Three.js : héros, personnages non joueurs et leur intelligence, éditeur de niveaux, éditeur de cartes et banque de 43 modèles 3D.",
       en: 'Enigma Cube is a WebGL puzzle role-playing game built by Alban Pasquelin with its own Three.js engine: hero, non-player characters and their behaviour, a level editor, a map editor and a bank of 43 3D models.',
+    },
+    lead: {
+      fr: "Enigma Cube est un jeu de rôle et de réflexion en WebGL que j'ai construit avec mon propre moteur Three.js : héros, personnages non joueurs et leur intelligence, éditeur de niveaux, éditeur de cartes et banque de 43 modèles 3D.",
+      en: "Enigma Cube is a WebGL puzzle role-playing game I built with my own Three.js engine: hero, non-player characters and their behaviour, a level editor, a map editor and a bank of 43 3D models.",
     },
     body: {
       fr: [
@@ -250,6 +274,10 @@ export const PROJECTS: readonly Project[] = [
       fr: "Les plugins map3D d'Alban Pasquelin forment un monorepo pnpm où chaque source de données géographiques (IGN, BD TOPO, Géoplateforme, webcams, Windy) devient un paquet indépendant.",
       en: 'Alban Pasquelin\'s map3D plugins form a pnpm monorepo where each geographic data source (IGN, BD TOPO, Géoplateforme, webcams, Windy) becomes an independent package.',
     },
+    lead: {
+      fr: "Mes plugins map3D forment un monorepo pnpm où chaque source de données géographiques (IGN, BD TOPO, Géoplateforme, webcams, Windy) devient un paquet indépendant.",
+      en: "My map3D plugins form a pnpm monorepo where each geographic data source (IGN, BD TOPO, Géoplateforme, webcams, Windy) becomes an independent package.",
+    },
     body: {
       fr: [
         "Un plugin, un paquet. On installe la donnée dont on a besoin (cadastre français, webcams, météo), et rien d'autre.",
@@ -279,6 +307,10 @@ export const PROJECTS: readonly Project[] = [
     answer: {
       fr: "Alban Pasquelin a construit un harnais de préparation et d'évaluation pour spécialiser un modèle Qwen multilingue destiné à piloter AI Desktop Studio, exécuté localement sur Apple Silicon dans des machines virtuelles Tart.",
       en: 'Alban Pasquelin built a preparation and evaluation harness to specialise a multilingual Qwen model driving AI Desktop Studio, run locally on Apple Silicon inside Tart virtual machines.',
+    },
+    lead: {
+      fr: "J'ai construit un harnais de préparation et d'évaluation pour spécialiser un modèle Qwen multilingue destiné à piloter AI Desktop Studio, exécuté localement sur Apple Silicon dans des machines virtuelles Tart.",
+      en: "I built a preparation and evaluation harness to specialise a multilingual Qwen model driving AI Desktop Studio, run locally on Apple Silicon inside Tart virtual machines.",
     },
     body: {
       fr: [

@@ -10,7 +10,7 @@ import {
   InspectorSection,
 } from '@/components/ui/Inspector'
 import { SourceSection } from '@/components/ui/SourceSection'
-import { AI_ANSWER, AI_AT_WORK, AI_BODY, AI_CODE, AI_METRICS, AI_PRINCIPLES, AI_SEO_TITLE, AI_TITLE } from '@/content/ai'
+import { AI_ANSWER, AI_AT_WORK, AI_BODY, AI_CODE, AI_LEAD, AI_METRICS, AI_PRINCIPLES, AI_SEO_TITLE, AI_TITLE } from '@/content/ai'
 import { AI_TOPICS } from '@/content/ai-topics'
 import { LANGS } from '@/content/site'
 import { UI } from '@/content/ui'
@@ -57,7 +57,7 @@ export default async function AiPage({ params }: { params: Promise<{ lang: strin
       }
     >
       <div className="space-y-8">
-        <Answer>{AI_ANSWER[lang]}</Answer>
+        <Answer>{AI_LEAD[lang]}</Answer>
         <SourceSection
           signature="function driveWithAgents(studio: DesktopStudio): AgentSurface"
           docTitle={AI_TITLE[lang]}
