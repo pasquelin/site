@@ -8,12 +8,12 @@ import { DevModeHint } from '@/components/ui/DevModeHint'
 import { Engagements } from '@/components/ui/Engagements'
 import { Metrics } from '@/components/ui/Metrics'
 import { ModeOnly } from '@/components/ui/ModeOnly'
-import { ProjectCard } from '@/components/ui/ProjectCard'
+import { ProjectCard, StartupCard } from '@/components/ui/ProjectCard'
 import { ShowMoreList } from '@/components/ui/ShowMoreList'
 import { AI_AT_WORK } from '@/content/ai'
 import { AI_TOPICS } from '@/content/ai-topics'
 import { BRANDS } from '@/content/brands'
-import { EXPERIENCE } from '@/content/experience'
+import { EXPERIENCE, STARTUPS } from '@/content/experience'
 import { PROJECTS } from '@/content/projects'
 import {
   AWARDS,
@@ -300,6 +300,15 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               ),
             }))}
           />
+        </section>
+
+        <section className={SECTION}>
+          <h2 className={HEADING}>{UI.headings.startups[lang]}</h2>
+          <ul className="grid gap-x-3 gap-y-3 sm:grid-cols-2">
+            {STARTUPS.map((e) => (
+              <StartupCard key={e.slug} exp={e} lang={lang} />
+            ))}
+          </ul>
         </section>
 
         <section className={SECTION}>

@@ -16,7 +16,7 @@ function subscribe(callback: () => void) {
 const serverConsent = (): Consent => null
 
 export function AnalyticsSettings() {
-  return <button type="button" data-analytics-ignore className="rounded px-1.5 py-0.5 hover:bg-ink-800 hover:text-fg-bright"
+  return <button type="button" data-analytics-ignore className="inline-flex min-h-6 items-center rounded px-1.5 hover:bg-ink-800 hover:text-fg-bright"
     onClick={() => window.dispatchEvent(new Event(SETTINGS_EVENT))}>Cookies</button>
 }
 
@@ -100,7 +100,7 @@ export function Analytics({ lang }: { lang: Lang }) {
       <p>{fr
         ? 'Avec votre accord, Google Analytics utilise des cookies pour mesurer les visites et les interactions avec ce site. Les informations saisies dans le formulaire et le terminal ne sont pas transmises à Google. Votre choix est conservé 6 mois et peut être modifié via « Cookies » en bas de page.'
         : 'With your permission, Google Analytics uses cookies to measure visits and interactions with this site. Information typed in the form and terminal is not sent to Google. Your choice is saved for 6 months and can be changed using “Cookies” at the bottom of the page.'}</p>
-      <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-amber underline underline-offset-4">{fr ? 'Utilisation des données par Google' : 'How Google uses data'}</a>
+      <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-amber underline underline-offset-4">{fr ? 'Utilisation des données par Google' : 'How Google uses data'}<span className="sr-only">{fr ? ' (nouvel onglet)' : ' (opens in a new tab)'}</span></a>
       <div className="mt-4 flex flex-wrap gap-3">
         <button type="button" onClick={() => choose('denied')} className="rounded border border-line px-4 py-2 text-fg-bright hover:bg-ink-800">{fr ? 'Refuser' : 'Decline'}</button>
         <button type="button" onClick={() => choose('granted')} className="rounded border border-line px-4 py-2 text-fg-bright hover:bg-ink-800">{fr ? 'Accepter' : 'Accept'}</button>

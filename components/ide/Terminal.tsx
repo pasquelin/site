@@ -216,7 +216,7 @@ export function Terminal({
       <div className="flex h-9 shrink-0 items-center gap-1 border-b border-line-soft bg-rail px-2">
         <span className="shrink-0 pr-2 text-[12px] font-medium text-fg-bright">{c.label}</span>
 
-        <div role="tablist" aria-label={c.label} className="flex min-w-0 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div role="group" aria-label={c.label} className="flex min-w-0 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {sessions.map((session) => {
             const active = session.id === activeSessionId
             return (
@@ -226,7 +226,7 @@ export function Terminal({
                   active ? 'bg-ink-700 text-fg-bright' : 'text-fg-muted hover:text-fg'
                 }`}
               >
-                <button type="button" data-analytics-action="terminal_session_select" role="tab" aria-selected={active} onClick={() => setActiveSession(session.id)}>
+                <button type="button" data-analytics-action="terminal_session_select" aria-pressed={active} onClick={() => setActiveSession(session.id)}>
                   {session.name}
                 </button>
                 {sessions.length > 1 ? (

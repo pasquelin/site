@@ -24,16 +24,18 @@ export default function IndexPage() {
     <>
       {/* React hoists it into <head>: the static export redirects without a server. */}
       <meta httpEquiv="refresh" content="0;url=/fr/" />
-      <p>{PERSON.name}</p>
-      <p>
-        <Link href="/fr/" style={link}>
-          Français
-        </Link>{' '}
-        ·{' '}
-        <Link href="/en/" style={link}>
-          English
-        </Link>
-      </p>
+      <main>
+        <h1>{PERSON.name}</h1>
+        <p>
+          <Link href="/fr/" lang="fr" style={link}>
+            Français
+          </Link>{' '}
+          ·{' '}
+          <Link href="/en/" lang="en" style={link}>
+            English
+          </Link>
+        </p>
+      </main>
     </>
   )
 }

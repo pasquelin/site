@@ -21,6 +21,9 @@ export default async function EarlierRedirect({ params }: { params: Promise<{ la
   return (
     <div className="mx-auto max-w-4xl px-5 py-12 sm:px-8">
       <meta httpEquiv="refresh" content={`0;url=/${lang}/experience/`} />
+      <h1 className="mb-4 text-[1.6rem] font-semibold text-fg-bright">
+        {lang === 'fr' ? 'Cette page a déménagé' : 'This page has moved'}
+      </h1>
       <Link href={`/${lang}/experience/`} className="font-mono text-[13px] text-amber hover:underline">
         {UI.headings.experience[lang]} →
       </Link>

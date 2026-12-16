@@ -68,9 +68,9 @@ export default async function ProjectPage({
           </InspectorSection>
 
           <InspectorSection label={UI.headings.links[lang]}>
-            <InspectorLink href={project.repo}>{UI.actions.viewSource[lang]}</InspectorLink>
+            <InspectorLink lang={lang} href={project.repo}>{UI.actions.viewSource[lang]}</InspectorLink>
             {project.demo ? (
-              <InspectorLink href={project.demo}>{UI.actions.liveDemo[lang]}</InspectorLink>
+              <InspectorLink lang={lang} href={project.demo}>{UI.actions.liveDemo[lang]}</InspectorLink>
             ) : null}
             {project.license ? (
               <p className="pt-1.5 font-mono text-[12px] text-fg-muted">{project.license}</p>

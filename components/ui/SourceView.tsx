@@ -318,7 +318,11 @@ export function SourceView({
   }
 
   return (
+    // Défilable horizontalement sur petit écran : atteignable au clavier, et nommé.
     <div
+      tabIndex={0}
+      role="region"
+      aria-label={docTitle}
       className={`overflow-x-auto rounded-panel border border-line-soft py-4 font-mono text-[13px] leading-[1.85] ${
         transparent ? 'bg-transparent' : 'bg-ink-900'
       }`}

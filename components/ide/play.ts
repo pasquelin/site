@@ -46,7 +46,7 @@ const visible = (el: HTMLElement) => {
 const PIECES = [
   'main h1', 'main h2', 'main p', 'main li', 'main figure', 'main dl > div',
   'main a', 'main button',
-  'header nav a', '[role="tablist"] > *', 'nav[aria-label] a', 'nav[aria-label] button',
+  'header nav a', '[data-tabbar] > *', 'nav[aria-label] a', 'nav[aria-label] button',
 ].join(',')
 
 /**
@@ -61,7 +61,7 @@ const PANELS = [
   '[data-rm-root] > header',
   '[data-rm-root] > footer',
   'nav[aria-label]',
-  '[role="tablist"]',
+  '[data-tabbar]',
   'main',
   '[data-rm-terminal]',
   '[role="separator"]',

@@ -34,6 +34,7 @@ export const UI = {
   },
 
   actions: {
+    newTab: { fr: '(nouvel onglet)', en: '(opens in a new tab)' },
     contact: { fr: 'Me contacter', en: 'Get in touch' },
     downloadCv: { fr: 'Télécharger le CV', en: 'Download CV' },
     engagements: { fr: 'Missions et tarifs', en: 'Engagements and rates' },
@@ -52,6 +53,8 @@ export const UI = {
   headings: {
     experience: { fr: 'Parcours', en: 'Experience' },
     projects: { fr: 'Projets personnels', en: 'Personal projects' },
+    projectsPage: { fr: 'Projets', en: 'Projects' },
+    startups: { fr: 'Startups que je construis', en: 'Startups I build' },
     stack: { fr: 'Technologies', en: 'Technologies' },
     awards: { fr: 'Distinctions', en: 'Awards' },
     clients: { fr: 'Clients', en: 'Clients' },
@@ -126,13 +129,17 @@ export const UI = {
       fr: "Vingt ans de missions d'Alban Pasquelin : cofondateur et CTO de GoSecure, CTO de RetroRoads, architecte IPTV de MyTF1 chez e-TF1, responsable de la refonte du CMS Edito, premier responsable du pôle TV de Molotov TV.",
       en: 'Twenty years of engagements by Alban Pasquelin: co-founder and CTO of GoSecure, CTO of RetroRoads, IPTV architect of MyTF1 at e-TF1, lead on the Edito CMS rebuild, first head of the TV division at Molotov TV.',
     },
+    startupsIntro: {
+      fr: "Deux produits en production dont je tiens l'architecture de bout en bout, comme CTO : le mobile, les montres, les consoles temps réel, l'API et l'exploitation.",
+      en: 'Two products in production whose architecture I own end to end as CTO: mobile, watches, real-time consoles, the API and operations.',
+    },
     projectsIntro: {
       fr: "Coder reste ma passion, et c'est ici que je teste les technologies avant de les proposer à un client. Ces projets, je les mène seul et sur mon temps libre : des produits complets, du moteur jusqu'à l'interface.",
       en: 'Coding is still my passion, and this is where I try technologies out before I bring them to a client. I build these projects alone, in my own time: whole products, from the engine up to the interface.',
     },
     projectsDescription: {
-      fr: "Les projets personnels qu'Alban Pasquelin construit seul, du moteur temps réel à l'interface : AI Desktop Studio et ses 310 actions pilotables par agent, le moteur de rendu web Trillion3D, la cartographie 3D map3D, le châssis panels en 8 ko et un SDK mobile de capture vidéo.",
-      en: 'The personal projects Alban Pasquelin builds solo, from the real-time engine up to the interface: AI Desktop Studio with its 310 agent-drivable actions, the Trillion3D web rendering engine, the map3D 3D mapping library, the 8 kB panels application chassis, and a mobile video capture SDK.',
+      fr: "GoSecure et RetroRoads, les startups dont Alban Pasquelin est CTO, et ses projets personnels : AI Desktop Studio, le moteur WebGPU Trillion3D, la cartographie 3D map3D et le châssis panels.",
+      en: 'GoSecure and RetroRoads, the startups where Alban Pasquelin is CTO, and his personal projects: AI Desktop Studio, the Trillion3D WebGPU engine, the map3D 3D mapping library and the panels chassis.',
     },
   },
 } as const

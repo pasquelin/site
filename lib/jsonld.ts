@@ -3,13 +3,25 @@ import { PROJECTS } from '@/content/projects'
 import { ANSWER, ANSWER_LEAD, AWARDS, EDUCATION, HEADLINE, KNOWS_ABOUT } from '@/content/profile'
 import { AVAILABILITY, COMPANIES, PERSON, RATES, SHOW_PHONE, SHOW_RATES, SITE_URL, SOCIALS } from '@/content/site'
 import type { AiTopic } from '@/content/ai-topics'
-import type { Experience, Lang, Project } from '@/content/types'
+import type { Experience, Lang, Project, Shot } from '@/content/types'
 import { LASTMOD } from './lastmod'
 import { abs } from './seo'
 
 const personId = `${SITE_URL}/#person`
 const websiteId = `${SITE_URL}/#website`
 const ogImage = `${SITE_URL}/og.png`
+
+/** Les captures d'un projet, décrites pour Google Images ; l'image de partage sinon. */
+const shotImages = (slug: string, shots: readonly Shot[] | undefined, lang: Lang) =>
+  shots?.length
+    ? shots.map((s) => ({
+        '@type': 'ImageObject',
+        contentUrl: `${SITE_URL}/shots/${slug}/${s.file}.webp`,
+        thumbnailUrl: `${SITE_URL}/shots/${slug}/${s.file}-thumb.webp`,
+        caption: s.caption[lang],
+        creator: { '@id': personId },
+      }))
+    : ogImage
 
 /** Date git du chemin, ou rien : une date inventée vaut moins que pas de date. */
 const modified = (path: string) => (LASTMOD[path] ? { dateModified: LASTMOD[path] } : {})
@@ -119,7 +131,7 @@ export function experienceLd(exp: Experience, lang: Lang) {
     description: exp.answer[lang],
     inLanguage: lang,
     url: abs(lang, `experience/${exp.slug}`),
-    image: ogImage,
+    image: shotImages(exp.slug, exp.shots, lang),
     ...modified(`experience/${exp.slug}`),
     isPartOf: { '@id': websiteId },
     author: { '@type': 'Person', '@id': personId, name: PERSON.name, url: `${SITE_URL}/` },
@@ -140,6 +152,7 @@ export function projectLd(p: Project, lang: Lang) {
     description: p.answer[lang],
     inLanguage: lang,
     url: abs(lang, `projects/${p.slug}`),
+    image: shotImages(p.slug, p.shots, lang),
     ...modified(`projects/${p.slug}`),
     codeRepository: p.repo,
     programmingLanguage: p.stack,

@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
   output: 'export',
   trailingSlash: true,
   images: { unoptimized: true },
+  /*
+    Deux layouts racines, dont un sous [lang] : aucun ne peut porter la 404
+    des URL inconnues. global-not-found la rend à part, avec son propre <html lang>.
+  */
+  experimental: { globalNotFound: true },
   /* The dev-only overlay badge; it never shipped, and it gets in the way. */
   devIndicators: false,
 }

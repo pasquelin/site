@@ -44,10 +44,10 @@
       "position": "Co-founder and CTO",
       "url": "https://gosecure.fr",
       "startDate": "2017",
-      "summary": "Alban Pasquelin is co-founder and CTO of GoSecure, a public-safety platform in production since 2017 with companies, local authorities and transport operators, selected by the 2026 Propulse programme of the French Transport Innovation Agency.",
+      "summary": "Alban Pasquelin is co-founder and CTO of GoSecure, a connected personal-safety platform in production since 2017: a mobile app, watches, a real-time operator console and a back office, selected by the 2026 Propulse programme of the French Transport Innovation Agency.",
       "highlights": [
         "2017 in production since",
-        "9 years running without a break",
+        "6 apps in the suite",
         "2026 Propulse programme"
       ]
     },
@@ -56,11 +56,11 @@
       "position": "CTO",
       "url": "https://retroroads.fr",
       "startDate": "2026",
-      "summary": "Alban Pasquelin has been CTO of RetroRoads since May 2026, a consumer app for classic cars whose three parts he architected (a GraphQL API, an admin panel and an Expo mobile app), with content translated into twenty languages.",
+      "summary": "Alban Pasquelin has been CTO of RetroRoads since May 2026, the social network for car enthusiasts, live on the App Store, whose three parts he architected: a GraphQL API, a back office and an Expo mobile app with turn-by-turn navigation, CarPlay and content in twenty languages.",
       "highlights": [
         "3 systems architected",
-        "20 languages",
-        "1 source of truth"
+        "20 content languages",
+        "iOS live on the App Store"
       ]
     },
     {
@@ -191,7 +191,24 @@
         "WebGPU",
         "WebGL2",
         "WebAssembly",
+        "C++",
+        "Jolt Physics",
         "Playwright"
+      ]
+    },
+    {
+      "name": "Trillion3D Editor",
+      "description": "Trillion3D Editor is a video-game editor that runs in the browser on the Trillion3D WebGPU engine, built by Alban Pasquelin: levels, terrain, materials, lights, sky, physics, scripts, UI and play mode, with about 600 actions going through a single registry, also exposed to AI agents over MCP and WebMCP.",
+      "url": "https://editor.trillion3d.com",
+      "keywords": [
+        "TypeScript",
+        "React",
+        "WebGPU",
+        "MCP",
+        "WebMCP",
+        "Zod",
+        "Vite",
+        "Rust"
       ]
     },
     {
