@@ -193,7 +193,6 @@ export function ShotGallery({
               key={shot.file}
               type="button"
               onClick={() => setIndex(i)}
-              aria-label={shot.caption[lang]}
               aria-current={i === index}
               data-index={i}
               className={`relative aspect-[16/10] w-24 shrink-0 snap-start overflow-hidden rounded border transition-[opacity,border-color,box-shadow] duration-300 sm:w-28 ${
@@ -202,10 +201,12 @@ export function ShotGallery({
                   : 'border-line-soft opacity-60 hover:border-line hover:opacity-100 focus-visible:opacity-100'
               }`}
             >
+              {/* Le bouton tire son nom de l'alt de sa miniature : une seule source, lue par
+                  les lecteurs d'écran comme par les moteurs d'images. */}
               {/* eslint-disable-next-line @next/next/no-img-element -- miniature déjà réduite */}
               <img
                 src={src(shot.file, true)}
-                alt=""
+                alt={shot.caption[lang]}
                 width={320}
                 height={200}
                 loading={i < 8 ? undefined : 'lazy'}
