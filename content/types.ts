@@ -193,7 +193,8 @@ export interface Brand {
 }
 
 export interface Award {
-  readonly title: string
+  /** Un nom propre reste une chaîne ; un intitulé qui se traduit est un I18n. */
+  readonly title: string | I18n
   /** Every year it was won, oldest first. Empty when the year is not known. */
   readonly years: readonly number[]
   readonly by: string

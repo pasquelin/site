@@ -6,7 +6,7 @@ I move critical products forward without stopping them: rebuilds, migrations, ne
 
 Location: La Chapelle-Réanville, France. Email: alban.pasquelin@gmail.com.
 Availability: Paris and Île-de-France, on site or hybrid · Rouen · French-speaking Switzerland, with Swiss invoicing · Remote across Europe.
-Awards: Propulse (2026), Application de l'année Apple (2016), TOPCOM d'Or (2012, 2013), Grand prix Stratégies du digital.
+Awards: Propulse (2026), Apple App of the Year (2016), TOPCOM d'Or (2012, 2013), Grand prix Stratégies du digital.
 Clients: TF1, Molotov TV, Arte, Ardian, Equidia, Infopro Digital, Peugeot, Leroy Merlin, E.Leclerc, Staffmatch.
 Skills: TypeScript, React, React Native, Three.js, WebGL, Electron, GraphQL, Node.js, Software architecture, Zero-downtime migration, Android TV, SCTE-35, Model Context Protocol, WebMCP, Universal Tool Calling Protocol, AI agents, Local large language models, Ollama, llama.cpp, LoRA fine-tuning, MLX, LLM evaluation, Rust, Real-time systems, Geospatial software.
 

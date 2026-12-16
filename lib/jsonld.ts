@@ -1,6 +1,6 @@
 import { EXPERIENCE } from '@/content/experience'
 import { PROJECTS } from '@/content/projects'
-import { ANSWER, ANSWER_LEAD, AWARDS, EDUCATION, HEADLINE, KNOWS_ABOUT, SEO_TITLE } from '@/content/profile'
+import { ANSWER, ANSWER_LEAD, AWARDS, awardTitle, EDUCATION, HEADLINE, KNOWS_ABOUT, SEO_TITLE } from '@/content/profile'
 import { AVAILABILITY, COMPANIES, PERSON, RATES, SHOW_PHONE, SHOW_RATES, SITE_URL, SOCIALS } from '@/content/site'
 import type { AiTopic } from '@/content/ai-topics'
 import type { Experience, Lang, Project, Shot } from '@/content/types'
@@ -90,7 +90,7 @@ export function personLd(lang: Lang) {
       { '@type': 'Organization', name: COMPANIES.gosecure.name, url: COMPANIES.gosecure.url, founder: { '@id': personId } },
       { '@type': 'Organization', name: COMPANIES.retroroads.name, url: COMPANIES.retroroads.url, founder: { '@id': personId } },
     ],
-    award: AWARDS.map((a) => (a.years.length > 0 ? `${a.title} ${a.years.join(', ')}` : a.title)),
+    award: AWARDS.map((a) => (a.years.length > 0 ? `${awardTitle(a, lang)} ${a.years.join(', ')}` : awardTitle(a, lang))),
   }
 }
 

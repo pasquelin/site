@@ -18,6 +18,7 @@ import * as PROFILE from '../content/profile.ts'
 import {
   ANSWER,
   AWARDS,
+  awardTitle,
   CLIENTS,
   DOCTRINE,
   ENGAGEMENTS,
@@ -120,7 +121,7 @@ function llmsFullTxt(): string {
     out.push('')
     out.push(`Location: ${PERSON.city}, France. Email: ${PERSON.email}.`)
     out.push(`Availability: ${AVAILABILITY.zones[lang].join(' · ')}.`)
-    out.push(`Awards: ${AWARDS.map((a) => (a.years.length > 0 ? `${a.title} (${a.years.join(', ')})` : a.title)).join(', ')}.`)
+    out.push(`Awards: ${AWARDS.map((a) => (a.years.length > 0 ? `${awardTitle(a, lang)} (${a.years.join(', ')})` : awardTitle(a, lang))).join(', ')}.`)
     out.push(`Clients: ${CLIENTS.join(', ')}.`)
     out.push(`Skills: ${KNOWS_ABOUT.join(', ')}.`)
     out.push('')
@@ -251,8 +252,8 @@ function cvJson(): string {
       skills: [{ name: 'Engineering', keywords: KNOWS_ABOUT }],
       awards: AWARDS.flatMap((a) =>
         a.years.length > 0
-          ? a.years.map((year) => ({ title: a.title, awarder: a.by, date: String(year) }))
-          : [{ title: a.title, awarder: a.by }],
+          ? a.years.map((year) => ({ title: awardTitle(a, 'en'), awarder: a.by, date: String(year) }))
+          : [{ title: awardTitle(a, 'en'), awarder: a.by }],
       ),
       languages: [
         { language: 'French', fluency: 'Native speaker' },
