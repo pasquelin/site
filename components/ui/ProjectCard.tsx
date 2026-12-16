@@ -74,8 +74,20 @@ function WorkCard({
       <div className="group relative row-span-4 grid grid-rows-subgrid gap-0 rounded-panel border border-line-soft bg-ink-900 p-5 transition-colors hover:border-amber/40 has-[a:focus-visible]:outline has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-amber">
         {cover ? (
           <span className="card-cover relative -mx-5 -mt-5 mb-4 block aspect-[16/9] overflow-hidden rounded-t-panel border-b border-line-soft bg-ink-950">
-            {/* eslint-disable-next-line @next/next/no-img-element -- miniature WebP déjà réduite, export statique */}
-            <img src={`/shots/${slug}/${cover}-thumb.webp`} alt={coverAlt ?? ''} width={640} height={400} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+            {/* La carte fait jusqu'à ~600 px de large, soit 1 200 px physiques sur un écran
+                Retina : le navigateur prend la variante qu'il faut, jamais la miniature. */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- variantes WebP générées au build, export statique */}
+            <img
+              src={`/shots/${slug}/${cover}-960.webp`}
+              srcSet={[640, 960].map((w) => `/shots/${slug}/${cover}-${w}.webp ${w}w`).concat(`/shots/${slug}/${cover}.webp 1600w`).join(', ')}
+              sizes="(min-width: 1024px) 600px, (min-width: 768px) 50vw, 100vw"
+              alt={coverAlt ?? ''}
+              width={640}
+              height={400}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-900 via-transparent to-transparent" />
           </span>
         ) : (
