@@ -285,7 +285,8 @@ export const CLIENTS: readonly string[] = [
 
 export interface SkillGroup {
   readonly label: I18n
-  readonly items: readonly string[]
+  /** Un nom propre reste une chaîne ; ce qui se traduit est un I18n. */
+  readonly items: readonly (string | I18n)[]
 }
 
 export const SKILLS: readonly SkillGroup[] = [
@@ -295,11 +296,11 @@ export const SKILLS: readonly SkillGroup[] = [
   },
   {
     label: { fr: '3D temps réel', en: 'Real-time 3D' },
-    items: ['Three.js', 'WebGL', 'PixiJS', 'Google 3D Tiles', 'Pipelines de rendu'],
+    items: ['Three.js', 'WebGL', 'PixiJS', 'Google 3D Tiles', { fr: 'Pipelines de rendu', en: 'Rendering pipelines' }],
   },
   {
     label: { fr: 'Desktop', en: 'Desktop' },
-    items: ['Electron', 'SQLite', 'Packaging', 'Mise à jour'],
+    items: ['Electron', 'SQLite', 'Packaging', { fr: 'Mise à jour automatique', en: 'Auto-update' }],
   },
   {
     label: { fr: 'Backend & données', en: 'Backend & data' },
@@ -307,17 +308,17 @@ export const SKILLS: readonly SkillGroup[] = [
   },
   {
     label: { fr: 'Environnements contraints', en: 'Constrained targets' },
-    items: ['Android TV', 'WebOS', 'WPE', 'Box opérateurs', 'CarPlay', 'Android Auto', 'SCTE-35'],
+    items: ['Android TV', 'WebOS', 'WPE', { fr: 'Box opérateurs', en: 'Operator set-top boxes' }, 'CarPlay', 'SCTE-35'],
   },
   {
     label: { fr: 'Pratiques', en: 'Practices' },
     items: [
-      'Architecture logicielle',
+      { fr: 'Architecture logicielle', en: 'Software architecture' },
       'Design system',
-      'Migrations sans interruption',
+      { fr: 'Migrations sans interruption', en: 'Zero-downtime migrations' },
       'CI/CD',
-      'Revue de code',
-      "Montée en compétence d'équipe",
+      { fr: 'Revue de code', en: 'Code review' },
+      { fr: "Montée en compétence d'équipe", en: 'Team upskilling' },
     ],
   },
 ]

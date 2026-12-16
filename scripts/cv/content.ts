@@ -214,7 +214,7 @@ export const CV: Record<Lang, Cv> = {
       ['3D temps réel', 'Three.js, WebGL, WebGPU, PixiJS, Google 3D Tiles, pipelines de rendu'],
       ['Desktop', 'Electron, SQLite, packaging et mise à jour'],
       ['Backend & données', 'Node.js, Express, GraphQL, Apollo, TypeORM, MySQL, Redis, RabbitMQ, Docker, Keycloak'],
-      ['Environnements contraints', 'Android TV, WebOS, WPE, box opérateurs, CarPlay, Android Auto, SCTE-35'],
+      ['Environnements contraints', 'Android TV, WebOS, WPE, box opérateurs, CarPlay, SCTE-35'],
       [
         'Pratiques',
         "Architecture logicielle, design system, migrations sans interruption, CI/CD, revue de code, montée en compétence d'équipe",
@@ -374,7 +374,7 @@ export const CV: Record<Lang, Cv> = {
       ['Real-time 3D', 'Three.js, WebGL, WebGPU, PixiJS, Google 3D Tiles, rendering pipelines'],
       ['Desktop', 'Electron, SQLite, packaging and updates'],
       ['Backend & data', 'Node.js, Express, GraphQL, Apollo, TypeORM, MySQL, Redis, RabbitMQ, Docker, Keycloak'],
-      ['Constrained targets', 'Android TV, WebOS, WPE, operator set-top boxes, CarPlay, Android Auto, SCTE-35'],
+      ['Constrained targets', 'Android TV, WebOS, WPE, operator set-top boxes, CarPlay, SCTE-35'],
       ['Practices', 'Software architecture, design systems, zero-downtime migrations, CI/CD, code review, growing a team'],
     ],
     awards: [

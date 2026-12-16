@@ -216,7 +216,8 @@ export function ShotGallery({
                 alt={shot.caption[lang]}
                 width={320}
                 height={200}
-                loading={i < 8 ? undefined : 'lazy'}
+                loading="lazy"
+                fetchPriority="low"
                 decoding="async"
                 className="h-full w-full object-cover"
               />
