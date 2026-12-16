@@ -6,10 +6,11 @@ import { keepTogether } from '@/lib/typo'
  * One card, the same on the home page and the projects page: name, tagline
  * on one line, then the stack as tags pinned to the bottom, under a cover:
  * the first screenshot, or the signature when there is none. Startups use
- * the same card and lead to their mission. The cover is decorative inside the
- * link (empty alt): the link is named by the project, the pictures are
- * described on the page they lead to. Figures vary too much from one
- * project to the next to sit side by side; they live on each project's page.
+ * the same card and lead to their mission. The cover carries the caption of
+ * its screenshot as alt: image search indexes it. It also opens the link's
+ * accessible name, a sentence longer, and still says what the card shows.
+ * Figures vary too much from one project to the next to sit side by side;
+ * they live on each project's page.
  * A subgrid lines up the four rows across the cards of a row.
  */
 export function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
@@ -22,6 +23,7 @@ export function ProjectCard({ project, lang }: { project: Project; lang: Lang })
       fn={project.fn}
       stack={project.stack}
       cover={project.shots?.[0]?.file}
+      coverAlt={project.shots?.[0]?.caption[lang]}
     />
   )
 }
@@ -38,6 +40,7 @@ export function StartupCard({ exp, lang }: { exp: Experience; lang: Lang }) {
       fn={exp.fn}
       stack={exp.stack}
       cover={exp.shots?.[0]?.file}
+      coverAlt={exp.shots?.[0]?.caption[lang]}
     />
   )
 }
@@ -51,6 +54,7 @@ function WorkCard({
   fn,
   stack,
   cover,
+  coverAlt,
 }: {
   href: string
   slug: string
@@ -60,6 +64,8 @@ function WorkCard({
   fn: string
   stack: readonly string[]
   cover?: string
+  /** La légende de la capture : Google Images l'indexe. */
+  coverAlt?: string
 }) {
   return (
     <li className="row-span-4 grid grid-rows-subgrid">
@@ -70,7 +76,7 @@ function WorkCard({
         {cover ? (
           <span className="card-cover relative -mx-5 -mt-5 mb-4 block aspect-[16/9] overflow-hidden rounded-t-panel border-b border-line-soft bg-ink-950">
             {/* eslint-disable-next-line @next/next/no-img-element -- miniature WebP déjà réduite, export statique */}
-            <img src={`/shots/${slug}/${cover}-thumb.webp`} alt="" width={640} height={400} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+            <img src={`/shots/${slug}/${cover}-thumb.webp`} alt={coverAlt ?? ''} width={640} height={400} loading="lazy" decoding="async" className="h-full w-full object-cover" />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-900 via-transparent to-transparent" />
           </span>
         ) : (
