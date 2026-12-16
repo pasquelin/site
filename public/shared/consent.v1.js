@@ -118,7 +118,7 @@
       if (brush === null) {
         var canvas = document.createElement('canvas')
         canvas.width = canvas.height = 1
-        brush = (canvas.getContext && canvas.getContext('2d')) || false
+        brush = (canvas.getContext && canvas.getContext('2d', { willReadFrequently: true })) || false
       }
       if (!brush) return null
       var onBlack = painted(text, '#000000')
@@ -157,6 +157,48 @@
 
   var WHITE = [255, 255, 255]
   var BLACK = [0, 0, 0]
+
+  /* Contraste au sens WCAG 2 : luminance relative des canaux sRGB linearises, puis rapport
+     (L1 + 0,05) / (L2 + 0,05). Les canaux sont arrondis comme `rgb()` les ecrira : c'est la
+     couleur reellement peinte qui doit passer, pas sa valeur avant arrondi. */
+  function luminance(color) {
+    var weights = [0.2126, 0.7152, 0.0722]
+    var sum = 0
+    for (var i = 0; i < 3; i++) {
+      var c = Math.round(color[i]) / 255
+      sum += weights[i] * (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4))
+    }
+    return sum
+  }
+
+  function contrast(a, b) {
+    var la = luminance(a)
+    var lb = luminance(b)
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)
+  }
+
+  /* Le seuil AA pour un texte courant est 4,5:1 — le panneau ecrit en 14 et 15 px, jamais en
+     « grand texte » au sens WCAG. La cible le depasse d'un cheveu : le navigateur peut peindre
+     un canal a une unite pres de la valeur calculee ici, et un 4,50 tout juste tomberait alors
+     sous le seuil dans un audit. */
+  var MIN_CONTRAST = 4.6
+
+  /* Une couleur de texte empruntee a la page peut etre trop pale une fois posee sur le fond du
+     panneau : un gris secondaire, un lien vert-gris, le texte sur le bouton teinte. Elle est
+     alors rapprochee du blanc ou du noir — celui des deux qui tranche le plus sur ce fond, et
+     qui atteint toujours le seuil puisque l'un des deux offre au moins 4,58:1 sur n'importe
+     quel fond — d'un pas a la fois, juste assez pour passer. Une couleur deja lisible ressort
+     telle quelle : l'aspect d'un site qui passe ne bouge pas. */
+  function legible(color, under) {
+    if (contrast(color, under) >= MIN_CONTRAST) return color
+    var toward = contrast(WHITE, under) >= contrast(BLACK, under) ? WHITE : BLACK
+    for (var step = 1; step < 100; step++) {
+      var candidate = mix(color, toward, step / 100)
+      candidate = [Math.round(candidate[0]), Math.round(candidate[1]), Math.round(candidate[2])]
+      if (contrast(candidate, under) >= MIN_CONTRAST) return candidate
+    }
+    return toward
+  }
 
   function custom(name) {
     var value = getComputedStyle(document.documentElement).getPropertyValue('--consent-' + name)
@@ -238,17 +280,24 @@
     var surface = mix(base, dark ? WHITE : BLACK, dark ? 0.08 : 0.02)
     var border = mix(surface, dark ? WHITE : BLACK, 0.16)
     var accent = accentOf(fg, base, dark)
+    /* Le fond du bouton d'accord : l'accent a peine pose sur la surface. */
+    var accentSoft = mix(surface, accent, dark ? 0.22 : 0.14)
+
+    /* Chaque texte est ajuste contre le fond OU il est pose : le panneau (le fond declare par
+       le site s'il en declare un lisible, sinon la surface) ou le bouton d'accord. Un reglage
+       `--consent-*` ou `data-*` est repris tel quel : le site qui le pose en repond. */
+    var paper = parse(setting('bg')) || surface
+    var fgSet = setting('fg')
 
     return {
       dark: dark,
       bg: setting('bg') || rgb(surface),
-      fg: setting('fg') || rgb(fg),
-      muted: rgb(mix(fg, base, 0.25)),
+      fg: fgSet || rgb(legible(fg, paper)),
+      muted: rgb(legible(mix(fg, base, 0.25), paper)),
       border: setting('border') || rgb(border),
-      accent: setting('accent') || rgb(accent),
-      /* Le fond du bouton d'accord : l'accent a peine pose sur la surface, pour rester
-         lisible avec la couleur de texte de la page quelle qu'elle soit. */
-      accentSoft: rgb(mix(surface, accent, dark ? 0.22 : 0.14)),
+      accent: setting('accent') || rgb(legible(accent, paper)),
+      accentSoft: rgb(accentSoft),
+      accentInk: fgSet || rgb(legible(fg, accentSoft)),
       font: setting('font') || (document.body && getComputedStyle(document.body).fontFamily) ||
         'system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
       radius: setting('radius') || radiusOf(),
@@ -390,7 +439,7 @@
         'border-radius:calc(' + s.radius + ' - 4px)',
         'border:1px solid ' + (accented ? s.accent : s.border),
         'background:' + (accented ? s.accentSoft : 'transparent'),
-        'color:' + s.fg, 'font:inherit', 'font-weight:500'
+        'color:' + (accented ? s.accentInk : s.fg), 'font:inherit', 'font-weight:500'
       ].join(';')
       element.addEventListener('click', function () { choose(choice) })
       return element
