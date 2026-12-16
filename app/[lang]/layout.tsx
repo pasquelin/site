@@ -49,7 +49,7 @@ export async function generateMetadata({
       template: `%s | ${PERSON.name}`,
     },
     description: ANSWER[lang],
-    authors: [{ name: PERSON.name, url: SITE_URL }],
+    authors: [{ name: PERSON.name, url: `${SITE_URL}/${lang}/` }],
     creator: PERSON.name,
     robots: {
       index: true,

@@ -17,6 +17,7 @@ import { EXPERIENCE, STARTUPS } from '@/content/experience'
 import { PROJECTS } from '@/content/projects'
 import {
   AWARDS,
+  awardTitle,
   DIRECTION,
   DOCTRINE,
   HEADLINE,
@@ -334,11 +335,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <h2 className={HEADING}>{UI.headings.awards[lang]}</h2>
           <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
             {AWARDS.map((a) => (
-              <li key={a.title} className="border-l-2 border-amber/40 pl-4">
+              <li key={awardTitle(a, 'fr')} className="border-l-2 border-amber/40 pl-4">
                 <span className="block font-mono text-[12.5px] tabular-nums text-amber">
                   {a.years.length > 0 ? a.years.join(' · ') : a.by}
                 </span>
-                <span className="mt-1 block text-[15px] font-medium leading-snug text-fg-bright">{a.title}</span>
+                <span className="mt-1 block text-[15px] font-medium leading-snug text-fg-bright">{awardTitle(a, lang)}</span>
                 {a.note ? (
                   <span className="mt-1.5 block text-[13px] leading-relaxed text-fg-muted">{keepTogether(a.note[lang])}</span>
                 ) : null}

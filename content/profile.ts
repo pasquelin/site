@@ -1,4 +1,4 @@
-import type { Award, Engagement, I18n, I18nList, Metric, Situation, Testimonial } from './types'
+import type { Award, Engagement, I18n, I18nList, Lang, Metric, Situation, Testimonial } from './types'
 
 export const HEADLINE: I18n = {
   fr: 'Architecte et lead tech freelance',
@@ -242,7 +242,7 @@ export const AWARDS: readonly Award[] = [
     },
   },
   {
-    title: "Application de l'année Apple",
+    title: { fr: "Application de l'année Apple", en: 'Apple App of the Year' },
     years: [2016],
     by: 'Apple · Molotov TV',
     note: {
@@ -389,3 +389,6 @@ export const KNOWS_ABOUT: readonly string[] = [
   'Real-time systems',
   'Geospatial software',
 ]
+
+/** L'intitulé d'une distinction dans la langue voulue. */
+export const awardTitle = (a: Award, lang: Lang): string => (typeof a.title === 'string' ? a.title : a.title[lang])
