@@ -3,9 +3,15 @@ import { PROJECTS } from '@/content/projects'
 import { ANSWER, AWARDS, EDUCATION, HEADLINE, KNOWS_ABOUT } from '@/content/profile'
 import { AVAILABILITY, COMPANIES, PERSON, RATES, SHOW_PHONE, SHOW_RATES, SITE_URL, SOCIALS } from '@/content/site'
 import type { Experience, Lang, Project } from '@/content/types'
+import { LASTMOD } from './lastmod'
 import { abs } from './seo'
 
 const personId = `${SITE_URL}/#person`
+const websiteId = `${SITE_URL}/#website`
+const ogImage = `${SITE_URL}/og.png`
+
+/** Date git du chemin, ou rien : une date inventée vaut moins que pas de date. */
+const modified = (path: string) => (LASTMOD[path] ? { dateModified: LASTMOD[path] } : {})
 
 /**
  * The identity graph. `sameAs` is what lets a language model resolve
@@ -34,7 +40,32 @@ export function personLd(lang: Lang) {
       addressCountry: PERSON.country,
     },
     alumniOf: { '@type': 'EducationalOrganization', name: 'Orfiale' },
-    description_education: EDUCATION[lang],
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      name: EDUCATION[lang],
+      recognizedBy: { '@type': 'EducationalOrganization', name: 'Orfiale' },
+    },
+    hasOccupation: {
+      '@type': 'Occupation',
+      name: HEADLINE[lang],
+      skills: KNOWS_ABOUT.join(', '),
+    },
+    // Ce qu'un recruteur cherche : quelqu'un qui propose ce service, et où.
+    ...(AVAILABILITY.open
+      ? {
+          makesOffer: {
+            '@type': 'Offer',
+            availability: 'https://schema.org/InStock',
+            itemOffered: {
+              '@type': 'Service',
+              name: HEADLINE[lang],
+              serviceType: lang === 'fr' ? 'Architecture logicielle et lead technique en freelance' : 'Freelance software architecture and technical leadership',
+              areaServed: AVAILABILITY.zones[lang],
+              provider: { '@id': personId },
+            },
+          },
+        }
+      : {}),
     sameAs: SOCIALS.filter((s) => s.sameAs).map((s) => s.url),
     knowsAbout: KNOWS_ABOUT,
     knowsLanguage: ['fr', 'en'],
@@ -46,13 +77,34 @@ export function personLd(lang: Lang) {
   }
 }
 
+/**
+ * Le nœud `WebSite` est ce que Google lit pour le nom affiché au-dessus d'un
+ * résultat : sans lui, il devine depuis le titre ou le domaine.
+ */
+export function websiteLd(lang: Lang) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': websiteId,
+    name: PERSON.name,
+    alternateName: ['Pasquelin', 'pasquelin.com'],
+    url: `${SITE_URL}/`,
+    inLanguage: lang,
+    publisher: { '@id': personId },
+  }
+}
+
 export function profilePageLd(lang: Lang) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     '@id': `${abs(lang)}#page`,
     url: abs(lang),
+    name: `${PERSON.name} | ${HEADLINE[lang]}`,
     inLanguage: lang,
+    isPartOf: { '@id': websiteId },
+    primaryImageOfPage: ogImage,
+    ...modified(''),
     mainEntity: { '@id': personId },
     about: { '@id': personId },
   }
@@ -66,22 +118,31 @@ export function experienceLd(exp: Experience, lang: Lang) {
     description: exp.answer[lang],
     inLanguage: lang,
     url: abs(lang, `experience/${exp.slug}`),
-    author: { '@id': personId },
+    image: ogImage,
+    ...modified(`experience/${exp.slug}`),
+    isPartOf: { '@id': websiteId },
+    author: { '@type': 'Person', '@id': personId, name: PERSON.name, url: `${SITE_URL}/` },
     about: { '@type': 'Organization', name: exp.company, ...(exp.url ? { url: exp.url } : {}) },
   }
 }
 
+/**
+ * `SoftwareSourceCode` plutôt que `SoftwareApplication` : Google exige une
+ * note ou un prix sur ce dernier et marquerait chaque projet en erreur dans la
+ * Search Console. Ce sont des dépôts ouverts, et ce type les décrit exactement.
+ */
 export function projectLd(p: Project, lang: Lang) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
+    '@type': 'SoftwareSourceCode',
     name: p.name,
     description: p.answer[lang],
     inLanguage: lang,
     url: abs(lang, `projects/${p.slug}`),
+    ...modified(`projects/${p.slug}`),
     codeRepository: p.repo,
-    applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Cross-platform',
+    programmingLanguage: p.stack,
+    isPartOf: { '@id': websiteId },
     author: { '@id': personId },
     ...(p.license ? { license: p.license } : {}),
   }

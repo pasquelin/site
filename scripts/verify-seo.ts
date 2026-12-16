@@ -87,13 +87,19 @@ for (const lang of LANGS as readonly Lang[]) {
   // L'accueil porte le graphe d'identité : c'est lui qui dit à un moteur que
   // ces comptes désignent une seule personne.
   const home = readFileSync(join(OUT, lang, 'index.html'), 'utf8')
-  for (const type of ['"@type":"Person"', '"@type":"ProfilePage"', '"@type":"FAQPage"']) {
+  for (const type of ['"@type":"Person"', '"@type":"ProfilePage"', '"@type":"FAQPage"', '"@type":"WebSite"']) {
     assert(home.includes(type), `${lang} — ${type} absent de l'accueil`)
   }
   assert(home.includes('"sameAs"'), `${lang} — sameAs absent du graphe Person`)
+
+  // L'icône que Google affiche à côté du nom dans un résultat. Le site a servi
+  // le triangle de Next.js des semaines sans que personne ne le remarque.
+  assert(/<link rel="icon" href="\/icon\.png/.test(home), `${lang} — icon.png non déclarée`)
+  assert(/<link rel="apple-touch-icon"/.test(home), `${lang} — apple-touch-icon non déclarée`)
+  assert(/<link rel="manifest"/.test(home), `${lang} — manifeste non déclaré`)
 }
 
-for (const file of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'cv.json', 'og.png']) {
+for (const file of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'cv.json', 'og.png', 'favicon.ico', 'icon.png', 'apple-icon.png', 'manifest.webmanifest']) {
   assert(existsSync(join(OUT, file)), `fichier machine manquant : ${file}`)
 }
 
