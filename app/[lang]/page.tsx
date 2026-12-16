@@ -354,7 +354,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             {SKILLS.map((group) => (
               <div key={group.label.en}>
                 <dt className="mb-2 text-[14px] font-medium text-fg-bright">{group.label[lang]}</dt>
-                <dd className="text-[13px] leading-relaxed text-fg-muted">{group.items.join(' · ')}</dd>
+                <dd className="text-[13px] leading-relaxed text-fg-muted">{group.items.map((item) => (typeof item === 'string' ? item : item[lang])).join(' · ')}</dd>
               </div>
             ))}
           </dl>

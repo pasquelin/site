@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Answer } from '@/components/ui/Answer'
 import { Article, Prose, Section } from '@/components/ui/Article'
+import { Related } from '@/components/ui/Related'
 import {
   InspectorLink,
   InspectorPanel,
@@ -114,6 +115,8 @@ export default async function AiTopicPage({
           </li>
         </ul>
       </Section>
+
+      <Related self={`ai/${topic.slug}`} stack={topic.stack} lang={lang} />
 
       <p className="mt-10 border-t border-line-soft pt-6 font-mono text-[13px]">
         <Link href={`/${lang}/ai/`} className="text-amber hover:underline">

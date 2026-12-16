@@ -158,7 +158,9 @@ I designed and built the application in Vue.js, with the OpenTok API for real-ti
 
 Video quality was tuned for all kinds of networks, and the architecture split into modules, so the platform adapts to what each brand needs.
 
-Technologies: Vue.js, OpenTok, JavaScript.
+Alongside, as lead developer and trainer, I brought a good part of the team up to speed on modern JavaScript, set up unit and functional tests, and brought in Firebase and Firestore for real-time data.
+
+Technologies: Vue.js, OpenTok, WebRTC, Firebase, Firestore, JavaScript.
 
 ### Staffmatch · Angular front-end developer, back office (2018)
 
@@ -184,9 +186,11 @@ Equidia is France's reference channel for horse racing. Its website had to be re
 
 I built the new site in Angular 5: TV schedule, video replay, race statistics, and the admin interfaces to manage content and schedule programmes.
 
-The front end sits on a PHP 5 and Symfony 3 API. Development was test-driven, inside a team mixing UX, design and back end.
+The front end sits on a PHP and Symfony 3 API, with Elasticsearch search and MySQL, and Vagrant development environments. Development was test-driven, inside a team mixing UX, design and back end.
 
-Technologies: Angular 5, TypeScript, PHP, Symfony, TDD.
+I was the lead JavaScript developer: I designed the data admin back office and the public front end, and kept the two consistent, since they share the same content.
+
+Technologies: Angular 5, TypeScript, PHP, Symfony, Elasticsearch, MySQL, TDD.
 
 ### Arte · Apple TV app developer, via Hubee (2017)
 
@@ -226,11 +230,13 @@ Molotov was reinventing television in France. I joined at the beginning and buil
 
 I designed and built a DRM-capable HTML5 video player, the precondition for streaming protected channels in a browser. Then the connected-TV apps (Apple TV, LG, Samsung), alongside iPhone, iPad and desktop.
 
-I owned the experience and the interface across every platform. The service won Apple App of the Year 2016.
+On the R&D side, I set up a video sandbox to compare encoding settings, tested DRM with OAuth authentication on JWT tokens, and built an infinite-scroll thumbnail wall that holds the load without leaking memory. For Netino, I also built an audience statistics tool per TV channel.
 
-Results: 2016 Apple App of the Year · 6 platforms shipped.
+From March 2016, as Head of TV, I led a team of two developers on the Apple TV, LG, Samsung and PlayStation apps, in JavaScript, TVML and TVJS, and advised on the interface across every platform. The service won Apple App of the Year 2016.
 
-Technologies: React, JavaScript ES6, HTML5 video, DRM, Apple TV, Smart TV.
+Results: 2016 Apple App of the Year · 7 platforms shipped.
+
+Technologies: React, JavaScript ES6, HTML5 video, DRM, TVML, TVJS, Apple TV, Smart TV, Tizen, WebOS.
 
 ### Business Lab · Lead developer, then technical project manager (2012–2015)
 
@@ -721,7 +727,9 @@ J'ai conçu et développé l'application en Vue.js, avec l'API OpenTok pour la v
 
 La qualité vidéo a été optimisée pour des réseaux variés, et l'architecture découpée en modules, pour que la plateforme s'adapte aux besoins de chaque marque.
 
-Technologies: Vue.js, OpenTok, JavaScript.
+En parallèle, comme lead développeur et formateur, j'ai fait monter une bonne partie de l'équipe en JavaScript moderne, mis en place les tests unitaires et fonctionnels, et introduit Firebase et Firestore pour les données en temps réel.
+
+Technologies: Vue.js, OpenTok, WebRTC, Firebase, Firestore, JavaScript.
 
 ### Staffmatch · Développeur front-end Angular, back-office (2018)
 
@@ -747,9 +755,11 @@ Equidia est la chaîne de référence des courses hippiques en France. Son site 
 
 J'ai développé le nouveau site en Angular 5 : programmation TV, replay vidéo, statistiques des courses, et les interfaces d'administration pour gérer les contenus et programmer les émissions.
 
-Le front s'appuie sur une API en PHP 5 et Symfony 3. Le développement a été guidé par les tests, au sein d'une équipe mêlant UX, design et back-end.
+Le front s'appuie sur une API en PHP et Symfony 3, avec une recherche Elasticsearch et MySQL, et des environnements de développement Vagrant. Le développement a été guidé par les tests, au sein d'une équipe mêlant UX, design et back-end.
 
-Technologies: Angular 5, TypeScript, PHP, Symfony, TDD.
+J'y étais lead développeur JavaScript : j'ai conçu le back-office d'administration des données et le front public, et tenu la cohérence entre les deux, qui partagent les mêmes contenus.
+
+Technologies: Angular 5, TypeScript, PHP, Symfony, Elasticsearch, MySQL, TDD.
 
 ### Arte · Développeur de l'application Apple TV, via Hubee (2017)
 
@@ -789,11 +799,13 @@ Molotov réinventait la télévision en France. Je suis arrivé au démarrage et
 
 J'ai conçu et développé un lecteur vidéo HTML5 compatible DRM, la condition pour diffuser des chaînes protégées dans un navigateur. Puis les applications de télévision connectée (Apple TV, LG, Samsung), en plus d'iPhone, d'iPad et du bureau.
 
-J'ai dirigé l'expérience et l'interface sur l'ensemble des plateformes. Le service a reçu le prix Apple de l'Application de l'année 2016.
+En R&D, j'ai monté un bac à sable vidéo pour comparer les réglages d'encodage, testé la DRM avec une authentification OAuth par jetons JWT, et construit un mur de vignettes à défilement infini qui tienne la charge sans fuite mémoire. Pour Netino, j'ai aussi développé un outil de statistiques d'audience par chaîne.
 
-Results: 2016 Apple Application de l'année · 6 plateformes livrées.
+À partir de mars 2016, comme Head of TV, j'ai dirigé une équipe de deux développeurs sur les applications Apple TV, LG, Samsung et PlayStation, en JavaScript, TVML et TVJS, et conseillé l'interface sur l'ensemble des plateformes. Le service a reçu le prix Apple de l'Application de l'année 2016.
 
-Technologies: React, JavaScript ES6, HTML5 video, DRM, Apple TV, Smart TV.
+Results: 2016 Apple Application de l'année · 7 plateformes livrées.
+
+Technologies: React, JavaScript ES6, HTML5 video, DRM, TVML, TVJS, Apple TV, Smart TV, Tizen, WebOS.
 
 ### Business Lab · Lead développeur, puis chef de projet technique (2012–2015)
 
