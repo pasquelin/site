@@ -77,7 +77,7 @@ export default async function AiTopicPage({
         </InspectorPanel>
       }
     >
-      <Answer>{topic.answer[lang]}</Answer>
+      <Answer>{topic.lead[lang]}</Answer>
 
       {topic.sections.map((section) => (
         <section key={section.title.en} className="mt-10 border-t border-line-soft pt-8">

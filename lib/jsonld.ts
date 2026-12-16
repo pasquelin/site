@@ -1,6 +1,6 @@
 import { EXPERIENCE } from '@/content/experience'
 import { PROJECTS } from '@/content/projects'
-import { ANSWER, AWARDS, EDUCATION, HEADLINE, KNOWS_ABOUT } from '@/content/profile'
+import { ANSWER, ANSWER_LEAD, AWARDS, EDUCATION, HEADLINE, KNOWS_ABOUT } from '@/content/profile'
 import { AVAILABILITY, COMPANIES, PERSON, RATES, SHOW_PHONE, SHOW_RATES, SITE_URL, SOCIALS } from '@/content/site'
 import type { AiTopic } from '@/content/ai-topics'
 import type { Experience, Lang, Project } from '@/content/types'
@@ -167,13 +167,16 @@ export function breadcrumbLd(lang: Lang, trail: readonly { name: string; path: s
  * quote, so the questions here are the ones a recruiter actually asks.
  * L'accueil les affiche et les balise ; aucune autre page ne les déclare.
  */
+/** Chaque entreprise une fois : e-TF1 porte deux missions. */
+const companies = () => [...new Set(EXPERIENCE.map((e) => e.company))]
+
 export function homeFaq(lang: Lang): readonly { q: string; a: string }[] {
   return (
     lang === 'fr'
       ? [
           {
             q: 'Qui est Alban Pasquelin ?',
-            a: ANSWER.fr,
+            a: ANSWER_LEAD.fr,
           },
           {
             q: 'Alban Pasquelin est-il disponible pour une mission ?',
@@ -189,11 +192,11 @@ export function homeFaq(lang: Lang): readonly { q: string; a: string }[] {
             : []),
           {
             q: 'Sur quelles technologies travaille Alban Pasquelin ?',
-            a: `Principalement ${KNOWS_ABOUT.slice(0, 8).join(', ')}. Il construit des produits complets seul, du moteur temps réel jusqu'à l'interface.`,
+            a: `Principalement ${KNOWS_ABOUT.slice(0, 8).join(', ')}. Je construis des produits complets seul, du moteur temps réel jusqu'à l'interface.`,
           },
           {
             q: 'Quelle est l’expertise d’Alban Pasquelin en intelligence artificielle ?',
-            a: 'Il rend des logiciels pilotables par des agents IA (310 actions MCP dans AI Desktop Studio, environ 600 en MCP et WebMCP dans Trillion3D Editor, un moteur Rust conçu pour MCP et UTCP), intègre des LLM locaux avec Ollama et llama.cpp, évalue les agents sur un banc reproductible en machines virtuelles, et spécialise des modèles Qwen par fine-tuning LoRA avec MLX sur Apple Silicon.',
+            a: 'Je rends des logiciels pilotables par des agents IA (310 actions MCP dans AI Desktop Studio, environ 600 en MCP et WebMCP dans Trillion3D Editor, un moteur Rust conçu pour MCP et UTCP), intègre des LLM locaux avec Ollama et llama.cpp, évalue les agents sur un banc reproductible en machines virtuelles, et spécialise des modèles Qwen par fine-tuning LoRA avec MLX sur Apple Silicon.',
           },
           {
             q: 'Quels projets Alban Pasquelin a-t-il construits ?',
@@ -201,11 +204,11 @@ export function homeFaq(lang: Lang): readonly { q: string; a: string }[] {
           },
           {
             q: 'Pour quelles entreprises Alban Pasquelin a-t-il travaillé ?',
-            a: `${EXPERIENCE.map((e) => e.company).join(', ')}, ainsi que Molotov TV, Arte, Ardian, Equidia, Peugeot et Leroy Merlin.`,
+            a: `${companies().join(', ')}, ainsi que Peugeot et Leroy Merlin avec Business Lab.`,
           },
         ]
       : [
-          { q: 'Who is Alban Pasquelin?', a: ANSWER.en },
+          { q: 'Who is Alban Pasquelin?', a: ANSWER_LEAD.en },
           {
             q: 'Is Alban Pasquelin available for work?',
             a: `${AVAILABILITY.when.en}. Where: ${AVAILABILITY.zones.en.join(' · ')}.`,
@@ -220,11 +223,11 @@ export function homeFaq(lang: Lang): readonly { q: string; a: string }[] {
             : []),
           {
             q: 'What technologies does Alban Pasquelin work with?',
-            a: `Mainly ${KNOWS_ABOUT.slice(0, 8).join(', ')}. He builds whole products solo, from the real-time engine up to the interface.`,
+            a: `Mainly ${KNOWS_ABOUT.slice(0, 8).join(', ')}. I build whole products solo, from the real-time engine up to the interface.`,
           },
           {
             q: 'What is Alban Pasquelin’s expertise in artificial intelligence?',
-            a: 'He makes software drivable by AI agents (310 MCP actions in AI Desktop Studio, about 600 over MCP and WebMCP in Trillion3D Editor, a Rust engine designed around MCP and UTCP), integrates local LLMs with Ollama and llama.cpp, evaluates agents on a reproducible bench in virtual machines, and specialises Qwen models with LoRA fine-tuning using MLX on Apple Silicon.',
+            a: 'I make software drivable by AI agents (310 MCP actions in AI Desktop Studio, about 600 over MCP and WebMCP in Trillion3D Editor, a Rust engine designed around MCP and UTCP), integrates local LLMs with Ollama and llama.cpp, evaluates agents on a reproducible bench in virtual machines, and specialises Qwen models with LoRA fine-tuning using MLX on Apple Silicon.',
           },
           {
             q: 'What has Alban Pasquelin built?',
@@ -232,7 +235,7 @@ export function homeFaq(lang: Lang): readonly { q: string; a: string }[] {
           },
           {
             q: 'Which companies has Alban Pasquelin worked for?',
-            a: `${EXPERIENCE.map((e) => e.company).join(', ')}, plus Molotov TV, Arte, Ardian, Equidia, Peugeot and Leroy Merlin.`,
+            a: `${companies().join(', ')}, plus Peugeot and Leroy Merlin through Business Lab.`,
           },
         ]
   )

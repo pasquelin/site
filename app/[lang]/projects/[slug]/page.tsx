@@ -79,7 +79,7 @@ export default async function ProjectPage({
       }
     >
       <div className="space-y-8">
-        <Answer>{project.answer[lang]}</Answer>
+        <Answer>{project.lead[lang]}</Answer>
         <SourceSection
           signature={project.fn}
           docTitle={`${project.name} · ${project.tagline[lang]}`}

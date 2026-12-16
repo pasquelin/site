@@ -16,6 +16,12 @@ export const AI_ANSWER: I18n = {
   en: 'Alban Pasquelin builds software that agents can drive: AI Desktop Studio exposes 310 actions over the MCP protocol across 26 families, and a specialised Qwen model executes them locally on Apple Silicon, measured by an automated evaluation harness.',
 }
 
+/** `AI_ANSWER` à la première personne : la version affichée sur la page. */
+export const AI_LEAD: I18n = {
+  fr: "Je construis des logiciels pilotables par des agents : AI Desktop Studio expose 310 actions via le protocole MCP, réparties en 26 familles, et un modèle Qwen spécialisé les exécute localement sur Apple Silicon, mesuré par un harnais d'évaluation automatisé.",
+  en: 'I build software that agents can drive: AI Desktop Studio exposes 310 actions over the MCP protocol across 26 families, and a specialised Qwen model executes them locally on Apple Silicon, measured by an automated evaluation harness.',
+}
+
 export const AI_METRICS: readonly Metric[] = [
   { value: '310', label: { fr: 'actions exposées à un agent', en: 'actions exposed to an agent' } },
   { value: '26', label: { fr: "familles d'actions", en: 'action families' } },

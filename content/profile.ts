@@ -26,6 +26,12 @@ export const ANSWER: I18n = {
   en: 'Alban Pasquelin is a freelance software architect and tech lead with twenty years of product engineering across web, mobile, desktop and embedded systems. Co-founder and CTO of GoSecure since 2017 and CTO of RetroRoads, he was the IPTV architect of MyTF1 at e-TF1 and the first head of the TV division at Molotov TV, winner of Apple App of the Year 2016.',
 }
 
+/** `ANSWER` à la première personne : la version que lit un visiteur. */
+export const ANSWER_LEAD: I18n = {
+  fr: "Je suis architecte et lead tech freelance, avec vingt ans d'ingénierie produit sur le web, le mobile, le desktop et l'embarqué. Cofondateur et CTO de GoSecure depuis 2017 et CTO de RetroRoads, j'ai été architecte IPTV de MyTF1 chez e-TF1 et premier responsable du pôle TV de Molotov TV, lauréat du prix Apple Application de l'année 2016.",
+  en: 'I am a freelance software architect and tech lead with twenty years of product engineering across web, mobile, desktop and embedded systems. Co-founder and CTO of GoSecure since 2017 and CTO of RetroRoads, I was the IPTV architect of MyTF1 at e-TF1 and the first head of the TV division at Molotov TV, winner of Apple App of the Year 2016.',
+}
+
 /**
  * Le titre de l'accueil dans un résultat de recherche.
  *

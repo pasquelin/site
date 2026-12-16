@@ -11,7 +11,7 @@ import { join } from 'node:path'
 import { AI_TOPICS } from '../content/ai-topics.ts'
 import { EXPERIENCE } from '../content/experience.ts'
 import { PROJECTS } from '../content/projects.ts'
-import { ANSWER } from '../content/profile.ts'
+import { ANSWER_LEAD } from '../content/profile.ts'
 import { LANGS } from '../content/site.ts'
 import type { Lang } from '../content/types.ts'
 
@@ -33,18 +33,18 @@ interface Check {
 
 function checksFor(lang: Lang): Check[] {
   return [
-    { path: `${lang}`, needles: [ANSWER[lang].slice(0, 60)] },
+    { path: `${lang}`, needles: [ANSWER_LEAD[lang].slice(0, 60)] },
     ...EXPERIENCE.map((e) => ({
       path: `${lang}/experience/${e.slug}`,
-      needles: [e.answer[lang].slice(0, 60), e.body[lang][0].slice(0, 60)],
+      needles: [e.lead[lang].slice(0, 60), e.body[lang][0].slice(0, 60)],
     })),
     ...PROJECTS.map((p) => ({
       path: `${lang}/projects/${p.slug}`,
-      needles: [p.answer[lang].slice(0, 60), p.body[lang][0].slice(0, 60)],
+      needles: [p.lead[lang].slice(0, 60), p.body[lang][0].slice(0, 60)],
     })),
     ...AI_TOPICS.map((t) => ({
       path: `${lang}/ai/${t.slug}`,
-      needles: [t.answer[lang].slice(0, 60), t.sections[0].paragraphs[lang][0].slice(0, 60), t.faq[0].a[lang].slice(0, 60)],
+      needles: [t.lead[lang].slice(0, 60), t.sections[0].paragraphs[lang][0].slice(0, 60), t.faq[0].a[lang].slice(0, 60)],
     })),
   ]
 }
