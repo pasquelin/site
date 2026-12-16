@@ -10,31 +10,31 @@ Contact: alban.pasquelin@gmail.com
 
 ## Experience
 
-- [GoSecure · Co-founder and CTO (2017–present)](https://www.pasquelin.com/en/experience/gosecure/): Alban Pasquelin is co-founder and CTO of GoSecure, a connected personal-safety platform in production since 2017: a mobile app, watches, a real-time operator console and a back office, selected by the 2026 Propulse programme of the French Transport Innovation Agency.
-- [RetroRoads · Co-founder and CTO (2026–present)](https://www.pasquelin.com/en/experience/retroroads/): Alban Pasquelin has been co-founder and CTO of RetroRoads since May 2026, the social network for car enthusiasts, live on the App Store, whose three parts he architected: a GraphQL API, a back office and an Expo mobile app with turn-by-turn navigation, CarPlay and content in twenty languages.
+- [GoSecure · Co-founder and CTO (2017–present)](https://www.pasquelin.com/en/experience/gosecure/): Alban Pasquelin is co-founder and CTO of GoSecure, a company founded in 2017 that runs a personal-safety platform for companies, local authorities and transport: a mobile app, watches, a real-time operator console and a back office. It was a 2026 laureate of the French Propulse programme.
+- [RetroRoads · Co-founder and CTO (2026–present)](https://www.pasquelin.com/en/experience/retroroads/): Alban Pasquelin has been co-founder and CTO of RetroRoads since 2026, the classic-car community app released on the App Store in November 2026; he designed its GraphQL API, back office and Expo app (garage, clubs, GPS drives, CarPlay).
 - [Ardian · React front-end developer on an internal tool rebuild (2025–2026)](https://www.pasquelin.com/en/experience/ardian/): Alban Pasquelin worked at Ardian from July 2025 to January 2026 on the rebuild of a strategic internal tool: stack and user-experience modernisation, a design system, and Figma implementation.
 - [e-TF1 · Edito CMS rebuild lead (2024–2025)](https://www.pasquelin.com/en/experience/tf1-edito/): Alban Pasquelin led the rebuild of TF1's Edito CMS from January 2024 to July 2025, migrating the front end from Vue.js to React with end-to-end TypeScript, preserving data integrity throughout and cutting load times by more than 30%.
 - [e-TF1 · IPTV architect for MyTF1 across all platforms (2021–2024)](https://www.pasquelin.com/en/experience/tf1-mytf1/): Alban Pasquelin was IPTV architect at e-TF1 from January 2021 to January 2024, rebuilding MyTF1 across every French operator set-top box from a single codebase (Android TV, WebOS and WPE), with SCTE-35 dynamic ad insertion integrated into the Freewheel stack.
-- [Innso · Senior front-end developer (2019–2020)](https://www.pasquelin.com/en/experience/innso/): Alban Pasquelin was a senior front-end developer at Innso from March 2019 to December 2020, rebuilding the customer-relations platform and building a chatbot design studio.
+- [Innso · Senior front-end developer (2019–2020)](https://www.pasquelin.com/en/experience/innso/): Alban Pasquelin was a senior front-end developer at Innso, a Sitel Group company, from March 2019 to December 2020: the Vue.js front end of its omnichannel customer-service platform, a chat design studio and an iOS and Android framework for clients' apps.
 - [Infopro Digital · Vue.js front-end developer, webinar platform (2018–2019)](https://www.pasquelin.com/en/experience/infopro-digital/): From December 2018 to March 2019, Alban Pasquelin designed and built a real-time webinar platform at Infopro Digital in Vue.js and OpenTok, which let the group bring the virtual events of its B2B media brands in-house.
-- [Staffmatch · Angular front-end developer, back office (2018)](https://www.pasquelin.com/en/experience/staffmatch/): From February to December 2018, Alban Pasquelin led the Angular 5 development of the admin back office at Staffmatch, the platform matching companies with temporary staff.
+- [Staffmatch · Angular front-end developer, back office (2018)](https://www.pasquelin.com/en/experience/staffmatch/): In 2018, Alban Pasquelin built the admin back office at Staffmatch, the platform matching companies with temporary staff: a migration from Angular 2 to Angular 4, payslip import, a new visual identity and an Electron desktop build.
 - [Equidia · Angular front-end developer, via DonkeyCode (2017–2018)](https://www.pasquelin.com/en/experience/equidia/): From August 2017 to January 2018, for DonkeyCode, Alban Pasquelin led the complete rebuild of the Equidia TV website, France's reference channel for horse racing: front office and back office in Angular 5, on a PHP and Symfony API.
 - [Arte · Apple TV app developer, via Hubee (2017)](https://www.pasquelin.com/en/experience/arte/): From September to December 2017, working through Hubee, Alban Pasquelin built and maintained Arte's Apple TV app, written in TVML and TVJS.
-- [Amplement · R&D and product strategy director (2017)](https://www.pasquelin.com/en/experience/amplement/): Alban Pasquelin was R&D and product strategy director at Amplement from January to May 2017, leading a team of developers, designers and marketing specialists on the user-experience overhaul and the use of data.
+- [Amplement · R&D and product strategy director (2017)](https://www.pasquelin.com/en/experience/amplement/): Alban Pasquelin was R&D and product strategy director at Amplement, a French professional social network, from January to May 2017: interface, a data back office, imports from other platforms, SEO, CDN caching and memory-leak fixes.
 - [Molotov TV · Head of TV division, then head of TV & product design advisor (2015–2016)](https://www.pasquelin.com/en/experience/molotov/): Alban Pasquelin was the first head of the TV division at Molotov TV from February 2015 to December 2016, from the startup's early phase through to the launch of the service, which won Apple App of the Year 2016.
-- [Business Lab · Lead developer, then technical project manager (2012–2015)](https://www.pasquelin.com/en/experience/business-lab/): From 2012 to 2015, at Business Lab, Alban Pasquelin was lead developer and then technical project manager, heading a team of ten for Peugeot, Leroy Merlin and the E.Leclerc price comparator, winning two TOPCOM d'Or awards and the Grand prix Stratégies du digital.
+- [Business Lab · Lead developer, then technical project manager (2012–2015)](https://www.pasquelin.com/en/experience/business-lab/): From 2012 to 2015, at Business Lab, Alban Pasquelin was lead developer and then technical project manager, heading ten developers: peugeot.com, the E.Leclerc price comparator, Hop!, SACEM, with two TOPCOM d'Or awards and the Grand prix Stratégies du digital.
 
 ## Projects
 
-- [AI Desktop Studio](https://www.pasquelin.com/en/projects/ai-desktop-studio/): AI Desktop Studio is a desktop generative creation studio built solo by Alban Pasquelin: 310 MCP actions across 26 families, seven workspaces covering image, video, 3D, audio, materials and skyboxes, in Electron, React 19, Three.js, PixiJS and SQLite.
-- [Trillion3D](https://www.pasquelin.com/en/projects/trillion3d/): Trillion3D is a real-time rendering engine for the web built by Alban Pasquelin: a native Rust compiler splits 3D models into clusters of 128 triangles, and a WebGPU engine in TypeScript, with a WebGL2 fallback, streams them under a fixed memory budget with GPU-driven culling, temporal antialiasing and dynamic lighting.
-- [Trillion3D Editor](https://www.pasquelin.com/en/projects/trillion3d-editor/): Trillion3D Editor is a video-game editor that runs in the browser on the Trillion3D WebGPU engine, built by Alban Pasquelin: levels, terrain, materials, lights, sky, physics, scripts, UI and play mode, with about 600 actions going through a single registry, also exposed to AI agents over MCP and WebMCP.
-- [map3D](https://www.pasquelin.com/en/projects/map3d/): map3D is a real-time 3D mapping library for React by Alban Pasquelin: a photorealistic globe on Google 3D Tiles down to street level, DOM markers and clusters, a geospatial drawing editor, an imperative Three.js engine under a declarative surface.
-- [panels](https://www.pasquelin.com/en/projects/panels/): panels is a React library by Alban Pasquelin providing the chassis of a tool application (icon rails, resizable zones, a free centre with draggable tabs) in 8 kB gzipped, with zero dependencies, MIT licensed.
-- [media-studio](https://www.pasquelin.com/en/projects/media-studio/): media-studio is a React Native and Expo SDK by Alban Pasquelin for photo and video capture, editing and export on iOS and Android: filters, animated text, stickers, transitions, a timeline and background export, with a fully headless core.
-- [Enigma Cube](https://www.pasquelin.com/en/projects/enigma-cube/): Enigma Cube is a WebGL puzzle role-playing game built by Alban Pasquelin with its own Three.js engine: hero, non-player characters and their behaviour, a level editor, a map editor and a bank of 43 3D models.
-- [map3D plugins](https://www.pasquelin.com/en/projects/map3d-plugins/): Alban Pasquelin's map3D plugins form a pnpm monorepo where each geographic data source (IGN, BD TOPO, Géoplateforme, webcams, Windy) becomes an independent package.
-- [LLM fine-tuning](https://www.pasquelin.com/en/projects/local-llm-finetuning/): Alban Pasquelin built a preparation and evaluation harness to specialise a multilingual Qwen model driving AI Desktop Studio, run locally on Apple Silicon inside Tart virtual machines.
+- [AI Desktop Studio](https://www.pasquelin.com/en/projects/ai-desktop-studio/): AI Desktop Studio is a generative creation desktop app (macOS, Windows, Linux) built solo by Alban Pasquelin since August 2026: seven workspaces, 45 local models, 15 interface languages and 310 actions an AI agent can drive over MCP.
+- [Trillion3D](https://www.pasquelin.com/en/projects/trillion3d/): Trillion3D is a real-time 3D engine for the browser built by Alban Pasquelin since September 2026: virtualized geometry in 128-triangle clusters produced by a Rust compiler, WebGPU rendering in TypeScript, streaming under a fixed memory budget and Jolt physics.
+- [Trillion3D Editor](https://www.pasquelin.com/en/projects/trillion3d-editor/): Trillion3D Editor is a video-game editor that runs in the browser, built by Alban Pasquelin since November 2026 on his WebGPU engine: levels, terrain, physics, scripts, play mode and export to a playable web game, with about 600 actions an AI agent can drive over MCP or WebMCP.
+- [map3D](https://www.pasquelin.com/en/projects/map3d/): map3D is a React 3D mapping library published on npm by Alban Pasquelin since July 2026: a photorealistic globe on Google Photorealistic 3D Tiles down to street level, clustered DOM markers, a GeoJSON drawing editor and MIL-STD-2525D symbology.
+- [panels](https://www.pasquelin.com/en/projects/panels/): panels is a headless React library published on npm by Alban Pasquelin in September 2026: icon rails, zones resizable by pointer or keyboard around a free centre, a layout kept across sessions, no dependencies, MIT licensed.
+- [media-studio](https://www.pasquelin.com/en/projects/media-studio/): media-studio is a React Native and Expo SDK for photo and video capture, editing and export, started in June 2026 by Alban Pasquelin and still in alpha: 21 packages (camera, filters, animated text, stickers, transitions, timeline) around a headless core testable in Node.
+- [Enigma Cube](https://www.pasquelin.com/en/projects/enigma-cube/): Enigma Cube is a WebGL puzzle role-playing game Alban Pasquelin developed until May 2013, on his own Three.js engine (hero, NPCs, collisions, combat, quests, day-night cycle) with a PHP back office holding a 3D map editor; the code is published under the MIT licence.
+- [map3D plugins](https://www.pasquelin.com/en/projects/map3d-plugins/): Alban Pasquelin's map3D plugins are a pnpm monorepo published on npm under the MIT licence: one plugin enriches 3D buildings on click with IGN BD TOPO data from the Géoplateforme, another shows public Windy webcams around the view.
+- [LLM fine-tuning](https://www.pasquelin.com/en/projects/local-llm-finetuning/): Since September 2026 Alban Pasquelin has been building the preparation and evaluation bench for a local assistant for AI Desktop Studio: 5,165 designed cases in 15 languages over 310 actions, runs in disposable macOS virtual machines (Tart) and LoRA training with MLX on Apple Silicon.
 
 ## AI
 
@@ -52,12 +52,12 @@ Contact: alban.pasquelin@gmail.com
 
 - [Alban Pasquelin, Architecte et lead tech freelance](https://www.pasquelin.com/fr/)
 - [Parcours : CTO, architecte, lead tech](https://www.pasquelin.com/fr/experience/)
-- [GoSecure : cofondateur et CTO](https://www.pasquelin.com/fr/experience/gosecure/)
-- [RetroRoads : cofondateur et CTO](https://www.pasquelin.com/fr/experience/retroroads/)
+- [GoSecure : CTO, sécurité personnelle](https://www.pasquelin.com/fr/experience/gosecure/)
+- [RetroRoads : CTO, voitures de collection](https://www.pasquelin.com/fr/experience/retroroads/)
 - [Ardian : refonte React d'un outil métier](https://www.pasquelin.com/fr/experience/ardian/)
 - [e-TF1 : refonte du CMS Edito en React](https://www.pasquelin.com/fr/experience/tf1-edito/)
 - [e-TF1 : architecte IPTV de MyTF1](https://www.pasquelin.com/fr/experience/tf1-mytf1/)
-- [Innso : développeur front senior](https://www.pasquelin.com/fr/experience/innso/)
+- [Innso : front Vue.js et studio de chat](https://www.pasquelin.com/fr/experience/innso/)
 - [Infopro Digital : webinars en Vue.js](https://www.pasquelin.com/fr/experience/infopro-digital/)
 - [Staffmatch : back-office Angular](https://www.pasquelin.com/fr/experience/staffmatch/)
 - [Equidia : refonte du site en Angular](https://www.pasquelin.com/fr/experience/equidia/)
@@ -66,15 +66,15 @@ Contact: alban.pasquelin@gmail.com
 - [Molotov TV : responsable du pôle TV](https://www.pasquelin.com/fr/experience/molotov/)
 - [Business Lab : lead développeur](https://www.pasquelin.com/fr/experience/business-lab/)
 - [Projets : startups, IA, 3D WebGPU](https://www.pasquelin.com/fr/projects/)
-- [AI Desktop Studio : studio IA local](https://www.pasquelin.com/fr/projects/ai-desktop-studio/)
-- [Trillion3D : moteur 3D WebGPU](https://www.pasquelin.com/fr/projects/trillion3d/)
-- [Trillion3D Editor : éditeur de jeu web](https://www.pasquelin.com/fr/projects/trillion3d-editor/)
-- [map3D : cartographie 3D pour React](https://www.pasquelin.com/fr/projects/map3d/)
-- [panels : châssis d'app React en 8 kB](https://www.pasquelin.com/fr/projects/panels/)
-- [media-studio : SDK vidéo React Native](https://www.pasquelin.com/fr/projects/media-studio/)
-- [Enigma Cube : RPG-puzzle en WebGL](https://www.pasquelin.com/fr/projects/enigma-cube/)
-- [map3D plugins : IGN, webcams, Windy](https://www.pasquelin.com/fr/projects/map3d-plugins/)
-- [Fine-tuning local d'un modèle Qwen](https://www.pasquelin.com/fr/projects/local-llm-finetuning/)
+- [Studio IA local : image, vidéo, 3D et son](https://www.pasquelin.com/fr/projects/ai-desktop-studio/)
+- [Moteur 3D WebGPU à géométrie virtualisée](https://www.pasquelin.com/fr/projects/trillion3d/)
+- [Éditeur de jeu vidéo web piloté par IA](https://www.pasquelin.com/fr/projects/trillion3d-editor/)
+- [Carte 3D pour React : Google 3D Tiles](https://www.pasquelin.com/fr/projects/map3d/)
+- [Panneaux redimensionnables React, headless](https://www.pasquelin.com/fr/projects/panels/)
+- [SDK de montage vidéo React Native et Expo](https://www.pasquelin.com/fr/projects/media-studio/)
+- [Enigma Cube : RPG en WebGL, codé en 2013](https://www.pasquelin.com/fr/projects/enigma-cube/)
+- [Plugins map3D : BD TOPO IGN et webcams](https://www.pasquelin.com/fr/projects/map3d-plugins/)
+- [Fine-tuning LoRA d'un modèle Qwen sur Mac](https://www.pasquelin.com/fr/projects/local-llm-finetuning/)
 - [IA : agents, MCP et modèles locaux](https://www.pasquelin.com/fr/ai/)
 - [Développeur MCP, WebMCP et UTCP](https://www.pasquelin.com/fr/ai/mcp/)
 - [LLM local : Ollama, llama.cpp, Electron](https://www.pasquelin.com/fr/ai/local-llm/)

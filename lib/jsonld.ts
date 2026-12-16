@@ -44,7 +44,7 @@ export function personLd(lang: Lang) {
     familyName: PERSON.familyName,
     // Une seule URL pour une seule entité, quelle que soit la langue de la page.
     url: abs('fr'),
-    image: PERSON.avatar,
+    image: `${SITE_URL}${PERSON.avatar}`,
     email: `mailto:${PERSON.email}`,
     ...(SHOW_PHONE ? { telephone: PERSON.phone } : {}),
     jobTitle: HEADLINE[lang],

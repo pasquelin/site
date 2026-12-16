@@ -45,8 +45,8 @@ export const SCENES: Record<SceneKey, SceneMeta> = {
   panelChassis: {
     title: { fr: 'Le châssis se démonte', en: 'The chassis comes apart' },
     caption: {
-      fr: "Les zones d'une application outil (rails, panneaux, centre) se séparent puis se réassemblent. C'est tout ce que fait la bibliothèque, en 8 kB.",
-      en: 'The zones of a tool application (rails, panels, centre) come apart and reassemble. That is everything the library does, in 8 kB.',
+      fr: "Les zones d'une application outil (rails, panneaux, centre) se séparent puis se réassemblent. C'est tout ce que fait la bibliothèque, en 9 kB environ.",
+      en: 'The zones of a tool application (rails, panels, centre) come apart and reassemble. That is everything the library does, in about 9 kB.',
     },
   },
   timelineDepth: {
