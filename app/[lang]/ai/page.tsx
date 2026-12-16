@@ -10,7 +10,8 @@ import {
   InspectorSection,
 } from '@/components/ui/Inspector'
 import { SourceSection } from '@/components/ui/SourceSection'
-import { AI_ANSWER, AI_AT_WORK, AI_BODY, AI_CODE, AI_METRICS, AI_PRINCIPLES, AI_TITLE } from '@/content/ai'
+import { AI_ANSWER, AI_AT_WORK, AI_BODY, AI_CODE, AI_METRICS, AI_PRINCIPLES, AI_SEO_TITLE, AI_TITLE } from '@/content/ai'
+import { AI_TOPICS } from '@/content/ai-topics'
 import { LANGS } from '@/content/site'
 import { UI } from '@/content/ui'
 import { isLang } from '@/lib/i18n'
@@ -23,7 +24,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params
   if (!isLang(lang)) return {}
-  return pageMeta({ lang, path: 'ai', title: AI_TITLE[lang], description: AI_ANSWER[lang] })
+  return pageMeta({ lang, path: 'ai', title: AI_SEO_TITLE[lang], description: AI_ANSWER[lang] })
 }
 
 export default async function AiPage({ params }: { params: Promise<{ lang: string }> }) {
@@ -48,6 +49,9 @@ export default async function AiPage({ params }: { params: Promise<{ lang: strin
             <InspectorLink href="https://github.com/pasquelin/ai-desktop-studio-finetuning">
               Fine-tuning
             </InspectorLink>
+            <InspectorLink href="https://github.com/pasquelin/Trillion3D-editor">
+              Trillion3D Editor
+            </InspectorLink>
           </InspectorSection>
         </InspectorPanel>
       }
@@ -60,11 +64,31 @@ export default async function AiPage({ params }: { params: Promise<{ lang: strin
           paragraphs={AI_BODY[lang]}
           code={AI_CODE}
           metrics={AI_METRICS}
-          stack={['MCP', 'Qwen', 'Electron', 'TypeScript', 'llamacpp']}
+          stack={['MCP', 'WebMCP', 'UTCP', 'Qwen', 'LoRA', 'MLX', 'Ollama', 'llama.cpp', 'Electron', 'TypeScript', 'Rust']}
           lang={lang}
           scene="mcpConstellation"
         />
       </div>
+
+      {/* Le point d'entrée vers chaque expertise : un lien par recherche visée. */}
+      <section className="mt-10 border-t border-line-soft pt-8">
+        <h2 className="mb-5 text-[1.25rem] font-semibold leading-snug tracking-[-0.01em] text-fg-bright">
+          {UI.headings.aiTopics[lang]}
+        </h2>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {AI_TOPICS.map((t) => (
+            <li key={t.slug}>
+              <Link
+                href={`/${lang}/ai/${t.slug}/`}
+                className="block h-full rounded border border-line-soft p-4 transition-colors hover:border-amber/50 hover:bg-ink-900/60"
+              >
+                <h3 className="mb-2 text-[15px] font-medium leading-snug text-fg-bright">{t.title[lang]}</h3>
+                <p className="text-[13px] leading-relaxed text-fg-muted">{t.eyebrow[lang]}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <Section title={AI_AT_WORK.title[lang]}>
         <p className="measure mb-4 text-[15px] leading-[1.7] text-fg">{AI_AT_WORK.intro[lang]}</p>

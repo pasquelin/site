@@ -288,7 +288,16 @@
         "Android TV",
         "SCTE-35",
         "Model Context Protocol",
+        "WebMCP",
+        "Universal Tool Calling Protocol",
+        "AI agents",
         "Local large language models",
+        "Ollama",
+        "llama.cpp",
+        "LoRA fine-tuning",
+        "MLX",
+        "LLM evaluation",
+        "Rust",
         "Real-time systems",
         "Geospatial software"
       ]

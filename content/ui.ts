@@ -73,6 +73,8 @@ export const UI = {
     zones: { fr: 'Où', en: 'Where' },
     education: { fr: 'Formation', en: 'Education' },
     languages: { fr: 'Langues', en: 'Languages' },
+    faq: { fr: 'Questions fréquentes', en: 'Frequently asked questions' },
+    aiTopics: { fr: 'Expertises IA', en: 'AI expertise' },
   },
 
   contact: {

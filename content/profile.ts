@@ -35,8 +35,8 @@ export const ANSWER: I18n = {
  * les ~70 caractères qu'affiche Google.
  */
 export const SEO_TITLE: I18n = {
-  fr: 'Alban Pasquelin | Architecte et lead dev freelance React, TypeScript',
-  en: 'Alban Pasquelin | Freelance architect and tech lead, React, TypeScript',
+  fr: 'Alban Pasquelin | Architecte et lead dev freelance IA, React, TypeScript',
+  en: 'Alban Pasquelin | Freelance AI architect and tech lead, React, TypeScript',
 }
 
 /**
@@ -368,7 +368,16 @@ export const KNOWS_ABOUT: readonly string[] = [
   'Android TV',
   'SCTE-35',
   'Model Context Protocol',
+  'WebMCP',
+  'Universal Tool Calling Protocol',
+  'AI agents',
   'Local large language models',
+  'Ollama',
+  'llama.cpp',
+  'LoRA fine-tuning',
+  'MLX',
+  'LLM evaluation',
+  'Rust',
   'Real-time systems',
   'Geospatial software',
 ]

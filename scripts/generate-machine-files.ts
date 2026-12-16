@@ -10,6 +10,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { AI_ANSWER, AI_BODY, AI_METRICS, AI_TITLE } from '../content/ai.ts'
+import { AI_TOPICS } from '../content/ai-topics.ts'
 import { EXPERIENCE } from '../content/experience.ts'
 import { PROJECTS } from '../content/projects.ts'
 import {
@@ -64,6 +65,7 @@ function llmsTxt(): string {
   lines.push('## AI')
   lines.push('')
   lines.push(`- [${AI_TITLE.en}](${url('en', 'ai')}): ${AI_ANSWER.en}`)
+  for (const t of AI_TOPICS) lines.push(`- [${t.title.en}](${url('en', `ai/${t.slug}`)}): ${t.answer.en}`)
   lines.push('')
 
   lines.push('## Elsewhere')
@@ -172,6 +174,22 @@ function llmsFullTxt(): string {
     for (const p of AI_BODY[lang]) out.push(`${p}\n`)
     out.push(`Results: ${AI_METRICS.map((m) => `${m.value} ${m.label[lang]}`).join(' · ')}.`)
     out.push('')
+    for (const t of AI_TOPICS) {
+      out.push(`### ${t.title[lang]}`)
+      out.push('')
+      out.push(url(lang, `ai/${t.slug}`))
+      out.push('')
+      out.push(t.answer[lang])
+      out.push('')
+      for (const s of t.sections) {
+        out.push(`#### ${s.title[lang]}`)
+        out.push('')
+        for (const p of s.paragraphs[lang]) out.push(`${p}\n`)
+      }
+      for (const f of t.faq) out.push(`Q: ${f.q[lang]}\nA: ${f.a[lang]}\n`)
+      out.push(`Technologies: ${t.stack.join(', ')}. Sources: ${t.links.map((l) => l.href).join(', ')}.`)
+      out.push('')
+    }
     out.push('---')
     out.push('')
   }
@@ -251,6 +269,7 @@ function writeLastmod(): void {
   }
   for (const e of EXPERIENCE) sources[`experience/${e.slug}`] = 'content/experience.ts'
   for (const p of PROJECTS) sources[`projects/${p.slug}`] = 'content/projects.ts'
+  for (const t of AI_TOPICS) sources[`ai/${t.slug}`] = 'content/ai-topics.ts'
 
   const dates: Record<string, string> = {}
   for (const [path, file] of Object.entries(sources)) {

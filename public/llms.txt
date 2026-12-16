@@ -37,7 +37,11 @@ Contact: alban.pasquelin@gmail.com
 
 ## AI
 
-- [Working with AI](https://www.pasquelin.com/en/ai/): Alban Pasquelin builds software that agents can drive: AI Desktop Studio exposes 310 actions over the MCP protocol across 26 families, and a specialised Qwen model executes them locally on Apple Silicon, measured by an automated evaluation harness.
+- [AI: agents, MCP and local models](https://www.pasquelin.com/en/ai/): Alban Pasquelin builds software that agents can drive: AI Desktop Studio exposes 310 actions over the MCP protocol across 26 families, and a specialised Qwen model executes them locally on Apple Silicon, measured by an automated evaluation harness.
+- [MCP, WebMCP and UTCP: software that AI agents can drive](https://www.pasquelin.com/en/ai/mcp/): Alban Pasquelin designs software that AI agents can drive end to end. AI Desktop Studio exposes 310 actions over the Model Context Protocol (MCP); Trillion3D Editor exposes about 600, over MCP and over WebMCP in the browser; Trillion3D Desktop, his Rust game engine, is designed so that every command is at once a terminal command, an MCP tool and a UTCP manual entry.
+- [Local LLMs inside an application: Ollama, llama.cpp and offline dictation](https://www.pasquelin.com/en/ai/local-llm/): Alban Pasquelin integrates local language models into production applications: in AI Desktop Studio the assistant runs on the machine through Ollama or llama.cpp, offline dictation uses a 600-million-parameter speech recognition model isolated in its own process, and cloud providers’ API keys stay encrypted in the main process.
+- [Evaluating an AI agent: a reproducible bench, in a disposable virtual machine](https://www.pasquelin.com/en/ai/agent-evaluation/): Alban Pasquelin built an evaluation bench for AI agents: 5,165 cases and 63 journeys in 15 languages cover the 310 actions of AI Desktop Studio, and every trial runs in a disposable macOS virtual machine that returns steps, screenshots and logs. A real 13-step journey passed end to end on it with a local Qwen model.
+- [Local LoRA fine-tuning on Apple Silicon, with MLX](https://www.pasquelin.com/en/ai/lora-fine-tuning/): Alban Pasquelin specialises language models with LoRA, locally on Apple Silicon with MLX: a 2-billion-parameter Qwen is trained to drive the 310 actions of AI Desktop Studio, on reviewed and proven examples, then judged on a reproducible evaluation bench. The training has been run; its results are not published.
 
 ## Elsewhere
 

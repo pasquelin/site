@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { AI_TOPICS } from '@/content/ai-topics'
 import { EXPERIENCE } from '@/content/experience'
 import { NAV } from '@/content/nav'
 import { PROJECTS } from '@/content/projects'
@@ -21,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...NAV.map((n) => n.path),
     ...EXPERIENCE.map((e) => `experience/${e.slug}`),
     ...PROJECTS.map((p) => `projects/${p.slug}`),
+    ...AI_TOPICS.map((t) => `ai/${t.slug}`),
   ]
 
   return LANGS.flatMap((lang) =>

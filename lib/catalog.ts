@@ -1,3 +1,4 @@
+import { AI_TOPICS } from '@/content/ai-topics'
 import { EXPERIENCE } from '@/content/experience'
 import { NAV } from '@/content/nav'
 import { PROJECTS } from '@/content/projects'
@@ -19,7 +20,7 @@ export interface CatalogItem {
   readonly label: string
   /** The one-line result shown by the terminal when the page opens. */
   readonly note: string
-  readonly group: 'section' | 'experience' | 'project'
+  readonly group: 'section' | 'experience' | 'project' | 'ai'
   readonly icon: IconName
 }
 
@@ -60,5 +61,16 @@ export function buildCatalog(lang: Lang): readonly CatalogItem[] {
     icon: 'cube',
   }))
 
-  return [...sections, ...experiences, ...projects]
+  const ai: CatalogItem[] = AI_TOPICS.map((t) => ({
+    id: `ai/${t.slug}`,
+    href: `/${lang}/ai/${t.slug}/`,
+    path: `ai/${t.slug}`,
+    file: `ai/${t.slug}.md`,
+    label: t.title[lang],
+    note: metricLine(t.metrics, lang),
+    group: 'ai',
+    icon: 'sparkle',
+  }))
+
+  return [...sections, ...experiences, ...projects, ...ai]
 }
