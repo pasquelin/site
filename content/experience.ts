@@ -7,6 +7,7 @@ import type { Experience } from './types'
 export const EXPERIENCE: readonly Experience[] = [
   {
     slug: 'gosecure',
+    published: '2026-09-10',
     seoTitle: { fr: "GoSecure : CTO, sécurité personnelle", en: "GoSecure: CTO, personal safety platform" },
     meta: { fr: "Cofondateur et CTO de GoSecure depuis sa création en 2017 : alerte géolocalisée du téléphone ou de la montre, console opérateur. Lauréate Propulse 2026.", en: "Co-founder and CTO of GoSecure since it was founded in 2017: geolocated alerts from a phone or a watch, a real-time operator console. Propulse 2026 laureate." },
     company: 'GoSecure',
@@ -67,6 +68,7 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'retroroads',
+    published: '2026-09-10',
     seoTitle: { fr: "RetroRoads : CTO, voitures de collection", en: "RetroRoads: CTO, classic-car community" },
     meta: { fr: "Cofondateur et CTO de RetroRoads, l'appli iOS des passionnés de voitures de collection : garage, clubs, balades GPS, navigation guidée et CarPlay.", en: "Co-founder and CTO of RetroRoads, the iOS app for classic-car enthusiasts: a digital garage, clubs, GPS-recorded drives, turn-by-turn navigation and CarPlay." },
     company: 'RetroRoads',
@@ -119,6 +121,7 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'ardian',
+    published: '2026-09-10',
     seoTitle: { fr: "Ardian : refonte React d'un outil métier", en: "Ardian: React rebuild of a business tool" },
     meta: { fr: "Chez Ardian (2025-2026), refonte React d'un outil métier stratégique : modernisation de la stack, design system, intégration et expérience utilisateur.", en: "At Ardian (2025-2026), a React rebuild of a strategic business tool: a modernised stack, a design system, integration and user experience." },
     company: 'Ardian',
@@ -156,6 +159,7 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'tf1-edito',
+    published: '2026-09-10',
     seoTitle: { fr: "e-TF1 : refonte du CMS Edito en React", en: "e-TF1: Edito CMS rebuild in React" },
     meta: { fr: "J'ai piloté la refonte du CMS Edito de TF1 (2024-2025) : migration de Vue.js vers React en TypeScript intégral, sans rupture de données ni de service.", en: "I led the rebuild of TF1's Edito CMS (2024-2025): a move from Vue.js to React in strict TypeScript, with no data loss and no service break." },
     company: 'e-TF1',
@@ -200,6 +204,7 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'tf1-mytf1',
+    published: '2026-09-10',
     seoTitle: { fr: "e-TF1 : architecte IPTV de MyTF1", en: "e-TF1: IPTV architect for MyTF1" },
     meta: { fr: "Architecte IPTV chez e-TF1 (2021-2024) : MyTF1 refondu sur toutes les box opérateurs françaises depuis une seule base de code, Android TV, WebOS et WPE.", en: "IPTV architect at e-TF1 (2021-2024): MyTF1 rebuilt for every French operator set-top box from one codebase, on Android TV, WebOS and WPE." },
     company: 'e-TF1',
@@ -245,6 +250,7 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'innso',
+    published: '2026-09-10',
     seoTitle: { fr: "Innso : front Vue.js et studio de chat", en: "Innso: Vue.js front end and chat studio" },
     meta: { fr: "Chez Innso, filiale de Sitel (2019-2020) : le front Vue.js d'une plateforme de relation client, un studio de chat et un framework mobile iOS et Android.", en: "At Innso, a Sitel company (2019-2020): the Vue.js front end of a customer-service platform, a chat design studio and an iOS and Android framework." },
     company: 'Innso',
@@ -281,6 +287,7 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'infopro-digital',
+    published: '2026-10-21',
     seoTitle: { fr: "Infopro Digital : webinars en Vue.js", en: "Infopro Digital: Vue.js webinar platform" },
     meta: { fr: "Chez Infopro Digital (2018-2019), une plateforme de webinars temps réel en Vue.js et OpenTok, qui a permis au groupe d'internaliser ses événements.", en: "At Infopro Digital (2018-2019), a real-time webinar platform in Vue.js and OpenTok that let the group bring its online events in-house." },
     company: 'Infopro Digital',
@@ -321,6 +328,7 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'staffmatch',
+    published: '2026-10-21',
     seoTitle: { fr: "Staffmatch : back-office Angular", en: "Staffmatch: Angular back office" },
     meta: { fr: "Chez Staffmatch (2018), plateforme d'intérim : migration d'Angular 2 à 4, back-office administrateur, import des fiches de paie et version Electron.", en: "At Staffmatch (2018), a temp-staffing platform: an Angular 2 to 4 migration, the admin back office, payslip import and an Electron desktop build." },
     company: 'Staffmatch',
@@ -358,6 +366,7 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'equidia',
+    published: '2026-10-21',
     seoTitle: { fr: "Equidia : refonte du site en Angular", en: "Equidia: Angular site rebuild" },
     meta: { fr: "Refonte complète du site d'Equidia TV (2017-2018), la chaîne des courses hippiques : front-office et back-office en Angular, pour DonkeyCode.", en: "A full rebuild of the Equidia TV website (2017-2018), France's horse-racing channel: front office and back office in Angular, for DonkeyCode." },
     company: 'Equidia',
@@ -398,6 +407,7 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'arte',
+    published: '2026-10-21',
     seoTitle: { fr: "Arte : l'application Apple TV", en: "Arte: the Apple TV app" },
     meta: { fr: "Développement et maintenance de l'application Apple TV d'Arte, écrite en TVML et TVJS, pour le compte de Hubee, de septembre à décembre 2017.", en: "Development and maintenance of Arte's Apple TV app, written in TVML and TVJS, working through Hubee, from September to December 2017." },
     company: 'Arte',
@@ -435,6 +445,7 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'amplement',
+    published: '2026-10-21',
     seoTitle: { fr: "Amplement : directeur R&D et produit", en: "Amplement: R&D and product director" },
     meta: { fr: "Directeur R&D et stratégie produit chez Amplement (2017), réseau social professionnel français : back-office, données, référencement et cache CDN.", en: "R&D and product strategy director at Amplement (2017), a French professional social network: back office, data imports, SEO and CDN caching." },
     company: 'Amplement',
@@ -471,6 +482,7 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'molotov',
+    published: '2026-09-10',
     seoTitle: { fr: "Molotov TV : responsable du pôle TV", en: "Molotov TV: head of the TV division" },
     meta: { fr: "Premier responsable du pôle TV de Molotov (2015-2016), du démarrage jusqu'au lancement, élu Application de l'année 2016 par Apple.", en: "First head of the TV division at Molotov (2015-2016), from the early days through to launch; the service was named Apple App of the Year 2016." },
     company: 'Molotov TV',
@@ -517,6 +529,7 @@ export const EXPERIENCE: readonly Experience[] = [
   },
   {
     slug: 'business-lab',
+    published: '2026-10-21',
     seoTitle: { fr: "Business Lab : lead développeur", en: "Business Lab: lead developer" },
     meta: { fr: "Lead développeur puis chef de projet technique chez Business Lab (2012-2015) : peugeot.com, E.Leclerc, Hop!, SACEM, et deux TOPCOM d'Or.", en: "Lead developer, then technical project manager at Business Lab (2012-2015): peugeot.com, E.Leclerc, Hop!, SACEM, and two TOPCOM d'Or awards." },
     company: 'Business Lab',

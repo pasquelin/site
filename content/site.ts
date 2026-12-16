@@ -10,6 +10,9 @@ import type { Lang, Social } from './types'
  */
 export const SITE_URL = 'https://www.pasquelin.com'
 
+/** Mise en ligne du site : `dateCreated` de la page de profil. */
+export const SITE_LAUNCH = '2026-09-10'
+
 export const LANGS = ['fr', 'en'] as const satisfies readonly Lang[]
 export const DEFAULT_LANG: Lang = 'fr'
 
@@ -17,9 +20,8 @@ export const PERSON = {
   name: 'Alban Pasquelin',
   givenName: 'Alban',
   familyName: 'Pasquelin',
-  city: 'La Chapelle-Réanville',
-  region: 'Eure',
-  postalCode: '27950',
+  /** Là où je travaille : Paris, ou à distance. La même formule partout (site, CV, JSON-LD). */
+  city: 'Paris',
   country: 'FR',
   email: 'alban.pasquelin@gmail.com',
   phone: '+33 6 28 13 36 23',
@@ -107,21 +109,17 @@ export const CONTACT_ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? '/ap
 export const AVAILABILITY = {
   open: true,
   when: {
-    fr: 'Immédiatement, à temps plein ou partiel',
-    en: 'Immediately, full or part time',
+    fr: 'Immédiatement, en freelance (temps plein ou partiel) ou en CDI',
+    en: 'Immediately, freelance (full or part time) or as a permanent hire',
   },
   zones: {
     fr: [
       'Paris et Île-de-France, sur site ou hybride',
-      'Rouen',
-      'Suisse romande, avec facturation suisse',
-      'Remote Europe',
+      'À distance, en France et en Europe',
     ],
     en: [
       'Paris and Île-de-France, on site or hybrid',
-      'Rouen',
-      'French-speaking Switzerland, with Swiss invoicing',
-      'Remote across Europe',
+      'Remote, across France and Europe',
     ],
   },
 } as const

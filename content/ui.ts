@@ -23,8 +23,8 @@ export const UI = {
 
   available: { fr: 'Disponible', en: 'Available' },
   availableLong: {
-    fr: 'Disponible maintenant, à Paris, en Suisse romande ou à distance.',
-    en: 'Available now, in Paris, French-speaking Switzerland or remote.',
+    fr: 'Disponible maintenant, en freelance ou en CDI, à Paris ou à distance.',
+    en: 'Available now, freelance or permanent, in Paris or remote.',
   },
 
   /** Shown in human mode only, so the developer reading over a manager's shoulder finds the rest. */
@@ -92,8 +92,8 @@ export const UI = {
       en: 'Describe the need in a few lines. I reply within one working day.',
     },
     description: {
-      fr: "Contacter Alban Pasquelin, architecte et lead tech freelance : formulaire, email ou téléphone, réponse sous 24 h. Paris, Suisse romande ou à distance.",
-      en: "Contact Alban Pasquelin, freelance architect and tech lead: form, email or phone, reply within one working day. Paris, Switzerland or remote.",
+      fr: "Contacter Alban Pasquelin, lead dev front-end et IA, pour une mission ou un CDI : formulaire, email ou téléphone, réponse sous 24 h.",
+      en: "Contact Alban Pasquelin, lead front-end and AI developer, for a contract or a permanent role: form, email or phone, reply within one working day.",
     },
     name: { fr: 'Votre nom', en: 'Your name' },
     email: { fr: 'Votre email', en: 'Your email' },
@@ -131,9 +131,9 @@ export const UI = {
       en: 'The engagements and the companies, and what came out of them.',
     },
     /** Titres d'onglet des pages liste, distincts de leur h1 : des mots qu'on cherche. */
-    experienceTitle: { fr: 'Parcours : CTO, architecte, lead tech', en: 'Career: CTO, architect, tech lead' },
-    projectsTitle: { fr: 'Projets : startups, IA, 3D WebGPU', en: 'Projects: startups, AI, WebGPU 3D' },
-    contactTitle: { fr: 'Contacter un architecte freelance', en: 'Contact a freelance architect' },
+    experienceTitle: { fr: 'Parcours : lead dev, architecte, CTO', en: 'Career: lead developer, architect, CTO' },
+    projectsTitle: { fr: 'Projets : startups, IA, 3D Three.js', en: 'Projects: startups, AI, Three.js 3D' },
+    contactTitle: { fr: 'Contacter un lead dev front-end et IA', en: 'Contact a lead front-end and AI developer' },
     experienceDescription: {
       fr: "Vingt ans de missions : CTO de GoSecure et RetroRoads, architecte IPTV de MyTF1, refonte du CMS de TF1, pôle TV de Molotov, Ardian, Arte.",
       en: "Twenty years of work: CTO of GoSecure and RetroRoads, IPTV architect for MyTF1, TF1's CMS rebuild, head of TV at Molotov, Ardian, Arte.",

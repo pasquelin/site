@@ -29,6 +29,8 @@ export interface CvProject {
 export interface Cv {
   readonly title: string
   readonly headline: string
+  /** Les mots-clés du fichier PDF, lus par les ATS et les moteurs de recherche. */
+  readonly keywords: string
   readonly contact: readonly string[]
   readonly headings: {
     readonly profile: string
@@ -72,9 +74,10 @@ const STACKS = {
 
 export const CV: Record<Lang, Cv> = {
   fr: {
-    title: 'CV Alban Pasquelin',
-    headline: 'Architecte & Lead Tech | React Native · React · TypeScript · Three.js',
-    contact: ['Paris & Genève', ...CONTACT_LINKS],
+    title: 'Alban Pasquelin – CV lead développeur front-end React/TypeScript et IA',
+    headline: 'Lead dev front-end, architecte & développeur IA | React · TypeScript · React Native · Three.js',
+    keywords: 'lead développeur front-end, développeur front-end senior, React, TypeScript, React Native, Three.js, WebGL, WebGPU, développeur IA, MCP, LLM, architecte logiciel, CTO, freelance, CDI, Paris, télétravail',
+    contact: ['Paris ou à distance', ...CONTACT_LINKS],
     headings: {
       profile: 'Profil',
       experience: 'Expérience',
@@ -231,12 +234,13 @@ export const CV: Record<Lang, Cv> = {
     education: 'Titre homologué en art graphique et multimédia (Orfiale, 2002). CFAcom.',
     languages: 'Français : langue maternelle. Anglais : capacité professionnelle complète.',
     terms:
-      '**Disponibilité** : Paris et Île-de-France (sur site ou hybride), Suisse romande, remote Europe. **Facturation suisse en place**, donc aucune friction administrative pour un client romand. **Tarif** : 750 à 850 € par jour en France, CHF 1 000 à 1 150 en Suisse.',
+      '**Disponibilité** : immédiate, **en freelance ou en CDI**, à Paris et en Île-de-France (sur site ou hybride) ou à distance. **Tarif freelance** : 750 à 850 € par jour en France, CHF 1 000 à 1 150 en Suisse.',
   },
   en: {
-    title: 'Alban Pasquelin CV',
-    headline: 'Software Architect & Tech Lead | React Native · React · TypeScript · Three.js',
-    contact: ['Paris & Geneva', ...CONTACT_LINKS],
+    title: 'Alban Pasquelin – CV, lead front-end developer (React, TypeScript) and AI engineer',
+    headline: 'Lead front-end developer, architect & AI engineer | React · TypeScript · React Native · Three.js',
+    keywords: 'lead front-end developer, senior front-end engineer, React, TypeScript, React Native, Three.js, WebGL, WebGPU, AI engineer, MCP, LLM, software architect, CTO, freelance, permanent, Paris, remote',
+    contact: ['Paris or remote', ...CONTACT_LINKS],
     headings: {
       profile: 'Profile',
       experience: 'Experience',
@@ -388,6 +392,6 @@ export const CV: Record<Lang, Cv> = {
     education: 'Accredited degree in graphic and multimedia arts (Orfiale, 2002). CFAcom.',
     languages: 'French: native. English: full professional proficiency.',
     terms:
-      '**Availability**: Paris and Île-de-France (on site or hybrid), French-speaking Switzerland, remote across Europe. **Swiss invoicing already in place**, so a client in Geneva has no administrative friction to handle. **Rate**: €750–850 per day in France, CHF 1,000–1,150 in Switzerland.',
+      '**Availability**: immediate, **freelance or as a permanent hire**, in Paris and Île-de-France (on site or hybrid) or remote. **Freelance rate**: €750–850 per day in France, CHF 1,000–1,150 in Switzerland.',
   },
 }

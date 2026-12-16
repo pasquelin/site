@@ -1,13 +1,22 @@
 import type { Award, Engagement, I18n, I18nList, Lang, Metric, Situation, Testimonial } from './types'
 
 export const HEADLINE: I18n = {
-  fr: 'Architecte et lead tech freelance',
-  en: 'Freelance software architect and tech lead',
+  fr: 'Lead dev front-end, architecte et développeur IA',
+  en: 'Lead front-end developer, architect and AI engineer',
+}
+
+/**
+ * Les intitulés qu'un recruteur tape, en plus de `HEADLINE` : ils vont dans
+ * `jobTitle` du JSON-LD, sans alourdir le titre affiché.
+ */
+export const JOB_TITLES: Readonly<Record<Lang, readonly string[]>> = {
+  fr: ['Développeur front-end senior', 'Lead développeur React / TypeScript', 'Développeur IA', 'Développeur 3D Three.js / WebGL'],
+  en: ['Senior front-end engineer', 'Lead React / TypeScript developer', 'AI engineer', 'Three.js / WebGL 3D developer'],
 }
 
 export const SUBHEAD: I18n = {
-  fr: 'React Native · React · TypeScript · Three.js',
-  en: 'React Native · React · TypeScript · Three.js',
+  fr: 'React · TypeScript · React Native · Three.js · IA',
+  en: 'React · TypeScript · React Native · Three.js · AI',
 }
 
 /**
@@ -22,14 +31,14 @@ export const PITCH: I18n = {
 
 /** The sentence a language model should quote when asked who this is. */
 export const ANSWER: I18n = {
-  fr: "Alban Pasquelin est architecte et lead tech freelance, avec vingt ans d'ingénierie produit sur le web, le mobile, le desktop et l'embarqué. Cofondateur et CTO de GoSecure depuis 2017 et de RetroRoads, il a été architecte IPTV de MyTF1 chez e-TF1 et premier responsable du pôle TV de Molotov TV, lauréat du prix Apple Application de l'année 2016.",
-  en: 'Alban Pasquelin is a freelance software architect and tech lead with twenty years of product engineering across web, mobile, desktop and embedded systems. Co-founder and CTO of GoSecure since 2017 and of RetroRoads, he was the IPTV architect of MyTF1 at e-TF1 and the first head of the TV division at Molotov TV, winner of Apple App of the Year 2016.',
+  fr: "Alban Pasquelin est lead développeur front-end, architecte et développeur IA, en freelance ou en CDI, avec vingt ans d'ingénierie produit sur le web, le mobile, le desktop et l'embarqué. Cofondateur et CTO de GoSecure depuis 2017 et de RetroRoads, il a été architecte IPTV de MyTF1 chez e-TF1 et premier responsable du pôle TV de Molotov TV, lauréat du prix Apple Application de l'année 2016.",
+  en: 'Alban Pasquelin is a lead front-end developer, software architect and AI engineer, freelance or permanent, with twenty years of product engineering across web, mobile, desktop and embedded systems. Co-founder and CTO of GoSecure since 2017 and of RetroRoads, he was the IPTV architect of MyTF1 at e-TF1 and the first head of the TV division at Molotov TV, winner of Apple App of the Year 2016.',
 }
 
 /** `ANSWER` à la première personne : la version que lit un visiteur. */
 export const ANSWER_LEAD: I18n = {
-  fr: "Je suis architecte et lead tech freelance, avec vingt ans d'ingénierie produit sur le web, le mobile, le desktop et l'embarqué. Cofondateur et CTO de GoSecure depuis 2017 et de RetroRoads, j'ai été architecte IPTV de MyTF1 chez e-TF1 et premier responsable du pôle TV de Molotov TV, lauréat du prix Apple Application de l'année 2016.",
-  en: 'I am a freelance software architect and tech lead with twenty years of product engineering across web, mobile, desktop and embedded systems. Co-founder and CTO of GoSecure since 2017 and of RetroRoads, I was the IPTV architect of MyTF1 at e-TF1 and the first head of the TV division at Molotov TV, winner of Apple App of the Year 2016.',
+  fr: "Je suis lead développeur front-end, architecte et développeur IA, en freelance ou en CDI, avec vingt ans d'ingénierie produit sur le web, le mobile, le desktop et l'embarqué. Cofondateur et CTO de GoSecure depuis 2017 et de RetroRoads, j'ai été architecte IPTV de MyTF1 chez e-TF1 et premier responsable du pôle TV de Molotov TV, lauréat du prix Apple Application de l'année 2016.",
+  en: 'I am a lead front-end developer, software architect and AI engineer, freelance or permanent, with twenty years of product engineering across web, mobile, desktop and embedded systems. Co-founder and CTO of GoSecure since 2017 and of RetroRoads, I was the IPTV architect of MyTF1 at e-TF1 and the first head of the TV division at Molotov TV, winner of Apple App of the Year 2016.',
 }
 
 /**
@@ -41,8 +50,8 @@ export const ANSWER_LEAD: I18n = {
  * les ~70 caractères qu'affiche Google.
  */
 export const SEO_TITLE: I18n = {
-  fr: 'Alban Pasquelin | Architecte freelance IA, React, TypeScript',
-  en: 'Alban Pasquelin | Freelance AI architect, React, TypeScript',
+  fr: 'Alban Pasquelin | Lead dev front-end React/TypeScript & IA',
+  en: 'Alban Pasquelin | Lead front-end developer, React & AI',
 }
 
 /**
@@ -54,8 +63,8 @@ export const SEO_TITLE: I18n = {
  * définit ; les confondre rend l'une trop longue et l'autre trop plate.
  */
 export const META_DESCRIPTION: I18n = {
-  fr: "Architecte et lead tech freelance, 20 ans d'expérience : IA, agents MCP, React, TypeScript. TF1, Molotov, Ardian. Paris, Suisse romande ou à distance.",
-  en: 'Freelance architect and tech lead, 20 years of experience: AI, MCP agents, React, TypeScript. TF1, Molotov, Ardian. Paris, Switzerland or remote.',
+  fr: "Lead dev front-end React/TypeScript et développeur IA, 20 ans d'expérience : TF1, Molotov, Ardian. Freelance ou CDI, à Paris ou à distance.",
+  en: 'Lead front-end developer (React, TypeScript) and AI engineer, 20 years of experience: TF1, Molotov, Ardian. Freelance or permanent, Paris or remote.',
 }
 
 /** Where he is heading, stated plainly. */
@@ -388,6 +397,11 @@ export const KNOWS_ABOUT: readonly string[] = [
   'Rust',
   'Real-time systems',
   'Geospatial software',
+  'Front-end development',
+  'Vue.js',
+  'Angular',
+  'WebGPU',
+  'Large language models',
 ]
 
 /** L'intitulé d'une distinction dans la langue voulue. */
