@@ -7,8 +7,8 @@ import { keepTogether } from '@/lib/typo'
  * on one line, then the stack as tags pinned to the bottom, under a cover:
  * the first screenshot, or the signature when there is none. Startups use
  * the same card and lead to their mission. The cover carries the caption of
- * its screenshot as alt: image search indexes it. It also opens the link's
- * accessible name, a sentence longer, and still says what the card shows.
+ * its screenshot as alt, for image search; it sits outside the link, whose
+ * text is the name alone.
  * Figures vary too much from one project to the next to sit side by side;
  * they live on each project's page.
  * A subgrid lines up the four rows across the cards of a row.
@@ -69,10 +69,9 @@ function WorkCard({
 }) {
   return (
     <li className="row-span-4 grid grid-rows-subgrid">
-      <Link
-        href={href}
-        className="group row-span-4 grid grid-rows-subgrid gap-0 rounded-panel border border-line-soft bg-ink-900 p-5 transition-colors hover:border-amber/40"
-      >
+      {/* Le lien ne porte que le nom : son texte est l'ancre que lisent les moteurs.
+          Son ::after s'étend sur toute la carte, qui reste cliquable partout. */}
+      <div className="group relative row-span-4 grid grid-rows-subgrid gap-0 rounded-panel border border-line-soft bg-ink-900 p-5 transition-colors hover:border-amber/40 has-[a:focus-visible]:outline has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-amber">
         {cover ? (
           <span className="card-cover relative -mx-5 -mt-5 mb-4 block aspect-[16/9] overflow-hidden rounded-t-panel border-b border-line-soft bg-ink-950">
             {/* eslint-disable-next-line @next/next/no-img-element -- miniature WebP déjà réduite, export statique */}
@@ -100,7 +99,12 @@ function WorkCard({
           </span>
         )}
         <span className="flex items-baseline justify-between gap-3">
-          <span className="font-mono text-[15px] text-fg-bright group-hover:text-amber">{name}</span>
+          <Link
+            href={href}
+            className="font-mono text-[15px] text-fg-bright outline-none after:absolute after:inset-0 after:rounded-panel after:content-[''] group-hover:text-amber"
+          >
+            {name}
+          </Link>
           {badge ? <span className="shrink-0 font-mono text-[11.5px] text-green">{badge}</span> : null}
         </span>
         <span title={tagline} className="mt-1.5 truncate text-[13px] leading-snug text-fg-muted">
@@ -113,7 +117,7 @@ function WorkCard({
             </span>
           ))}
         </span>
-      </Link>
+      </div>
     </li>
   )
 }

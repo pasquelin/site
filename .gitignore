@@ -51,3 +51,4 @@ AGENTS.md
 .idea/
 .vscode/
 content/.lastmod.json
+/public/og/

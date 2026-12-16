@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/generate-machine-files.ts && node scripts/generate-og.ts && node scripts/generate-icons.ts",
+    "prebuild": "node scripts/generate-shot-sizes.ts && node scripts/generate-machine-files.ts && node scripts/generate-og.ts && node scripts/generate-icons.ts",
     "build": "next build",
     "postbuild": "node scripts/verify-crawl.ts && node scripts/verify-seo.ts",
     "start": "npx serve out",

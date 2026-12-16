@@ -71,6 +71,9 @@ export function ShotGallery({
 
   const current = shots[index]
   const src = (file: string, thumb = false) => `/shots/${slug}/${file}${thumb ? '-thumb' : ''}.webp`
+  // Les variantes 640 et 960 viennent de scripts/generate-shot-sizes.ts.
+  const srcSet = (file: string) =>
+    `/shots/${slug}/${file}-640.webp 640w, /shots/${slug}/${file}-960.webp 960w, /shots/${slug}/${file}.webp 1600w`
   const t =
     lang === 'fr'
       ? { prev: 'Image précédente', next: 'Image suivante', pause: 'Mettre en pause le défilement', play: 'Relancer le défilement', of: 'sur', role: 'carrousel', slide: 'image' }
@@ -144,10 +147,14 @@ export function ShotGallery({
           <img
             key={shot.file}
             src={src(shot.file)}
+            srcSet={srcSet(shot.file)}
+            // La colonne de lecture plafonne vers 760 px ; en dessous, pleine largeur.
+            sizes="(min-width: 1280px) 760px, (min-width: 768px) 90vw, 100vw"
             alt={shot.caption[lang]}
             width={1600}
             height={1000}
             loading={i === 0 ? 'eager' : 'lazy'}
+            fetchPriority={i === 0 ? 'high' : undefined}
             decoding="async"
             aria-hidden={i !== index}
             className={`shot-img absolute inset-0 h-full w-full object-cover ${i === index ? 'shot-img-active' : ''}`}

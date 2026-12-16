@@ -63,6 +63,7 @@ export const UI = {
     results: { fr: 'Résultats', en: 'Results' },
     elsewhere: { fr: 'Ailleurs', en: 'Elsewhere' },
     inspector: { fr: 'Inspecteur', en: 'Inspector' },
+    related: { fr: 'Voir aussi', en: 'See also' },
     cv: { fr: 'CV', en: 'CV' },
     links: { fr: 'Liens', en: 'Links' },
     availability: { fr: 'Disponibilité', en: 'Availability' },
@@ -81,7 +82,11 @@ export const UI = {
   },
 
   contact: {
-    title: { fr: 'Parlons de votre projet', en: 'Let us talk about your project' },
+    title: { fr: 'Parlons de votre projet', en: "Let's talk about your project" },
+    ctaLead: {
+      fr: 'Un produit à faire évoluer, une équipe à épauler ?',
+      en: 'A product to move forward, a team to back up?',
+    },
     intro: {
       fr: "Décrivez le besoin en quelques lignes. Je réponds sous 24 heures ouvrées.",
       en: 'Describe the need in a few lines. I reply within one working day.',
@@ -128,6 +133,7 @@ export const UI = {
     /** Titres d'onglet des pages liste, distincts de leur h1 : des mots qu'on cherche. */
     experienceTitle: { fr: 'Parcours : CTO, architecte, lead tech', en: 'Career: CTO, architect, tech lead' },
     projectsTitle: { fr: 'Projets : startups, IA, 3D WebGPU', en: 'Projects: startups, AI, WebGPU 3D' },
+    contactTitle: { fr: 'Contacter un architecte freelance', en: 'Contact a freelance architect' },
     experienceDescription: {
       fr: "Vingt ans de missions : CTO de GoSecure et RetroRoads, architecte IPTV de MyTF1, refonte du CMS de TF1, pôle TV de Molotov, Ardian, Arte.",
       en: "Twenty years of work: CTO of GoSecure and RetroRoads, IPTV architect for MyTF1, TF1's CMS rebuild, head of TV at Molotov, Ardian, Arte.",

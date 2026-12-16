@@ -21,6 +21,8 @@ export interface AiTopic {
   readonly description: I18n
   /** La description du résultat de recherche, 120 à 158 caractères ; `description` reste pour le JSON-LD. */
   readonly meta: I18n
+  /** Date de mise en ligne de la page, pour `datePublished`. */
+  readonly published?: string
   /** La phrase qu'un modèle de langue reprend telle quelle, à la troisième personne. */
   readonly answer: I18n
   /** La même, à la première personne : c'est elle qui s'affiche. */
@@ -35,6 +37,7 @@ export interface AiTopic {
 export const AI_TOPICS: readonly AiTopic[] = [
   {
     slug: 'mcp',
+    published: '2026-12-16',
     title: {
       fr: 'MCP, WebMCP et UTCP : des logiciels pilotables par des agents IA',
       en: 'MCP, WebMCP and UTCP: software that AI agents can drive',
@@ -157,6 +160,7 @@ export const AI_TOPICS: readonly AiTopic[] = [
   },
   {
     slug: 'local-llm',
+    published: '2026-12-16',
     title: {
       fr: 'LLM locaux dans une application : Ollama, llama.cpp et dictée hors ligne',
       en: 'Local LLMs inside an application: Ollama, llama.cpp and offline dictation',
@@ -258,6 +262,7 @@ export const AI_TOPICS: readonly AiTopic[] = [
   },
   {
     slug: 'agent-evaluation',
+    published: '2026-12-16',
     title: {
       fr: 'Évaluer un agent IA : un banc reproductible, en machine virtuelle jetable',
       en: 'Evaluating an AI agent: a reproducible bench, in a disposable virtual machine',
@@ -354,6 +359,7 @@ export const AI_TOPICS: readonly AiTopic[] = [
   },
   {
     slug: 'lora-fine-tuning',
+    published: '2026-12-16',
     title: {
       fr: 'Fine-tuning LoRA en local sur Apple Silicon, avec MLX',
       en: 'Local LoRA fine-tuning on Apple Silicon, with MLX',

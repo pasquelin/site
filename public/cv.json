@@ -275,7 +275,7 @@
       ]
     },
     {
-      "name": "Fine-tuning local",
+      "name": "LLM fine-tuning",
       "description": "Alban Pasquelin built a preparation and evaluation harness to specialise a multilingual Qwen model driving AI Desktop Studio, run locally on Apple Silicon inside Tart virtual machines.",
       "url": "https://github.com/pasquelin/ai-desktop-studio-finetuning",
       "keywords": [

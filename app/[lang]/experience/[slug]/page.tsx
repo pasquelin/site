@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Answer } from '@/components/ui/Answer'
+import { Related } from '@/components/ui/Related'
 import { Article } from '@/components/ui/Article'
 import { BrandLogo } from '@/components/ui/BrandLogo'
 import {
@@ -58,8 +59,9 @@ export default async function ExperiencePage({
     <Article
       file={`experience/${exp.slug}.ts`}
       logo={brand ? <BrandLogo brand={brand} size={48} /> : undefined}
-      eyebrow={[exp.role[lang], period].filter(Boolean).join(' · ')}
+      eyebrow={period || undefined}
       title={exp.company}
+      subtitle={exp.role[lang]}
       inspector={
         <InspectorPanel title={UI.headings.inspector[lang]}>
           {exp.metrics.length > 0 ? (
@@ -97,7 +99,9 @@ export default async function ExperiencePage({
         />
       </div>
 
-      <p className="mt-10 border-t border-line-soft pt-6 font-mono text-[13px]">
+      <Related self={`experience/${exp.slug}`} stack={exp.stack} lang={lang} />
+
+      <p className="mt-8 font-mono text-[13px]">
         <Link href={`/${lang}/experience/`} className="text-amber hover:underline">
           ← {UI.headings.experience[lang]}
         </Link>
