@@ -36,14 +36,14 @@ export const EXPERIENCE: readonly Experience[] = [
     body: {
       fr: [
         "GoSecure relie une personne en danger aux équipes capables d'intervenir. Une alerte géolocalisée part du téléphone ou de la montre, avec photo, vidéo ou appel, et arrive sur une console où un opérateur la reçoit, la qualifie et coordonne la réponse.",
-        "J'en ai conçu l'architecture d'ensemble et je la fais évoluer depuis la création de la société. Le plus difficile est de garantir que chaque message arrive, à chaque fois, même sur un mauvais réseau, même à trois heures du matin.",
+        "J'en ai conçu l'architecture d'ensemble, en production depuis la création de la société en 2017, et je la fais évoluer depuis. Le plus difficile est de garantir que chaque message arrive, à chaque fois, même sur un mauvais réseau, même à trois heures du matin.",
         "La suite compte six briques : une API GraphQL temps réel, l'application iOS et Android, des applications Wear OS et watchOS (SOS et détection de chute), la console opérateur, un back-office multi-tenant, et un serveur de tuiles cartographiques auto-hébergé.",
         "Côté opérateur : corrélation des alertes proches en un seul événement, dispatch des agents par rayon, visio et audio en direct avec la personne, diffusion de crise par zone (notification, SMS, e-mail) et un assistant IA qui aide à qualifier.",
         "La plateforme se branche par API sur les systèmes du client et remonte des tableaux de bord. En février 2026, son projet de sécurité personnelle dans les transports publics a été retenu parmi les 21 lauréats de la cinquième édition du programme Propulse de l'Agence de l'innovation pour les transports.",
       ],
       en: [
         'GoSecure connects a person in danger to the teams who can reach them. A geolocated alert leaves the phone or the watch, carrying a photo, a video or a call, and lands on a console where an operator receives it, assesses it and coordinates the response.',
-        'I designed the whole architecture and have evolved it since the company was founded. The hard part is guaranteeing that every message arrives, every single time, on a poor network, at three in the morning.',
+        'I designed the whole architecture, in production since the company was founded in 2017, and have evolved it ever since. The hard part is guaranteeing that every message arrives, every single time, on a poor network, at three in the morning.',
         'The suite has six parts: a real-time GraphQL API, the iOS and Android app, Wear OS and watchOS apps (SOS and fall detection), the operator console, a multi-tenant back office, and a self-hosted map tile server.',
         'On the operator side: nearby alerts are correlated into a single event, agents are dispatched by radius, live video and audio reach the person, crisis messages go out by zone (push, SMS, e-mail), and an AI assistant helps assess.',
         'The platform plugs into the client’s systems through APIs and reports into dashboards. In February 2026, its personal-safety project for public transport was one of the 21 laureates of the fifth Propulse programme run by France’s transport innovation agency.',
@@ -57,7 +57,7 @@ export const EXPERIENCE: readonly Experience[] = [
       'clientSystems.integrate({ via: \'api\' }).report(operationDashboards)',
     ],
     metrics: [
-      { value: '2017', label: { fr: 'création de la société', en: 'company founded' } },
+      { value: '2017', label: { fr: 'en production depuis', en: 'in production since' } },
       { value: '6', label: { fr: 'applications dans la suite', en: 'apps in the suite' } },
       { value: '2026', label: { fr: 'lauréate Propulse', en: 'Propulse programme' } },
     ],

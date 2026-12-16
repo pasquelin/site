@@ -72,7 +72,8 @@ export const HEADLINE_METRICS: readonly Metric[] = [
     path: 'experience/tf1-edito',
   },
   {
-    value: '9',
+    // Calculé au build : GoSecure est en production depuis sa création en 2017.
+    value: String(new Date().getFullYear() - 2017),
     label: { fr: 'ans de production continue pour GoSecure', en: 'years of GoSecure running in production' },
     path: 'experience/gosecure',
   },
@@ -108,8 +109,8 @@ export const SITUATIONS: readonly Situation[] = [
       en: 'You need a CTO',
     },
     body: {
-      fr: "J'ai cofondé GoSecure en 2017 et j'en suis le CTO : une application qui relie une personne en danger aux équipes qui peuvent intervenir, en production depuis neuf ans chez des entreprises, des collectivités et des opérateurs de transport. Chez Molotov, j'ai monté le pôle TV dès le démarrage (équipe, backlog, méthode) jusqu'au prix Apple de l'Application de l'année.",
-      en: 'I co-founded GoSecure in 2017 and am its CTO: an app that connects a person in danger to the teams who can reach them, in production for nine years with companies, local authorities and transport operators. At Molotov, I built the TV division from the very start (team, backlog, method) through to Apple App of the Year.',
+      fr: "J'ai cofondé GoSecure en 2017 et j'en suis le CTO : une application qui relie une personne en danger aux équipes qui peuvent intervenir, en production depuis sa création en 2017 chez des entreprises, des collectivités et des opérateurs de transport. Chez Molotov, j'ai monté le pôle TV dès le démarrage (équipe, backlog, méthode) jusqu'au prix Apple de l'Application de l'année.",
+      en: 'I co-founded GoSecure in 2017 and am its CTO: an app that connects a person in danger to the teams who can reach them, in production since it was founded in 2017 with companies, local authorities and transport operators. At Molotov, I built the TV division from the very start (team, backlog, method) through to Apple App of the Year.',
     },
     proof: [
       { path: 'experience/gosecure', label: { fr: 'GoSecure', en: 'GoSecure' } },
