@@ -27,6 +27,19 @@ export const ANSWER: I18n = {
 }
 
 /**
+ * Le titre de l'accueil dans un résultat de recherche.
+ *
+ * `HEADLINE` dit le rôle ; un recruteur, lui, tape une technologie : « lead
+ * dev React freelance », « architecte TypeScript ». Le nom reste en tête pour
+ * les recherches nominatives, les mots-clés suivent, et le tout tient sous
+ * les ~70 caractères qu'affiche Google.
+ */
+export const SEO_TITLE: I18n = {
+  fr: 'Alban Pasquelin | Architecte et lead dev freelance React, TypeScript',
+  en: 'Alban Pasquelin | Freelance architect and tech lead, React, TypeScript',
+}
+
+/**
  * La description qui s'affiche dans un résultat de recherche.
  *
  * Distincte de `ANSWER`, et volontairement : celle-ci doit donner envie de

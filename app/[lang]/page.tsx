@@ -22,6 +22,7 @@ import {
   HEADLINE_METRICS,
   META_DESCRIPTION,
   PITCH,
+  SEO_TITLE,
   SITUATIONS,
   SKILLS,
   SUBHEAD,
@@ -32,7 +33,7 @@ import { AVAILABILITY, CV, LANGS, PERSON } from '@/content/site'
 import { UI } from '@/content/ui'
 import type { Lang } from '@/content/types'
 import { isLang } from '@/lib/i18n'
-import { profilePageLd } from '@/lib/jsonld'
+import { profilePageLd, websiteLd } from '@/lib/jsonld'
 import { formatPeriod } from '@/lib/period'
 import { pageMeta } from '@/lib/seo'
 import { keepTogether } from '@/lib/typo'
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!isLang(lang)) return {}
   return pageMeta({
     lang,
-    title: `${PERSON.name} | ${HEADLINE[lang]}`,
+    title: SEO_TITLE[lang],
     description: META_DESCRIPTION[lang],
   })
 }
@@ -348,6 +349,10 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageLd(lang)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd(lang)) }}
       />
     </>
   )
