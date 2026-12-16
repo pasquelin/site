@@ -13,7 +13,7 @@ Skills: TypeScript, React, React Native, Three.js, WebGL, Electron, GraphQL, Nod
 ## When to call
 
 - Your product must evolve without stopping. TF1's newsrooms publish every day. I migrated their CMS from Vue.js to React one screen at a time: not a single day of editorial freeze, and load times cut by more than 30%. For MyTF1, I brought every operator's set-top boxes onto one codebase: a new feature ships the same day across the whole fleet.
-- You need a CTO. I co-founded GoSecure in 2017 and am its CTO: an app that connects a person in danger to the teams who can reach them, in production for nine years with companies, local authorities and transport operators. At Molotov, I built the TV division from the very start (team, backlog, method) through to Apple App of the Year.
+- You need a CTO. I co-founded GoSecure in 2017 and am its CTO: an app that connects a person in danger to the teams who can reach them, in production since it was founded in 2017 with companies, local authorities and transport operators. At Molotov, I built the TV division from the very start (team, backlog, method) through to Apple App of the Year.
 - You want reliable AI in production. I built AI Desktop Studio on my own: 310 actions an AI agent can drive, models that run on the machine, and every new version measured before it is adopted. On an existing product I do the same work: decide what the agent is allowed to do, keep a record of what it does, recover from its mistakes.
 
 ## How I work
@@ -52,7 +52,7 @@ Alban Pasquelin is co-founder and CTO of GoSecure, a company founded in 2017 tha
 
 GoSecure connects a person in danger to the teams who can reach them. A geolocated alert leaves the phone or the watch, carrying a photo, a video or a call, and lands on a console where an operator receives it, assesses it and coordinates the response.
 
-I designed the whole architecture and have evolved it since the company was founded. The hard part is guaranteeing that every message arrives, every single time, on a poor network, at three in the morning.
+I designed the whole architecture, in production since the company was founded in 2017, and have evolved it ever since. The hard part is guaranteeing that every message arrives, every single time, on a poor network, at three in the morning.
 
 The suite has six parts: a real-time GraphQL API, the iOS and Android app, Wear OS and watchOS apps (SOS and fall detection), the operator console, a multi-tenant back office, and a self-hosted map tile server.
 
@@ -60,7 +60,7 @@ On the operator side: nearby alerts are correlated into a single event, agents a
 
 The platform plugs into the client’s systems through APIs and reports into dashboards. In February 2026, its personal-safety project for public transport was one of the 21 laureates of the fifth Propulse programme run by France’s transport innovation agency.
 
-Results: 2017 company founded · 6 apps in the suite · 2026 Propulse programme.
+Results: 2017 in production since · 6 apps in the suite · 2026 Propulse programme.
 
 Technologies: React Native, Expo, React 19, GraphQL, Node.js, MySQL, Redis, RabbitMQ, Socket.IO, LiveKit, Kotlin, Swift, Keycloak.
 
@@ -576,7 +576,7 @@ Skills: TypeScript, React, React Native, Three.js, WebGL, Electron, GraphQL, Nod
 ## When to call
 
 - Votre produit doit évoluer sans s'arrêter. Les rédactions de TF1 publient tous les jours. J'ai migré leur CMS de Vue.js vers React écran par écran : aucun jour de gel éditorial, et plus de 30 % de temps de chargement gagnés. Pour MyTF1, j'ai réuni les box de tous les opérateurs dans une seule base de code : une nouveauté sort le même jour sur tout le parc.
-- Il vous manque un CTO. J'ai cofondé GoSecure en 2017 et j'en suis le CTO : une application qui relie une personne en danger aux équipes qui peuvent intervenir, en production depuis neuf ans chez des entreprises, des collectivités et des opérateurs de transport. Chez Molotov, j'ai monté le pôle TV dès le démarrage (équipe, backlog, méthode) jusqu'au prix Apple de l'Application de l'année.
+- Il vous manque un CTO. J'ai cofondé GoSecure en 2017 et j'en suis le CTO : une application qui relie une personne en danger aux équipes qui peuvent intervenir, en production depuis sa création en 2017 chez des entreprises, des collectivités et des opérateurs de transport. Chez Molotov, j'ai monté le pôle TV dès le démarrage (équipe, backlog, méthode) jusqu'au prix Apple de l'Application de l'année.
 - Vous voulez une IA fiable en production. J'ai construit seul AI Desktop Studio : 310 actions qu'un agent IA peut piloter, des modèles qui tournent sur la machine, et chaque nouvelle version mesurée avant d'être adoptée. Sur un produit existant, je fais le même travail : définir ce que l'agent a le droit de faire, garder la trace de ce qu'il fait, rattraper ses erreurs.
 
 ## How I work
@@ -615,7 +615,7 @@ Alban Pasquelin est cofondateur et CTO de GoSecure, société créée en 2017 qu
 
 GoSecure relie une personne en danger aux équipes capables d'intervenir. Une alerte géolocalisée part du téléphone ou de la montre, avec photo, vidéo ou appel, et arrive sur une console où un opérateur la reçoit, la qualifie et coordonne la réponse.
 
-J'en ai conçu l'architecture d'ensemble et je la fais évoluer depuis la création de la société. Le plus difficile est de garantir que chaque message arrive, à chaque fois, même sur un mauvais réseau, même à trois heures du matin.
+J'en ai conçu l'architecture d'ensemble, en production depuis la création de la société en 2017, et je la fais évoluer depuis. Le plus difficile est de garantir que chaque message arrive, à chaque fois, même sur un mauvais réseau, même à trois heures du matin.
 
 La suite compte six briques : une API GraphQL temps réel, l'application iOS et Android, des applications Wear OS et watchOS (SOS et détection de chute), la console opérateur, un back-office multi-tenant, et un serveur de tuiles cartographiques auto-hébergé.
 
@@ -623,7 +623,7 @@ Côté opérateur : corrélation des alertes proches en un seul événement, dis
 
 La plateforme se branche par API sur les systèmes du client et remonte des tableaux de bord. En février 2026, son projet de sécurité personnelle dans les transports publics a été retenu parmi les 21 lauréats de la cinquième édition du programme Propulse de l'Agence de l'innovation pour les transports.
 
-Results: 2017 création de la société · 6 applications dans la suite · 2026 lauréate Propulse.
+Results: 2017 en production depuis · 6 applications dans la suite · 2026 lauréate Propulse.
 
 Technologies: React Native, Expo, React 19, GraphQL, Node.js, MySQL, Redis, RabbitMQ, Socket.IO, LiveKit, Kotlin, Swift, Keycloak.
 

@@ -93,7 +93,7 @@ export const CV: Record<Lang, Cv> = {
         period: "2017 → aujourd'hui",
         summary: 'Plateforme de sécurité citoyenne : application mobile et console SaaS temps réel.',
         bullets: [
-          "Architecture d'ensemble, du mobile au backend temps réel, portée en production depuis neuf ans",
+          "Architecture d'ensemble, du mobile au backend temps réel, en production depuis la création de GoSecure en 2017",
           'Alertes géolocalisées avec photo ou vidéo, console de réception et de coordination des interventions',
           'Intégration aux systèmes existants des clients par API, tableaux de bord de pilotage',
           'Déployée chez des entreprises, des collectivités et des opérateurs de transport',
@@ -255,7 +255,7 @@ export const CV: Record<Lang, Cv> = {
         period: '2017 → present',
         summary: 'A public-safety platform: mobile app plus a real-time SaaS console.',
         bullets: [
-          'Whole-system architecture, from mobile to the real-time backend, in production for nine years',
+          'Whole-system architecture, from mobile to the real-time backend, in production since GoSecure was founded in 2017',
           'Geolocated alerts with photo or video; a console that receives and coordinates response',
           'API integration with the systems clients already run; reporting dashboards',
           'Deployed with companies, local authorities and transport operators',
