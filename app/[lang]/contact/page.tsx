@@ -25,6 +25,7 @@ import {
 import { UI } from '@/content/ui'
 import { isLang } from '@/lib/i18n'
 import { pageMeta } from '@/lib/seo'
+import { breadcrumbLd, contactPageLd } from '@/lib/jsonld'
 
 export async function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }))
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return pageMeta({
     lang,
     path: 'contact',
-    title: UI.contact.title[lang],
+    title: UI.meta.contactTitle[lang],
     description: UI.contact.description[lang],
   })
 }
@@ -110,6 +111,8 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
           ))}
         </ul>
       </Section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageLd(lang, UI.meta.contactTitle[lang], UI.contact.description[lang])) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(lang, [{ name: 'Contact', path: 'contact' }])) }} />
     </Article>
   )
 }

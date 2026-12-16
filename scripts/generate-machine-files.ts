@@ -6,13 +6,15 @@
  * change to an experience updates the site and everything a language model
  * reads in the same commit. Nothing here is maintained by hand.
  */
-import { execFileSync } from 'node:child_process'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import * as AI from '../content/ai.ts'
 import { AI_ANSWER, AI_BODY, AI_METRICS, AI_TITLE } from '../content/ai.ts'
 import { AI_TOPICS } from '../content/ai-topics.ts'
 import { EXPERIENCE } from '../content/experience.ts'
 import { PROJECTS } from '../content/projects.ts'
+import * as PROFILE from '../content/profile.ts'
 import {
   ANSWER,
   AWARDS,
@@ -28,6 +30,7 @@ import {
 } from '../content/profile.ts'
 import { AVAILABILITY, PERSON, SITE_URL, SOCIALS } from '../content/site.ts'
 import type { Lang } from '../content/types.ts'
+import { UI } from '../content/ui.ts'
 
 const PUBLIC_DIR = join(process.cwd(), 'public')
 
@@ -66,6 +69,25 @@ function llmsTxt(): string {
   lines.push('')
   lines.push(`- [${AI_TITLE.en}](${url('en', 'ai')}): ${AI_ANSWER.en}`)
   for (const t of AI_TOPICS) lines.push(`- [${t.title.en}](${url('en', `ai/${t.slug}`)}): ${t.answer.en}`)
+  lines.push('')
+
+  lines.push('## Contact')
+  lines.push('')
+  lines.push(`- [${UI.meta.contactTitle.en}](${url('en', 'contact')}): ${UI.contact.description.en}`)
+  lines.push('')
+
+  // Les mêmes pages en français : le site est bilingue, et un modèle qui répond
+  // en français doit pouvoir citer l'adresse française.
+  lines.push('## En français')
+  lines.push('')
+  lines.push(`- [${PERSON.name}, ${HEADLINE.fr}](${url('fr')})`)
+  lines.push(`- [${UI.meta.experienceTitle.fr}](${url('fr', 'experience')})`)
+  for (const e of EXPERIENCE) lines.push(`- [${e.seoTitle?.fr ?? `${e.company} · ${e.role.fr}`}](${url('fr', `experience/${e.slug}`)})`)
+  lines.push(`- [${UI.meta.projectsTitle.fr}](${url('fr', 'projects')})`)
+  for (const p of PROJECTS) lines.push(`- [${p.seoTitle?.fr ?? p.name}](${url('fr', `projects/${p.slug}`)})`)
+  lines.push(`- [${AI_TITLE.fr}](${url('fr', 'ai')})`)
+  for (const t of AI_TOPICS) lines.push(`- [${t.seoTitle.fr}](${url('fr', `ai/${t.slug}`)})`)
+  lines.push(`- [${UI.meta.contactTitle.fr}](${url('fr', 'contact')})`)
   lines.push('')
 
   lines.push('## Elsewhere')
@@ -243,42 +265,54 @@ function cvJson(): string {
 }
 
 /**
- * Date du dernier commit ayant touché un fichier, pour le `lastmod` du
- * sitemap. Sans historique — un checkout superficiel — on ne renvoie rien
- * plutôt qu'une date inventée : le champ disparaît alors du sitemap.
+ * La date de dernière modification de chaque page, tenue par son contenu.
+ *
+ * Avant, une page prenait la date du dernier commit de son fichier source :
+ * retoucher une mission redatait les trente pages du parcours d'un coup, et un
+ * moteur qui voit tout un site changer en bloc cesse de croire le champ.
+ * Désormais chaque page a une empreinte de ce qu'elle affiche ; sa date ne
+ * bouge que si l'empreinte change. Le registre est versionné
+ * (`content/lastmod.ledger.json`) : un build sur une autre machine retrouve
+ * les mêmes dates tant que le contenu est le même.
  */
-function lastCommit(file: string): string | undefined {
-  try {
-    const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', file], {
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    }).trim()
-    return out || undefined
-  } catch {
-    return undefined
-  }
-}
-
 function writeLastmod(): void {
-  const sources: Record<string, string> = {
-    '': 'content/profile.ts',
-    experience: 'content/experience.ts',
-    projects: 'content/projects.ts',
-    ai: 'content/ai.ts',
-    contact: 'content/ui.ts',
+  const sources: Record<string, unknown> = {
+    '': [PROFILE, EXPERIENCE, PROJECTS, AI.AI_TITLE, AI.AI_ANSWER, AI_TOPICS.map((t) => [t.slug, t.title])],
+    experience: EXPERIENCE,
+    projects: PROJECTS,
+    ai: [AI, AI_TOPICS.map((t) => [t.slug, t.title, t.description])],
+    contact: UI.contact,
   }
-  for (const e of EXPERIENCE) sources[`experience/${e.slug}`] = 'content/experience.ts'
-  for (const p of PROJECTS) sources[`projects/${p.slug}`] = 'content/projects.ts'
-  for (const t of AI_TOPICS) sources[`ai/${t.slug}`] = 'content/ai-topics.ts'
+  for (const e of EXPERIENCE) sources[`experience/${e.slug}`] = e
+  for (const p of PROJECTS) sources[`projects/${p.slug}`] = p
+  for (const t of AI_TOPICS) sources[`ai/${t.slug}`] = t
 
-  const dates: Record<string, string> = {}
-  for (const [path, file] of Object.entries(sources)) {
-    const date = lastCommit(file)
-    if (date) dates[path] = date
+  const ledgerFile = join(process.cwd(), 'content', 'lastmod.ledger.json')
+  const ledger: Record<string, { hash: string; date: string }> = existsSync(ledgerFile)
+    ? JSON.parse(readFileSync(ledgerFile, 'utf8'))
+    : {}
+  const datesFile = join(process.cwd(), 'content', '.lastmod.json')
+  const seed: Record<string, string> =
+    Object.keys(ledger).length === 0 && existsSync(datesFile) ? JSON.parse(readFileSync(datesFile, 'utf8')) : {}
+  const now = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z')
+  const next: typeof ledger = {}
+  let changed = 0
+  for (const [path, value] of Object.entries(sources)) {
+    const hash = createHash('sha1').update(JSON.stringify(value)).digest('hex').slice(0, 16)
+    const previous = ledger[path]
+    if (previous?.hash === hash) next[path] = previous
+    // Première fois : on part de l'ancienne date tirée de git plutôt que de
+    // dater tout le site d'aujourd'hui.
+    else if (!previous && seed[path]) next[path] = { hash, date: seed[path] }
+    else {
+      next[path] = { hash, date: now }
+      changed++
+    }
   }
-  writeFileSync(join(process.cwd(), 'content', '.lastmod.json'), JSON.stringify(dates, null, 2), 'utf8')
-  const known = Object.keys(dates).length
-  console.log(known > 0 ? `lastmod : ${known} chemins datés depuis git` : 'lastmod : aucun historique, champ omis')
+  writeFileSync(ledgerFile, JSON.stringify(next, null, 2) + '\n', 'utf8')
+  const dates = Object.fromEntries(Object.entries(next).map(([path, { date }]) => [path, date]))
+  writeFileSync(datesFile, JSON.stringify(dates, null, 2), 'utf8')
+  console.log(`lastmod : ${Object.keys(next).length} pages, ${changed} redatée(s)`)
 }
 
 mkdirSync(PUBLIC_DIR, { recursive: true })

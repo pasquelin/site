@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Answer } from '@/components/ui/Answer'
+import { Related } from '@/components/ui/Related'
 import { Article } from '@/components/ui/Article'
 import {
   InspectorLink,
@@ -51,8 +52,8 @@ export default async function ProjectPage({
   return (
     <Article
       file={`projects/${project.slug}.tsx`}
-      eyebrow={project.tagline[lang]}
       title={project.name}
+      subtitle={project.tagline[lang]}
       inspector={
         <InspectorPanel title={UI.headings.inspector[lang]}>
           {project.metrics.length > 0 ? (
@@ -96,9 +97,11 @@ export default async function ProjectPage({
         />
       </div>
 
-      <p className="mt-10 border-t border-line-soft pt-6 font-mono text-[13px]">
+      <Related self={`projects/${project.slug}`} stack={project.stack} lang={lang} />
+
+      <p className="mt-8 font-mono text-[13px]">
         <Link href={`/${lang}/projects/`} className="text-amber hover:underline">
-          ← {UI.headings.projects[lang]}
+          ← {UI.headings.projectsPage[lang]}
         </Link>
       </p>
 
@@ -111,7 +114,7 @@ export default async function ProjectPage({
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
             breadcrumbLd(lang, [
-              { name: UI.headings.projects[lang], path: 'projects' },
+              { name: UI.headings.projectsPage[lang], path: 'projects' },
               { name: project.name, path: `projects/${project.slug}` },
             ]),
           ),

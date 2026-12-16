@@ -14,7 +14,7 @@ export function Engagements({ lang }: { lang: Lang }) {
       <ul className="grid gap-3 sm:grid-cols-3">
         {ENGAGEMENTS.map((e) => (
           <li key={e.title.en} className="rounded-panel border border-line-soft bg-ink-900 p-4">
-            <span className="block text-[15px] font-medium text-fg-bright">{keepTogether(e.title[lang])}</span>
+            <h3 className="text-[15px] font-medium text-fg-bright">{keepTogether(e.title[lang])}</h3>
             <span className="mt-1.5 block text-[14px] leading-relaxed text-fg-muted">{keepTogether(e.body[lang])}</span>
           </li>
         ))}

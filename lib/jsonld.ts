@@ -1,27 +1,30 @@
 import { EXPERIENCE } from '@/content/experience'
 import { PROJECTS } from '@/content/projects'
-import { ANSWER, ANSWER_LEAD, AWARDS, EDUCATION, HEADLINE, KNOWS_ABOUT } from '@/content/profile'
+import { ANSWER, ANSWER_LEAD, AWARDS, EDUCATION, HEADLINE, KNOWS_ABOUT, SEO_TITLE } from '@/content/profile'
 import { AVAILABILITY, COMPANIES, PERSON, RATES, SHOW_PHONE, SHOW_RATES, SITE_URL, SOCIALS } from '@/content/site'
 import type { AiTopic } from '@/content/ai-topics'
 import type { Experience, Lang, Project, Shot } from '@/content/types'
 import { LASTMOD } from './lastmod'
-import { abs } from './seo'
+import { abs, ogImageUrl } from './seo'
 
 const personId = `${SITE_URL}/#person`
 const websiteId = `${SITE_URL}/#website`
-const ogImage = `${SITE_URL}/og.png`
 
-/** Les captures d'un projet, décrites pour Google Images ; l'image de partage sinon. */
-const shotImages = (slug: string, shots: readonly Shot[] | undefined, lang: Lang) =>
+/** Les captures d'un projet, décrites pour Google Images ; sa carte de partage sinon. */
+const shotImages = (slug: string, shots: readonly Shot[] | undefined, lang: Lang, path: string) =>
   shots?.length
     ? shots.map((s) => ({
         '@type': 'ImageObject',
         contentUrl: `${SITE_URL}/shots/${slug}/${s.file}.webp`,
         thumbnailUrl: `${SITE_URL}/shots/${slug}/${s.file}-thumb.webp`,
+        width: 1600,
+        height: 1000,
         caption: s.caption[lang],
         creator: { '@id': personId },
+        creditText: PERSON.name,
+        copyrightNotice: `© ${PERSON.name}`,
       }))
-    : ogImage
+    : ogImageUrl(lang, path)
 
 /** Date git du chemin, ou rien : une date inventée vaut moins que pas de date. */
 const modified = (path: string) => (LASTMOD[path] ? { dateModified: LASTMOD[path] } : {})
@@ -39,7 +42,8 @@ export function personLd(lang: Lang) {
     name: PERSON.name,
     givenName: PERSON.givenName,
     familyName: PERSON.familyName,
-    url: abs(lang),
+    // Une seule URL pour une seule entité, quelle que soit la langue de la page.
+    url: abs('fr'),
     image: PERSON.avatar,
     email: `mailto:${PERSON.email}`,
     ...(SHOW_PHONE ? { telephone: PERSON.phone } : {}),
@@ -94,7 +98,7 @@ export function personLd(lang: Lang) {
  * Le nœud `WebSite` est ce que Google lit pour le nom affiché au-dessus d'un
  * résultat : sans lui, il devine depuis le titre ou le domaine.
  */
-export function websiteLd(lang: Lang) {
+export function websiteLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -102,7 +106,7 @@ export function websiteLd(lang: Lang) {
     name: PERSON.name,
     alternateName: ['Pasquelin', 'pasquelin.com'],
     url: `${SITE_URL}/`,
-    inLanguage: lang,
+    inLanguage: ['fr', 'en'],
     publisher: { '@id': personId },
   }
 }
@@ -113,10 +117,10 @@ export function profilePageLd(lang: Lang) {
     '@type': 'ProfilePage',
     '@id': `${abs(lang)}#page`,
     url: abs(lang),
-    name: `${PERSON.name} | ${HEADLINE[lang]}`,
+    name: SEO_TITLE[lang],
     inLanguage: lang,
     isPartOf: { '@id': websiteId },
-    primaryImageOfPage: ogImage,
+    primaryImageOfPage: ogImageUrl(lang),
     ...modified(''),
     mainEntity: { '@id': personId },
     about: { '@id': personId },
@@ -131,10 +135,10 @@ export function experienceLd(exp: Experience, lang: Lang) {
     description: exp.answer[lang],
     inLanguage: lang,
     url: abs(lang, `experience/${exp.slug}`),
-    image: shotImages(exp.slug, exp.shots, lang),
+    image: shotImages(exp.slug, exp.shots, lang, `experience/${exp.slug}`),
     ...modified(`experience/${exp.slug}`),
     isPartOf: { '@id': websiteId },
-    author: { '@type': 'Person', '@id': personId, name: PERSON.name, url: `${SITE_URL}/` },
+    author: { '@id': personId },
     about: { '@type': 'Organization', name: exp.company, ...(exp.url ? { url: exp.url } : {}) },
   }
 }
@@ -152,7 +156,7 @@ export function projectLd(p: Project, lang: Lang) {
     description: p.answer[lang],
     inLanguage: lang,
     url: abs(lang, `projects/${p.slug}`),
-    image: shotImages(p.slug, p.shots, lang),
+    image: shotImages(p.slug, p.shots, lang, `projects/${p.slug}`),
     ...modified(`projects/${p.slug}`),
     codeRepository: p.repo,
     programmingLanguage: p.stack,
@@ -281,13 +285,69 @@ export function aiTopicLd(topic: AiTopic, lang: Lang) {
     abstract: topic.answer[lang],
     inLanguage: lang,
     url: abs(lang, path),
-    image: ogImage,
+    image: ogImageUrl(lang, path),
+    ...(topic.published ? { datePublished: topic.published } : {}),
     ...modified(path),
     keywords: topic.stack.join(', '),
     proficiencyLevel: 'Expert',
     isPartOf: { '@id': websiteId },
-    author: { '@type': 'Person', '@id': personId, name: PERSON.name, url: `${SITE_URL}/` },
+    author: { '@id': personId },
     about: topic.stack.map((name) => ({ '@type': 'Thing', name })),
     citation: topic.links.map((l) => l.href),
+  }
+}
+
+/**
+ * Les pages qui listent : missions, projets, sujets IA. Une `CollectionPage`
+ * dont l'`ItemList` donne l'ordre et l'adresse de chaque fiche ; sans elle,
+ * ces pages n'ont que le Person du layout et rien ne dit ce qu'elles
+ * rassemblent.
+ */
+export function collectionLd(
+  lang: Lang,
+  path: string,
+  name: string,
+  description: string,
+  items: readonly { name: string; path: string }[],
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${abs(lang, path)}#page`,
+    url: abs(lang, path),
+    name,
+    description,
+    inLanguage: lang,
+    isPartOf: { '@id': websiteId },
+    about: { '@id': personId },
+    image: ogImageUrl(lang, path),
+    ...modified(path),
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: items.length,
+      itemListElement: items.map((item, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: item.name,
+        url: abs(lang, item.path),
+      })),
+    },
+  }
+}
+
+/** La page de contact : une `ContactPage` qui désigne la personne à joindre. */
+export function contactPageLd(lang: Lang, name: string, description: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    '@id': `${abs(lang, 'contact')}#page`,
+    url: abs(lang, 'contact'),
+    name,
+    description,
+    inLanguage: lang,
+    isPartOf: { '@id': websiteId },
+    mainEntity: { '@id': personId },
+    image: ogImageUrl(lang, 'contact'),
+    ...modified('contact'),
   }
 }

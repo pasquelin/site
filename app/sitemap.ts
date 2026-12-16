@@ -32,7 +32,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: path === '' ? 1 : 0.8,
       alternates: {
-        languages: Object.fromEntries(LANGS.map((l) => [l === 'fr' ? 'fr-FR' : 'en', url(l, path)])),
+        languages: {
+          ...Object.fromEntries(LANGS.map((l) => [l, url(l, path)])),
+          'x-default': url('fr', path),
+        },
       },
     })),
   )

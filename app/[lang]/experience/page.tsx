@@ -10,6 +10,7 @@ import { LANGS } from '@/content/site'
 import { UI } from '@/content/ui'
 import { isLang } from '@/lib/i18n'
 import { pageMeta } from '@/lib/seo'
+import { breadcrumbLd, collectionLd } from '@/lib/jsonld'
 
 export async function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }))
@@ -37,7 +38,8 @@ export default async function ExperienceIndex({ params }: { params: Promise<{ la
       <ul data-rm-target="experience" className="mt-8 divide-y divide-line-soft border-y border-line-soft">
         {EXPERIENCE.map((e) => (
           <li key={e.slug}>
-            <Link href={`/${lang}/experience/${e.slug}/`} className="group block py-5 transition-colors hover:bg-ink-900/60">
+            {/* Le lien ne porte que le nom (l'ancre lue par les moteurs) ; son ::after couvre la ligne. */}
+            <div className="group relative py-5 transition-colors hover:bg-ink-900/60 has-[a:focus-visible]:outline has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-amber">
               <div className="flex gap-x-4">
                 {/* Même case fixe que sur l'accueil : les textes partent tous du même bord. */}
                 <span aria-hidden className="hidden h-8 w-24 shrink-0 items-center justify-center sm:flex">
@@ -45,7 +47,12 @@ export default async function ExperienceIndex({ params }: { params: Promise<{ la
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                    <span className="text-[16px] font-medium text-fg-bright group-hover:text-amber">{e.company}</span>
+                    <Link
+                      href={`/${lang}/experience/${e.slug}/`}
+                      className="text-[16px] font-medium text-fg-bright outline-none after:absolute after:inset-0 after:content-[''] group-hover:text-amber"
+                    >
+                      {e.company}
+                    </Link>
                     <span className="text-[14px] text-fg-muted">{e.role[lang]}</span>
                     {e.period ? (
                       <span className="ml-auto whitespace-nowrap font-mono text-[12px] tabular-nums text-fg-muted">
@@ -56,10 +63,18 @@ export default async function ExperienceIndex({ params }: { params: Promise<{ la
                   <p className="measure mt-2 text-[14px] leading-relaxed text-fg">{e.lead[lang]}</p>
                 </div>
               </div>
-            </Link>
+            </div>
           </li>
         ))}
       </ul>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd(
+            lang,
+            'experience',
+            UI.meta.experienceTitle[lang],
+            UI.meta.experienceDescription[lang],
+            EXPERIENCE.map((e) => ({ name: e.seoTitle?.[lang] ?? e.company, path: `experience/${e.slug}` })),
+          )) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(lang, [{ name: UI.headings.experience[lang], path: 'experience' }])) }} />
     </Article>
   )
 }

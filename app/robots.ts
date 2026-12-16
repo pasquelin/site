@@ -11,8 +11,8 @@ const AI_CRAWLERS = [
   'OAI-SearchBot',
   'ChatGPT-User',
   'ClaudeBot',
-  'anthropic-ai',
-  'Claude-Web',
+  'Claude-SearchBot',
+  'Claude-User',
   'PerplexityBot',
   'Perplexity-User',
   'Google-Extended',
@@ -29,11 +29,13 @@ const AI_CRAWLERS = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
+      // Rien n'est interdit : Google doit charger /_next/ pour afficher les pages,
+      // et les .txt internes de Next portent un `X-Robots-Tag: noindex` (nginx).
       { userAgent: '*', allow: '/' },
       ...AI_CRAWLERS.map((userAgent) => ({ userAgent, allow: '/' })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL,
+    // Pas de `Host:` : directive non standard, ignorée par Google et Bing.
   }
 }
 

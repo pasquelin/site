@@ -372,7 +372,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: 'map3d-plugins',
-    seoTitle: { fr: "Plugins map3D : IGN, webcams, Windy", en: "map3D plugins: IGN, webcams, Windy" },
+    seoTitle: { fr: "map3D plugins : IGN, webcams, Windy", en: "map3D plugins: IGN, webcams, Windy" },
     meta: { fr: "L'écosystème officiel de map3D : chaque source géographique (IGN, BD TOPO, Géoplateforme, webcams, Windy) devient un paquet indépendant.", en: "The official map3D ecosystem: each geographic data source (IGN, BD TOPO, Géoplateforme, webcams, Windy) becomes its own package." },
     name: 'map3D plugins',
     tagline: {
@@ -410,7 +410,7 @@ export const PROJECTS: readonly Project[] = [
     slug: 'local-llm-finetuning',
     seoTitle: { fr: "Fine-tuning local d'un modèle Qwen", en: "Local fine-tuning of a Qwen model" },
     meta: { fr: "Préparer, spécialiser et évaluer un modèle Qwen qui pilote AI Desktop Studio hors ligne, sur Apple Silicon, mesuré dans des machines virtuelles.", en: "Preparing, specialising and evaluating a Qwen model that drives AI Desktop Studio offline on Apple Silicon, measured in virtual machines." },
-    name: 'Fine-tuning local',
+    name: 'LLM fine-tuning',
     tagline: {
       fr: 'Entraîner et évaluer un assistant qui tourne hors ligne',
       en: 'Training and evaluating an assistant that runs offline',

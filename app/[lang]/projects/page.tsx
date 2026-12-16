@@ -8,6 +8,7 @@ import { LANGS } from '@/content/site'
 import { UI } from '@/content/ui'
 import { isLang } from '@/lib/i18n'
 import { pageMeta } from '@/lib/seo'
+import { breadcrumbLd, collectionLd } from '@/lib/jsonld'
 
 const HEADING = 'mb-3 text-[1.25rem] font-semibold leading-snug tracking-[-0.01em] text-fg-bright'
 
@@ -55,6 +56,11 @@ export default async function ProjectsIndex({ params }: { params: Promise<{ lang
           ))}
         </ul>
       </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd(lang, 'projects', UI.meta.projectsTitle[lang], UI.meta.projectsDescription[lang], [
+            ...STARTUPS.map((e) => ({ name: e.seoTitle?.[lang] ?? e.company, path: `experience/${e.slug}` })),
+            ...PROJECTS.map((p) => ({ name: p.seoTitle?.[lang] ?? p.name, path: `projects/${p.slug}` })),
+          ])) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(lang, [{ name: UI.headings.projectsPage[lang], path: 'projects' }])) }} />
     </Article>
   )
 }

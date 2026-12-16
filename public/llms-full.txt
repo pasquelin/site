@@ -370,7 +370,7 @@ This is the proof a library is well split: if capabilities can be added from the
 
 Technologies: TypeScript, React 19, Three.js, pnpm, IGN, WFS. Repository: https://github.com/pasquelin/plugingsMap3D.
 
-### Fine-tuning local · Training and evaluating an assistant that runs offline
+### LLM fine-tuning · Training and evaluating an assistant that runs offline
 
 https://www.pasquelin.com/en/projects/local-llm-finetuning/
 
@@ -927,7 +927,7 @@ C'est la preuve qu'une bibliothèque est bien découpée : si l'on peut lui ajou
 
 Technologies: TypeScript, React 19, Three.js, pnpm, IGN, WFS. Repository: https://github.com/pasquelin/plugingsMap3D.
 
-### Fine-tuning local · Entraîner et évaluer un assistant qui tourne hors ligne
+### LLM fine-tuning · Entraîner et évaluer un assistant qui tourne hors ligne
 
 https://www.pasquelin.com/fr/projects/local-llm-finetuning/
 

@@ -120,8 +120,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <div className="rise max-w-2xl">
             <h1 className="text-balance text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.03em] text-fg-bright sm:text-[3.5rem]">
               {PERSON.name}
+              {/* Le métier fait partie du h1 : le titre principal porte la requête, pas seulement le nom. */}
+              <span className="sr-only">, </span>
+              <span className="mt-3 block text-[1.15rem] font-normal leading-snug tracking-normal text-amber sm:text-[1.4rem]">
+                {HEADLINE[lang]}
+              </span>
             </h1>
-            <p className="mt-3 text-[1.15rem] text-amber sm:text-[1.4rem]">{HEADLINE[lang]}</p>
             <p className="measure mt-6 text-[16px] leading-[1.7] text-fg">{keepTogether(PITCH[lang])}</p>
             {AVAILABILITY.open ? (
               <p className="mt-4 text-[15px] text-green">{keepTogether(UI.availableLong[lang])}</p>
@@ -182,9 +186,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 key={s.title.en}
                 className="row-span-3 grid grid-rows-subgrid gap-y-0 rounded-panel border border-line-soft bg-ink-900 p-5"
               >
-                <span className="block text-balance text-[17px] font-medium leading-snug text-fg-bright">
+                <h3 className="text-balance text-[17px] font-medium leading-snug text-fg-bright">
                   {keepTogether(s.title[lang])}
-                </span>
+                </h3>
                 <span className="mt-2 block text-[14px] leading-relaxed text-fg-muted">{keepTogether(s.body[lang])}</span>
                 <span className="mt-4 flex flex-wrap items-end gap-x-4 gap-y-1 font-mono text-[12.5px]">
                   {s.proof.map((p) => (
@@ -388,7 +392,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd(lang)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd()) }}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageLd(lang, faq)) }} />
     </>

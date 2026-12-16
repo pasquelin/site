@@ -34,7 +34,7 @@ Contact: alban.pasquelin@gmail.com
 - [media-studio](https://www.pasquelin.com/en/projects/media-studio/): media-studio is a React Native and Expo SDK by Alban Pasquelin for photo and video capture, editing and export on iOS and Android: filters, animated text, stickers, transitions, a timeline and background export, with a fully headless core.
 - [Enigma Cube](https://www.pasquelin.com/en/projects/enigma-cube/): Enigma Cube is a WebGL puzzle role-playing game built by Alban Pasquelin with its own Three.js engine: hero, non-player characters and their behaviour, a level editor, a map editor and a bank of 43 3D models.
 - [map3D plugins](https://www.pasquelin.com/en/projects/map3d-plugins/): Alban Pasquelin's map3D plugins form a pnpm monorepo where each geographic data source (IGN, BD TOPO, Géoplateforme, webcams, Windy) becomes an independent package.
-- [Fine-tuning local](https://www.pasquelin.com/en/projects/local-llm-finetuning/): Alban Pasquelin built a preparation and evaluation harness to specialise a multilingual Qwen model driving AI Desktop Studio, run locally on Apple Silicon inside Tart virtual machines.
+- [LLM fine-tuning](https://www.pasquelin.com/en/projects/local-llm-finetuning/): Alban Pasquelin built a preparation and evaluation harness to specialise a multilingual Qwen model driving AI Desktop Studio, run locally on Apple Silicon inside Tart virtual machines.
 
 ## AI
 
@@ -43,6 +43,44 @@ Contact: alban.pasquelin@gmail.com
 - [Local LLMs inside an application: Ollama, llama.cpp and offline dictation](https://www.pasquelin.com/en/ai/local-llm/): Alban Pasquelin integrates local language models into production applications: in AI Desktop Studio the assistant runs on the machine through Ollama or llama.cpp, offline dictation uses a 600-million-parameter speech recognition model isolated in its own process, and cloud providers’ API keys stay encrypted in the main process.
 - [Evaluating an AI agent: a reproducible bench, in a disposable virtual machine](https://www.pasquelin.com/en/ai/agent-evaluation/): Alban Pasquelin built an evaluation bench for AI agents: 5,165 cases and 63 journeys in 15 languages cover the 310 actions of AI Desktop Studio, and every trial runs in a disposable macOS virtual machine that returns steps, screenshots and logs. A real 13-step journey passed end to end on it with a local Qwen model.
 - [Local LoRA fine-tuning on Apple Silicon, with MLX](https://www.pasquelin.com/en/ai/lora-fine-tuning/): Alban Pasquelin specialises language models with LoRA, locally on Apple Silicon with MLX: a 2-billion-parameter Qwen is trained to drive the 310 actions of AI Desktop Studio, on reviewed and proven examples, then judged on a reproducible evaluation bench. The training has been run; its results are not published.
+
+## Contact
+
+- [Contact a freelance architect](https://www.pasquelin.com/en/contact/): Contact Alban Pasquelin, freelance architect and tech lead: form, email or phone, reply within one working day. Paris, Switzerland or remote.
+
+## En français
+
+- [Alban Pasquelin, Architecte et lead tech freelance](https://www.pasquelin.com/fr/)
+- [Parcours : CTO, architecte, lead tech](https://www.pasquelin.com/fr/experience/)
+- [GoSecure : cofondateur et CTO](https://www.pasquelin.com/fr/experience/gosecure/)
+- [RetroRoads : cofondateur et CTO](https://www.pasquelin.com/fr/experience/retroroads/)
+- [Ardian : refonte React d'un outil métier](https://www.pasquelin.com/fr/experience/ardian/)
+- [e-TF1 : refonte du CMS Edito en React](https://www.pasquelin.com/fr/experience/tf1-edito/)
+- [e-TF1 : architecte IPTV de MyTF1](https://www.pasquelin.com/fr/experience/tf1-mytf1/)
+- [Innso : développeur front senior](https://www.pasquelin.com/fr/experience/innso/)
+- [Infopro Digital : webinars en Vue.js](https://www.pasquelin.com/fr/experience/infopro-digital/)
+- [Staffmatch : back-office Angular](https://www.pasquelin.com/fr/experience/staffmatch/)
+- [Equidia : refonte du site en Angular](https://www.pasquelin.com/fr/experience/equidia/)
+- [Arte : l'application Apple TV](https://www.pasquelin.com/fr/experience/arte/)
+- [Amplement : directeur R&D et produit](https://www.pasquelin.com/fr/experience/amplement/)
+- [Molotov TV : responsable du pôle TV](https://www.pasquelin.com/fr/experience/molotov/)
+- [Business Lab : lead développeur](https://www.pasquelin.com/fr/experience/business-lab/)
+- [Projets : startups, IA, 3D WebGPU](https://www.pasquelin.com/fr/projects/)
+- [AI Desktop Studio : studio IA local](https://www.pasquelin.com/fr/projects/ai-desktop-studio/)
+- [Trillion3D : moteur 3D WebGPU](https://www.pasquelin.com/fr/projects/trillion3d/)
+- [Trillion3D Editor : éditeur de jeu web](https://www.pasquelin.com/fr/projects/trillion3d-editor/)
+- [map3D : cartographie 3D pour React](https://www.pasquelin.com/fr/projects/map3d/)
+- [panels : châssis d'app React en 8 kB](https://www.pasquelin.com/fr/projects/panels/)
+- [media-studio : SDK vidéo React Native](https://www.pasquelin.com/fr/projects/media-studio/)
+- [Enigma Cube : RPG-puzzle en WebGL](https://www.pasquelin.com/fr/projects/enigma-cube/)
+- [map3D plugins : IGN, webcams, Windy](https://www.pasquelin.com/fr/projects/map3d-plugins/)
+- [Fine-tuning local d'un modèle Qwen](https://www.pasquelin.com/fr/projects/local-llm-finetuning/)
+- [IA : agents, MCP et modèles locaux](https://www.pasquelin.com/fr/ai/)
+- [Développeur MCP, WebMCP et UTCP](https://www.pasquelin.com/fr/ai/mcp/)
+- [LLM local : Ollama, llama.cpp, Electron](https://www.pasquelin.com/fr/ai/local-llm/)
+- [Évaluer un agent IA : banc de tests](https://www.pasquelin.com/fr/ai/agent-evaluation/)
+- [Fine-tuning LoRA local : Qwen et MLX](https://www.pasquelin.com/fr/ai/lora-fine-tuning/)
+- [Contacter un architecte freelance](https://www.pasquelin.com/fr/contact/)
 
 ## Elsewhere
 

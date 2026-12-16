@@ -9,7 +9,6 @@ const sans = Instrument_Sans({ variable: '--font-instrument', subsets: ['latin']
 export const metadata: Metadata = {
   title: 'Page introuvable · Page not found | Alban Pasquelin',
   description: "Cette page n'existe pas. This page does not exist.",
-  robots: { index: false },
 }
 
 /**

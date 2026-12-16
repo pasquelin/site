@@ -1,11 +1,11 @@
 'use client'
 
-import { Canvas } from '@react-three/fiber'
 import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState } from 'react'
 import type { SceneKey } from '@/content/types'
 
-const SceneById = dynamic(() => import('./scenes'), { ssr: false })
+// Three.js n'est téléchargé qu'ici, au premier affichage réel de la scène.
+const AmbienceCanvas = dynamic(() => import('./AmbienceCanvas'), { ssr: false })
 
 /**
  * The mission's scene, running inside its own source file.
@@ -49,16 +49,7 @@ export function CodeAmbience({ scene, active }: { scene: SceneKey; active: boole
           className="absolute inset-0 transition-opacity duration-700"
           style={{ opacity: active ? 0.7 : 0.28 }}
         >
-            <Canvas
-              dpr={[1, 1.5]}
-              gl={{ antialias: true, powerPreference: 'low-power' }}
-              camera={{ position: [0, 1.2, 8.5], fov: 42 }}
-            >
-              <ambientLight intensity={0.7} />
-              <directionalLight position={[4, 6, 5]} intensity={1.1} />
-              <directionalLight position={[-5, -2, -4]} intensity={0.35} color="#4fd1e0" />
-            <SceneById id={scene} />
-          </Canvas>
+          <AmbienceCanvas scene={scene} />
         </div>
       ) : null}
     </div>

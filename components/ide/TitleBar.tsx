@@ -86,6 +86,7 @@ export function TitleBar() {
         <Link
           href={pathname.replace(/^\/(fr|en)/, `/${other}`)}
           hrefLang={other}
+          lang={other}
           className="rounded border border-line-soft px-2 py-1 uppercase transition-colors hover:text-fg-bright"
         >
           {other}

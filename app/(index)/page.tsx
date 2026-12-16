@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: PERSON.name,
   alternates: {
     canonical: `${SITE_URL}/fr/`,
-    languages: { 'fr-FR': `${SITE_URL}/fr/`, en: `${SITE_URL}/en/`, 'x-default': `${SITE_URL}/fr/` },
+    languages: { fr: `${SITE_URL}/fr/`, en: `${SITE_URL}/en/`, 'x-default': `${SITE_URL}/fr/` },
   },
   robots: { index: false, follow: true },
 }

@@ -16,6 +16,7 @@ import { LANGS } from '@/content/site'
 import { UI } from '@/content/ui'
 import { isLang } from '@/lib/i18n'
 import { pageMeta } from '@/lib/seo'
+import { breadcrumbLd, collectionLd } from '@/lib/jsonld'
 
 export async function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }))
@@ -116,6 +117,14 @@ export default async function AiPage({ params }: { params: Promise<{ lang: strin
           AI Desktop Studio →
         </Link>
       </Section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd(
+            lang,
+            'ai',
+            AI_SEO_TITLE[lang],
+            AI_META[lang],
+            AI_TOPICS.map((t) => ({ name: t.seoTitle[lang], path: `ai/${t.slug}` })),
+          )) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(lang, [{ name: AI_TITLE[lang], path: 'ai' }])) }} />
     </Article>
   )
 }

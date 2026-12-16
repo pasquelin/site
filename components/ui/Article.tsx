@@ -15,6 +15,7 @@ export function Article({
   eyebrow,
   logo,
   title,
+  subtitle,
   inspector,
   children,
 }: {
@@ -23,6 +24,10 @@ export function Article({
   /** The company's logo, right of the eyebrow and title, on a mission page. */
   logo?: ReactNode
   title: string
+  /** Ce que la page dit du titre : le rôle d'une mission, l'accroche d'un
+   *  projet. Il fait partie du h1, sur sa propre ligne, pour que le titre
+   *  principal porte la requête et pas seulement un nom propre. */
+  subtitle?: string
   /** Facts panel. One grid cell: a sticky right column on wide screens, and
    *  the block right after the prose on everything narrower. */
   inspector?: ReactNode
@@ -51,6 +56,14 @@ export function Article({
         <div className="flex items-center justify-between gap-6">
           <h1 className="min-w-0 text-balance text-[1.9rem] font-semibold leading-[1.15] tracking-[-0.02em] text-fg-bright sm:text-[2.4rem]">
             {title}
+            {subtitle ? (
+              <>
+                <span className="sr-only"> — </span>
+                <span className="mt-2 block text-[1.15rem] font-normal leading-snug tracking-normal text-fg sm:text-[1.35rem]">
+                  {subtitle}
+                </span>
+              </>
+            ) : null}
           </h1>
           {logo ? <div className="flex shrink-0 justify-end">{logo}</div> : null}
         </div>
