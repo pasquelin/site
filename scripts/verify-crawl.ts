@@ -9,6 +9,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { AI_TOPICS } from '../content/ai-topics.ts'
+import { THREE_D } from '../content/three-d.ts'
 import { EXPERIENCE } from '../content/experience.ts'
 import { PROJECTS } from '../content/projects.ts'
 import { ANSWER_LEAD } from '../content/profile.ts'
@@ -46,6 +47,10 @@ function checksFor(lang: Lang): Check[] {
       path: `${lang}/ai/${t.slug}`,
       needles: [t.lead[lang].slice(0, 60), t.sections[0].paragraphs[lang][0].slice(0, 60), t.faq[0].a[lang].slice(0, 60)],
     })),
+    {
+      path: `${lang}/3d`,
+      needles: [THREE_D.lead[lang].slice(0, 60), THREE_D.sections[0].paragraphs[lang][0].slice(0, 60), THREE_D.faq[0].a[lang].slice(0, 60)],
+    },
   ]
 }
 

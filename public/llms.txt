@@ -1,10 +1,10 @@
 # Alban Pasquelin
 
-> Alban Pasquelin is a freelance software architect and tech lead with twenty years of product engineering across web, mobile, desktop and embedded systems. Co-founder and CTO of GoSecure since 2017 and of RetroRoads, he was the IPTV architect of MyTF1 at e-TF1 and the first head of the TV division at Molotov TV, winner of Apple App of the Year 2016.
+> Alban Pasquelin is a lead front-end developer, software architect and AI engineer, freelance or permanent, with twenty years of product engineering across web, mobile, desktop and embedded systems. Co-founder and CTO of GoSecure since 2017 and of RetroRoads, he was the IPTV architect of MyTF1 at e-TF1 and the first head of the TV division at Molotov TV, winner of Apple App of the Year 2016.
 
 I move critical products forward without stopping them: rebuilds, migrations, new screens, AI. I take the work from scoping through to production, and I use AI to deliver faster. Twenty years of experience, at TF1, Molotov, Ardian and in companies of my own.
 
-Available for freelance work: Paris and Île-de-France, on site or hybrid, Rouen, French-speaking Switzerland, with Swiss invoicing, Remote across Europe.
+Available for freelance work: Paris and Île-de-France, on site or hybrid, Remote, across France and Europe.
 Engagements: Tech lead or architect, time and materials; Fractional CTO; Audit and scoping, fixed price.
 Contact: alban.pasquelin@gmail.com
 
@@ -44,14 +44,18 @@ Contact: alban.pasquelin@gmail.com
 - [Evaluating an AI agent: a reproducible bench, in a disposable virtual machine](https://www.pasquelin.com/en/ai/agent-evaluation/): Alban Pasquelin built an evaluation bench for AI agents: 5,165 cases and 63 journeys in 15 languages cover the 310 actions of AI Desktop Studio, and every trial runs in a disposable macOS virtual machine that returns steps, screenshots and logs. A real 13-step journey passed end to end on it with a local Qwen model.
 - [Local LoRA fine-tuning on Apple Silicon, with MLX](https://www.pasquelin.com/en/ai/lora-fine-tuning/): Alban Pasquelin specialises language models with LoRA, locally on Apple Silicon with MLX: a 2-billion-parameter Qwen is trained to drive the 310 actions of AI Desktop Studio, on reviewed and proven examples, then judged on a reproducible evaluation bench. The training has been run; its results are not published.
 
+## Real-time 3D
+
+- [Real-time 3D on the web: Three.js, WebGL and WebGPU](https://www.pasquelin.com/en/3d/): Alban Pasquelin has built real-time 3D for the web since 2013. He wrote Trillion3D, a WebGPU engine with virtualised geometry and a Rust compiler; Trillion3D Editor, a game editor that runs in the browser; map3D, a React 3D mapping library on Three.js and Google’s photorealistic 3D tiles; and Enigma Cube, a WebGL game with its own Three.js engine.
+
 ## Contact
 
-- [Contact a freelance architect](https://www.pasquelin.com/en/contact/): Contact Alban Pasquelin, freelance architect and tech lead: form, email or phone, reply within one working day. Paris, Switzerland or remote.
+- [Contact a lead front-end and AI developer](https://www.pasquelin.com/en/contact/): Contact Alban Pasquelin, lead front-end and AI developer, for a contract or a permanent role: form, email or phone, reply within one working day.
 
 ## En français
 
-- [Alban Pasquelin, Architecte et lead tech freelance](https://www.pasquelin.com/fr/)
-- [Parcours : CTO, architecte, lead tech](https://www.pasquelin.com/fr/experience/)
+- [Alban Pasquelin, Lead dev front-end, architecte et développeur IA](https://www.pasquelin.com/fr/)
+- [Parcours : lead dev, architecte, CTO](https://www.pasquelin.com/fr/experience/)
 - [GoSecure : CTO, sécurité personnelle](https://www.pasquelin.com/fr/experience/gosecure/)
 - [RetroRoads : CTO, voitures de collection](https://www.pasquelin.com/fr/experience/retroroads/)
 - [Ardian : refonte React d'un outil métier](https://www.pasquelin.com/fr/experience/ardian/)
@@ -65,7 +69,7 @@ Contact: alban.pasquelin@gmail.com
 - [Amplement : directeur R&D et produit](https://www.pasquelin.com/fr/experience/amplement/)
 - [Molotov TV : responsable du pôle TV](https://www.pasquelin.com/fr/experience/molotov/)
 - [Business Lab : lead développeur](https://www.pasquelin.com/fr/experience/business-lab/)
-- [Projets : startups, IA, 3D WebGPU](https://www.pasquelin.com/fr/projects/)
+- [Projets : startups, IA, 3D Three.js](https://www.pasquelin.com/fr/projects/)
 - [Studio IA local : image, vidéo, 3D et son](https://www.pasquelin.com/fr/projects/ai-desktop-studio/)
 - [Moteur 3D WebGPU à géométrie virtualisée](https://www.pasquelin.com/fr/projects/trillion3d/)
 - [Éditeur de jeu vidéo web piloté par IA](https://www.pasquelin.com/fr/projects/trillion3d-editor/)
@@ -80,7 +84,8 @@ Contact: alban.pasquelin@gmail.com
 - [LLM local : Ollama, llama.cpp, Electron](https://www.pasquelin.com/fr/ai/local-llm/)
 - [Évaluer un agent IA : banc de tests](https://www.pasquelin.com/fr/ai/agent-evaluation/)
 - [Fine-tuning LoRA local : Qwen et MLX](https://www.pasquelin.com/fr/ai/lora-fine-tuning/)
-- [Contacter un architecte freelance](https://www.pasquelin.com/fr/contact/)
+- [Développeur 3D Three.js, WebGL et WebGPU](https://www.pasquelin.com/fr/3d/)
+- [Contacter un lead dev front-end et IA](https://www.pasquelin.com/fr/contact/)
 
 ## Elsewhere
 

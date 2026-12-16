@@ -85,6 +85,8 @@ export interface Testimonial {
 
 export interface Experience {
   readonly slug: string
+  /** Date de mise en ligne de la fiche, pour `datePublished`. */
+  readonly published?: string
   readonly company: string
   /** Ce que fait le produit, en une ligne : l'accroche de sa carte parmi les projets. */
   readonly pitch?: I18n

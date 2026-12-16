@@ -12,6 +12,7 @@ import { join } from 'node:path'
 import * as AI from '../content/ai.ts'
 import { AI_ANSWER, AI_BODY, AI_METRICS, AI_TITLE } from '../content/ai.ts'
 import { AI_TOPICS } from '../content/ai-topics.ts'
+import { THREE_D } from '../content/three-d.ts'
 import { EXPERIENCE } from '../content/experience.ts'
 import { PROJECTS } from '../content/projects.ts'
 import * as PROFILE from '../content/profile.ts'
@@ -72,6 +73,11 @@ function llmsTxt(): string {
   for (const t of AI_TOPICS) lines.push(`- [${t.title.en}](${url('en', `ai/${t.slug}`)}): ${t.answer.en}`)
   lines.push('')
 
+  lines.push('## Real-time 3D')
+  lines.push('')
+  lines.push(`- [${THREE_D.title.en}](${url('en', '3d')}): ${THREE_D.answer.en}`)
+  lines.push('')
+
   lines.push('## Contact')
   lines.push('')
   lines.push(`- [${UI.meta.contactTitle.en}](${url('en', 'contact')}): ${UI.contact.description.en}`)
@@ -88,6 +94,7 @@ function llmsTxt(): string {
   for (const p of PROJECTS) lines.push(`- [${p.seoTitle?.fr ?? p.name}](${url('fr', `projects/${p.slug}`)})`)
   lines.push(`- [${AI_TITLE.fr}](${url('fr', 'ai')})`)
   for (const t of AI_TOPICS) lines.push(`- [${t.seoTitle.fr}](${url('fr', `ai/${t.slug}`)})`)
+  lines.push(`- [${THREE_D.seoTitle.fr}](${url('fr', '3d')})`)
   lines.push(`- [${UI.meta.contactTitle.fr}](${url('fr', 'contact')})`)
   lines.push('')
 
@@ -197,10 +204,10 @@ function llmsFullTxt(): string {
     for (const p of AI_BODY[lang]) out.push(`${p}\n`)
     out.push(`Results: ${AI_METRICS.map((m) => `${m.value} ${m.label[lang]}`).join(' · ')}.`)
     out.push('')
-    for (const t of AI_TOPICS) {
+    for (const t of [...AI_TOPICS, THREE_D]) {
       out.push(`### ${t.title[lang]}`)
       out.push('')
-      out.push(url(lang, `ai/${t.slug}`))
+      out.push(url(lang, t === THREE_D ? '3d' : `ai/${t.slug}`))
       out.push('')
       out.push(t.answer[lang])
       out.push('')
@@ -282,6 +289,7 @@ function writeLastmod(): void {
     experience: EXPERIENCE,
     projects: PROJECTS,
     ai: [AI, AI_TOPICS.map((t) => [t.slug, t.title, t.description])],
+    '3d': THREE_D,
     contact: UI.contact,
   }
   for (const e of EXPERIENCE) sources[`experience/${e.slug}`] = e

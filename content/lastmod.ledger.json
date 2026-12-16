@@ -1,75 +1,79 @@
 {
   "": {
-    "hash": "a7247603e62a1bb7",
-    "date": "2026-12-16T16:45:17Z"
+    "hash": "43b6cc7a0a830777",
+    "date": "2026-12-16T17:10:06Z"
   },
   "experience": {
-    "hash": "c4fb63677de92046",
-    "date": "2026-12-16T16:38:17Z"
+    "hash": "bda3bf483a4dc44c",
+    "date": "2026-12-16T17:10:06Z"
   },
   "projects": {
     "hash": "6fbf9cf669e7b5d5",
     "date": "2026-12-16T16:07:14Z"
   },
   "ai": {
-    "hash": "7bab5b17493433ac",
-    "date": "2026-12-16T16:25:05+01:00"
+    "hash": "bd50e5ee24390458",
+    "date": "2026-12-16T17:10:36Z"
+  },
+  "3d": {
+    "hash": "0faa45484de66cfd",
+    "date": "2026-12-16T17:10:06Z"
   },
   "contact": {
-    "hash": "4dd57711a109460f",
-    "date": "2026-12-16T15:54:40Z"
+    "hash": "26726ae7598b469b",
+    "date": "2026-12-16T17:10:06Z"
   },
   "experience/gosecure": {
-    "hash": "5975d5fede1ac113",
-    "date": "2026-12-16T16:17:53Z"
+    "hash": "38656dccd8e03d8a",
+    "date": "2026-12-16T17:10:06Z"
   },
   "experience/retroroads": {
-    "hash": "8d58e269bd2a7718",
-    "date": "2026-12-16T16:07:14Z"
+    "hash": "55bad20386cbc36e",
+    "date": "2026-12-16T17:10:06Z"
   },
   "experience/ardian": {
-    "hash": "491d3cb0b2fba7b6",
-    "date": "2026-12-16T16:25:05+01:00"
+    "hash": "75f38efcf5d59a40",
+    "date": "2026-12-16T17:10:06Z"
   },
   "experience/tf1-edito": {
-    "hash": "bebe333e3a163e08",
-    "date": "2026-12-16T16:25:05+01:00"
+    "hash": "4a495f57f1685fdd",
+    "date": "2026-12-16T17:10:06Z"
   },
   "experience/tf1-mytf1": {
-    "hash": "bc0b1932cf092693",
-    "date": "2026-12-16T16:25:05+01:00"
+    "hash": "a636a08c0647c0db",
+    "date": "2026-12-16T17:10:06Z"
   },
   "experience/innso": {
-    "hash": "2925ddef4b1a3cfb",
-    "date": "2026-12-16T16:11:21Z"
+    "hash": "e9e900df7cacb7c3",
+    "date": "2026-12-16T17:10:06Z"
   },
   "experience/infopro-digital": {
-    "hash": "e6eada27088623e3",
-    "date": "2026-12-16T16:38:17Z"
+    "hash": "2f8fdc9b889086b0",
+    "date": "2026-12-16T17:10:06Z"
   },
   "experience/staffmatch": {
-    "hash": "cc51dacdbfed1fb8",
-    "date": "2026-12-16T16:11:21Z"
+    "hash": "0529b2e8694a3e75",
+    "date": "2026-12-16T17:10:06Z"
   },
   "experience/equidia": {
-    "hash": "92367163daa0fc68",
-    "date": "2026-12-16T16:38:17Z"
+    "hash": "32828657ac2200aa",
+    "date": "2026-12-16T17:10:06Z"
   },
   "experience/arte": {
-    "hash": "88c30607f14348c1",
-    "date": "2026-12-16T16:25:05+01:00"
+    "hash": "86a15469cc3f6583",
+    "date": "2026-12-16T17:10:06Z"
   },
   "experience/amplement": {
-    "hash": "be86f2376aa34304",
-    "date": "2026-12-16T16:11:21Z"
+    "hash": "197f119d669566a1",
+    "date": "2026-12-16T17:10:06Z"
   },
   "experience/molotov": {
-    "hash": "a4e19ba2c55d6cc9",
-    "date": "2026-12-16T16:38:17Z"
+    "hash": "f719b9dae91bd123",
+    "date": "2026-12-16T17:10:06Z"
   },
   "experience/business-lab": {
-    "hash": "ad35d79040a743a5",
-    "date": "2026-12-16T16:11:21Z"
+    "hash": "d3d954c78db73fd8",
+    "date": "2026-12-16T17:10:06Z"
   },
   "projects/ai-desktop-studio": {
     "hash": "314715758fdb9a3e",

@@ -15,6 +15,7 @@ import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import sharp, { type OverlayOptions, type Sharp } from 'sharp'
 import { AI_SEO_TITLE } from '../content/ai.ts'
+import { THREE_D } from '../content/three-d.ts'
 import { AI_TOPICS } from '../content/ai-topics.ts'
 import { EXPERIENCE } from '../content/experience.ts'
 import { HEADLINE, HEADLINE_METRICS, SEO_TITLE } from '../content/profile.ts'
@@ -160,12 +161,14 @@ function cards(lang: Lang): Card[] {
     experience: UI.headings.experience[lang],
     projects: UI.headings.projectsPage[lang],
     ai: lang === 'fr' ? 'IA' : 'AI',
+    threeD: '3D',
     contact: 'Contact',
   }
   return [
     { lang, path: 'experience', section: section.experience, title: UI.meta.experienceTitle[lang] },
     { lang, path: 'projects', section: section.projects, title: UI.meta.projectsTitle[lang] },
     { lang, path: 'ai', section: section.ai, title: AI_SEO_TITLE[lang] },
+    { lang, path: '3d', section: section.threeD, title: THREE_D.seoTitle[lang] },
     { lang, path: 'contact', section: section.contact, title: UI.meta.contactTitle[lang] },
     ...EXPERIENCE.map((e) => ({
       lang,

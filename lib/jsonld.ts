@@ -1,7 +1,7 @@
 import { EXPERIENCE } from '@/content/experience'
 import { PROJECTS } from '@/content/projects'
-import { ANSWER, ANSWER_LEAD, AWARDS, awardTitle, EDUCATION, HEADLINE, KNOWS_ABOUT, SEO_TITLE } from '@/content/profile'
-import { AVAILABILITY, COMPANIES, PERSON, RATES, SHOW_PHONE, SHOW_RATES, SITE_URL, SOCIALS } from '@/content/site'
+import { ANSWER, ANSWER_LEAD, AWARDS, awardTitle, EDUCATION, HEADLINE, JOB_TITLES, KNOWS_ABOUT, SEO_TITLE } from '@/content/profile'
+import { AVAILABILITY, COMPANIES, PERSON, RATES, SHOW_PHONE, SHOW_RATES, SITE_LAUNCH, SITE_URL, SOCIALS } from '@/content/site'
 import type { AiTopic } from '@/content/ai-topics'
 import type { Experience, Lang, Project, Shot } from '@/content/types'
 import { LASTMOD } from './lastmod'
@@ -47,14 +47,13 @@ export function personLd(lang: Lang) {
     image: `${SITE_URL}${PERSON.avatar}`,
     email: `mailto:${PERSON.email}`,
     ...(SHOW_PHONE ? { telephone: PERSON.phone } : {}),
-    jobTitle: HEADLINE[lang],
+    jobTitle: [HEADLINE[lang], ...JOB_TITLES[lang]],
     description: ANSWER[lang],
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: PERSON.city,
-      addressRegion: PERSON.region,
-      postalCode: PERSON.postalCode,
-      addressCountry: PERSON.country,
+    // Où je travaille, pas où j'habite : Paris, ou à distance.
+    workLocation: {
+      '@type': 'Place',
+      name: 'Paris',
+      address: { '@type': 'PostalAddress', addressLocality: PERSON.city, addressCountry: PERSON.country },
     },
     alumniOf: { '@type': 'EducationalOrganization', name: 'Orfiale' },
     hasCredential: {
@@ -76,7 +75,7 @@ export function personLd(lang: Lang) {
             itemOffered: {
               '@type': 'Service',
               name: HEADLINE[lang],
-              serviceType: lang === 'fr' ? 'Architecture logicielle et lead technique en freelance' : 'Freelance software architecture and technical leadership',
+              serviceType: lang === 'fr' ? 'Développement front-end, architecture logicielle et IA, en freelance' : 'Freelance front-end development, software architecture and AI',
               areaServed: AVAILABILITY.zones[lang],
               provider: { '@id': personId },
             },
@@ -121,6 +120,7 @@ export function profilePageLd(lang: Lang) {
     inLanguage: lang,
     isPartOf: { '@id': websiteId },
     primaryImageOfPage: ogImageUrl(lang),
+    dateCreated: SITE_LAUNCH,
     ...modified(''),
     mainEntity: { '@id': personId },
     about: { '@id': personId },
@@ -136,6 +136,7 @@ export function experienceLd(exp: Experience, lang: Lang) {
     inLanguage: lang,
     url: abs(lang, `experience/${exp.slug}`),
     image: shotImages(exp.slug, exp.shots, lang, `experience/${exp.slug}`),
+    ...(exp.published ? { datePublished: exp.published } : {}),
     ...modified(`experience/${exp.slug}`),
     isPartOf: { '@id': websiteId },
     author: { '@id': personId },
@@ -196,7 +197,7 @@ export function homeFaq(lang: Lang): readonly { q: string; a: string }[] {
             a: ANSWER_LEAD.fr,
           },
           {
-            q: 'Alban Pasquelin est-il disponible pour une mission ?',
+            q: 'Alban Pasquelin est-il disponible pour une mission ou un CDI ?',
             a: `${AVAILABILITY.when.fr}. Zones : ${AVAILABILITY.zones.fr.join(' · ')}.`,
           },
           ...(SHOW_RATES
@@ -275,8 +276,7 @@ export function faqPageLd(lang: Lang, qa: readonly { q: string; a: string }[]) {
   }
 }
 
-export function aiTopicLd(topic: AiTopic, lang: Lang) {
-  const path = `ai/${topic.slug}`
+export function aiTopicLd(topic: AiTopic, lang: Lang, path = `ai/${topic.slug}`) {
   return {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',

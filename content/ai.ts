@@ -7,8 +7,8 @@ export const AI_TITLE: I18n = {
 
 /** La balise <title> de la page IA : les mots qu'un client tape, nom en suffixe. */
 export const AI_SEO_TITLE: I18n = {
-  fr: 'Expert IA : agents, MCP, LLM locaux, LoRA',
-  en: 'AI expert: agents, MCP, local LLMs, LoRA',
+  fr: 'Développeur IA : agents, MCP, LLM locaux',
+  en: 'AI developer: agents, MCP, local LLMs',
 }
 
 /** La description du résultat de recherche de la page IA, 120 à 158 caractères. */

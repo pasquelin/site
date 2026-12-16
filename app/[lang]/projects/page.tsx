@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Article } from '@/components/ui/Article'
 import { ProjectCard, StartupCard } from '@/components/ui/ProjectCard'
 import { STARTUPS } from '@/content/experience'
 import { PROJECTS } from '@/content/projects'
 import { LANGS } from '@/content/site'
+import { THREE_D } from '@/content/three-d'
 import { UI } from '@/content/ui'
 import { isLang } from '@/lib/i18n'
 import { pageMeta } from '@/lib/seo'
@@ -50,6 +52,11 @@ export default async function ProjectsIndex({ params }: { params: Promise<{ lang
           {UI.headings.projects[lang]}
         </h2>
         <p className="measure text-[15px] leading-[1.7] text-fg">{UI.meta.projectsIntro[lang]}</p>
+        <p className="mt-3 font-mono text-[13px]">
+          <Link href={`/${lang}/3d/`} className="text-amber hover:underline">
+            {THREE_D.title[lang]} →
+          </Link>
+        </p>
         <ul data-rm-target="projects" className="mt-6 grid gap-x-3 gap-y-3 sm:grid-cols-2">
           {PROJECTS.map((p) => (
             <ProjectCard key={p.slug} project={p} lang={lang} />

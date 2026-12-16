@@ -2,13 +2,13 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Alban Pasquelin",
-    "label": "Freelance software architect and tech lead",
+    "label": "Lead front-end developer, architect and AI engineer",
     "image": "/portrait.jpg",
     "email": "alban.pasquelin@gmail.com",
     "url": "https://www.pasquelin.com",
-    "summary": "Alban Pasquelin is a freelance software architect and tech lead with twenty years of product engineering across web, mobile, desktop and embedded systems. Co-founder and CTO of GoSecure since 2017 and of RetroRoads, he was the IPTV architect of MyTF1 at e-TF1 and the first head of the TV division at Molotov TV, winner of Apple App of the Year 2016.",
+    "summary": "Alban Pasquelin is a lead front-end developer, software architect and AI engineer, freelance or permanent, with twenty years of product engineering across web, mobile, desktop and embedded systems. Co-founder and CTO of GoSecure since 2017 and of RetroRoads, he was the IPTV architect of MyTF1 at e-TF1 and the first head of the TV division at Molotov TV, winner of Apple App of the Year 2016.",
     "location": {
-      "city": "La Chapelle-Réanville",
+      "city": "Paris",
       "countryCode": "FR"
     },
     "profiles": [
@@ -317,7 +317,12 @@
         "LLM evaluation",
         "Rust",
         "Real-time systems",
-        "Geospatial software"
+        "Geospatial software",
+        "Front-end development",
+        "Vue.js",
+        "Angular",
+        "WebGPU",
+        "Large language models"
       ]
     }
   ],
