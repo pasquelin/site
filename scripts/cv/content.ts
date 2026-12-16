@@ -65,7 +65,7 @@ const STACKS = {
   innso: ['Vue.js', 'Vuex', 'Vuetify'],
   molotov: ['React', 'JavaScript ES6/ES7', 'HTML5 video', 'DRM', 'Apple TV', 'Smart TV'],
   aids: ['Electron', 'React 19', 'TypeScript', 'three.js', 'PixiJS', 'SQLite'],
-  trillion3d: ['Rust', 'TypeScript', 'WebGPU', 'WebGL2', 'WebAssembly'],
+  trillion3d: ['Rust', 'TypeScript', 'WebGPU', 'WebAssembly'],
   map3d: ['React 19', 'Three.js', 'Google Photorealistic 3D Tiles', 'WebGL'],
   panels: ['React 19', 'TypeScript', 'MIT', 'npm @pasquelin/panels'],
 }
@@ -104,13 +104,13 @@ export const CV: Record<Lang, Cv> = {
       {
         title: 'CTO',
         org: 'RetroRoads',
-        period: "mai 2026 → aujourd'hui",
+        period: "2026 → aujourd'hui",
         summary: "Application grand public dédiée à l'automobile de collection. Produit en bêta privée.",
         bullets: [
           "Architecture des trois briques : API GraphQL, panel d'administration, application mobile",
           'Le schéma GraphQL est la source de vérité ; les clients consomment un miroir généré',
-          'Modèle de visibilité transverse centralisé dans un service unique, contenu traduit en vingt langues',
-          'Mobile Expo avec cartes natives, enregistrement GPS des parcours, CarPlay et Android Auto',
+          'Modèle de visibilité transverse centralisé dans un service unique, interface en sept langues',
+          'Mobile Expo avec cartes natives, enregistrement GPS des parcours, navigation guidée et CarPlay',
         ],
         tags: STACKS.retroroads,
       },
@@ -205,7 +205,7 @@ export const CV: Record<Lang, Cv> = {
         name: 'panels',
         year: '2026',
         summary:
-          "Le châssis d'une application outil, publié en MIT : rails d'icônes, zones redimensionnables, centre libre acceptant documents à onglets ou route applicative. 8 ko gzip, zéro dépendance.",
+          "Le châssis d'une application outil, publié en MIT : rails d'icônes, zones redimensionnables, centre libre acceptant documents à onglets ou route applicative. 9 ko gzip environ, zéro dépendance.",
         tags: STACKS.panels,
       },
     ],
@@ -266,13 +266,13 @@ export const CV: Record<Lang, Cv> = {
       {
         title: 'CTO',
         org: 'RetroRoads',
-        period: 'May 2026 → present',
+        period: '2026 → present',
         summary: 'A consumer app for classic cars. Currently in private beta.',
         bullets: [
           'Architecture of all three parts: GraphQL API, admin panel, mobile app',
           'The GraphQL schema is the source of truth; clients consume a generated mirror',
-          'One cross-cutting visibility model in a single service; content translated into twenty languages',
-          'Expo mobile app with native maps, GPS route recording, CarPlay and Android Auto',
+          'One cross-cutting visibility model in a single service; interface in seven languages',
+          'Expo mobile app with native maps, GPS route recording, turn-by-turn navigation and CarPlay',
         ],
         tags: STACKS.retroroads,
       },
@@ -365,7 +365,7 @@ export const CV: Record<Lang, Cv> = {
         name: 'panels',
         year: '2026',
         summary:
-          'The chassis of a tool application, released under MIT: icon rails, resizable zones, a free centre taking either tabbed documents or an application route. 8 kB gzipped, zero dependencies.',
+          'The chassis of a tool application, released under MIT: icon rails, resizable zones, a free centre taking either tabbed documents or an application route. About 9 kB gzipped, zero dependencies.',
         tags: STACKS.panels,
       },
     ],

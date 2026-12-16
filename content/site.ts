@@ -23,7 +23,8 @@ export const PERSON = {
   country: 'FR',
   email: 'alban.pasquelin@gmail.com',
   phone: '+33 6 28 13 36 23',
-  avatar: 'https://avatars.githubusercontent.com/u/74621260?v=4',
+  /** Portrait illustré (pas une photo), servi par le site. */
+  avatar: '/portrait.jpg',
 } as const
 
 /**

@@ -215,7 +215,7 @@ const EGGS: Record<string, Egg> = {
       },
     ],
     after: (lang) => [
-      { kind: 'ok', text: pick(lang, 'Poids du projet : 8 kB.', 'Project weight: 8 kB.') },
+      { kind: 'ok', text: pick(lang, 'Poids du projet : 9 kB environ.', 'Project weight: about 9 kB.') },
       { kind: 'ai', text: pick(lang, 'C’est déjà le poids de panels. Tout est revenu.', 'That is already what panels weighs. Everything is back.') },
     ],
   },
