@@ -7,8 +7,14 @@ export const AI_TITLE: I18n = {
 
 /** La balise <title> de la page IA : les mots qu'un client tape, nom en suffixe. */
 export const AI_SEO_TITLE: I18n = {
-  fr: 'Freelance IA : agents, MCP, LLM locaux et fine-tuning LoRA',
-  en: 'AI freelance: agents, MCP, local LLMs and LoRA fine-tuning',
+  fr: 'Expert IA : agents, MCP, LLM locaux, LoRA',
+  en: 'AI expert: agents, MCP, local LLMs, LoRA',
+}
+
+/** La description du résultat de recherche de la page IA, 120 à 158 caractères. */
+export const AI_META: I18n = {
+  fr: "Des agents IA qui pilotent de vrais logiciels : serveurs MCP et WebMCP, LLM locaux, évaluation d'agents en VM, fine-tuning LoRA sur Apple Silicon.",
+  en: "AI agents that drive real software: MCP and WebMCP servers, local LLMs, agent evaluation in virtual machines, LoRA fine-tuning on Apple Silicon.",
 }
 
 export const AI_ANSWER: I18n = {

@@ -93,6 +93,10 @@ export interface Experience {
   /** Key of `BRANDS` whose logo leads this mission's line in the career list. */
   readonly brand?: string
 
+  /** Le titre de l'onglet et du résultat de recherche, sans le nom : 42 caractères au plus. */
+  readonly seoTitle?: I18n
+  /** La description du résultat de recherche, 120 à 158 caractères. */
+  readonly meta?: I18n
   readonly role: I18n
   readonly period?: Period
   /** Rendered as the TypeScript signature in dev mode. */
@@ -133,6 +137,8 @@ export interface Project {
   /** Published package name, when there is one. */
   readonly npm?: string
   readonly tagline: I18n
+  /** Le titre de l'onglet et du résultat de recherche, sans le nom : 42 caractères au plus. */
+  readonly seoTitle?: I18n
   /** Rendered as the TypeScript signature in dev mode. */
   readonly fn: string
   readonly answer: I18n

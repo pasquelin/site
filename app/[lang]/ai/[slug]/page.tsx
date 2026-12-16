@@ -34,7 +34,7 @@ export async function generateMetadata({
     lang,
     path: `ai/${slug}`,
     title: topic.seoTitle[lang],
-    description: topic.description[lang],
+    description: topic.meta[lang],
   })
 }
 

@@ -37,6 +37,16 @@ const paths = [
   ...AI_TOPICS.map((t) => `ai/${t.slug}`),
 ]
 
+/** Le texte tel qu'un moteur l'affiche : les entités que React écrit, décodées. */
+const decode = (text: string) =>
+  text
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec: string) => String.fromCodePoint(Number(dec)))
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+
 /** Chaque ressource déclarée dans le HTML doit exister dans le rendu. */
 const localAsset = (url: string) => join(OUT, url.replace(SITE_URL, '').replace(/^\//, ''))
 
@@ -61,12 +71,16 @@ for (const lang of LANGS as readonly Lang[]) {
       assert(html.includes(`href="${alt}"`), `${rel} — hreflang manquant vers ${other}`)
     }
 
-    // Un moteur affiche environ 155 caractères. En deçà de 110, la place est
-    // gaspillée ; au-delà de 300, la phrase est tronquée en plein milieu.
-    const description = /<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? ''
+    // Google coupe un titre vers 60 caractères et une description vers 155 à
+    // 160. Au-delà, le résultat finit sur « … » au milieu des mots qui
+    // comptaient ; en deçà de 120, la place offerte reste vide. Mesurés sur le
+    // texte affiché, donc entités HTML décodées.
+    const title = decode(/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? '')
+    assert(title.length >= 25 && title.length <= 60, `${rel} — titre de ${title.length} caractères, attendu entre 25 et 60 : ${title}`)
+    const description = decode(/<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? '')
     assert(
-      description.length >= 110 && description.length <= 300,
-      `${rel} — description de ${description.length} caractères, attendu entre 110 et 300`,
+      description.length >= 120 && description.length <= 160,
+      `${rel} — description de ${description.length} caractères, attendu entre 120 et 160`,
     )
 
     // Le défaut d'origine : une image déclarée, absente du rendu.
