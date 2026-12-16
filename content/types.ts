@@ -86,6 +86,10 @@ export interface Testimonial {
 export interface Experience {
   readonly slug: string
   readonly company: string
+  /** Ce que fait le produit, en une ligne : l'accroche de sa carte parmi les projets. */
+  readonly pitch?: I18n
+  /** Captures du produit, servies depuis `public/shots/<slug>/`. La première sert de couverture. */
+  readonly shots?: readonly Shot[]
   /** Key of `BRANDS` whose logo leads this mission's line in the career list. */
   readonly brand?: string
 

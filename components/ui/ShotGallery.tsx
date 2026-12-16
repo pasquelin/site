@@ -11,8 +11,9 @@ const INTERVAL = 6000
  *
  * Toutes les images sont dans le HTML, avec leur texte alternatif : un moteur
  * d'images les indexe sans exécuter une ligne de JavaScript. Le défilement ne
- * part que si la galerie est à l'écran, s'arrête sous le pointeur ou au
- * clavier, et ne part pas du tout pour qui a demandé moins de mouvement.
+ * part que si la galerie est à l'écran, s'arrête sous le pointeur, au clavier
+ * ou d'un bouton pause (WCAG 2.2.2), et ne part pas du tout pour qui a demandé
+ * moins de mouvement.
  */
 export function ShotGallery({
   slug,
@@ -27,10 +28,12 @@ export function ShotGallery({
 }) {
   const [index, setIndex] = useState(0)
   const [held, setHeld] = useState(false)
+  const [paused, setPaused] = useState(false)
   const [visible, setVisible] = useState(false)
   const [still, setStill] = useState(true)
   const frame = useRef<HTMLElement>(null)
   const touchX = useRef<number | null>(null)
+  const strip = useRef<HTMLDivElement>(null)
   const count = shots.length
   const go = useCallback((step: number) => setIndex((i) => (i + step + count) % count), [count])
 
@@ -50,37 +53,49 @@ export function ShotGallery({
     return () => observer.disconnect()
   }, [])
 
-  const playing = count > 1 && visible && !held && !still
+  const playing = count > 1 && visible && !held && !paused && !still
   useEffect(() => {
     if (!playing) return
     const timer = setTimeout(() => go(1), INTERVAL)
     return () => clearTimeout(timer)
   }, [playing, index, go])
 
+  // La vignette active reste dans la bande, sans faire défiler la page.
+  useEffect(() => {
+    const row = strip.current
+    const thumb = row?.querySelector<HTMLElement>(`[data-index="${index}"]`)
+    if (!row || !thumb) return
+    const left = thumb.offsetLeft - (row.clientWidth - thumb.offsetWidth) / 2
+    row.scrollTo({ left, behavior: still ? 'auto' : 'smooth' })
+  }, [index, still])
+
   const current = shots[index]
   const src = (file: string, thumb = false) => `/shots/${slug}/${file}${thumb ? '-thumb' : ''}.webp`
-  const prev = lang === 'fr' ? 'Image précédente' : 'Previous image'
-  const next = lang === 'fr' ? 'Image suivante' : 'Next image'
+  const t =
+    lang === 'fr'
+      ? { prev: 'Image précédente', next: 'Image suivante', pause: 'Mettre en pause le défilement', play: 'Relancer le défilement', of: 'sur', role: 'carrousel', slide: 'image' }
+      : { prev: 'Previous image', next: 'Next image', pause: 'Pause the slideshow', play: 'Resume the slideshow', of: 'of', role: 'carousel', slide: 'slide' }
+  const control = 'grid h-7 w-7 place-items-center rounded hover:bg-ink-800 hover:text-amber'
 
   return (
-    <figure
+    <section
       ref={frame}
-      role="region"
-      aria-roledescription={lang === 'fr' ? 'carrousel' : 'carousel'}
+      aria-roledescription={t.role}
       aria-label={label}
-      tabIndex={0}
       onMouseEnter={() => setHeld(true)}
       onMouseLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)}
-      onBlur={() => setHeld(false)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setHeld(false)
+      }}
       onKeyDown={(e) => {
         if (e.key === 'ArrowRight') go(1)
         if (e.key === 'ArrowLeft') go(-1)
       }}
-      className="shot-frame group/shots overflow-hidden rounded-panel border border-line bg-editor outline-none focus-visible:border-amber/60"
+      className="shot-frame overflow-hidden rounded-panel border border-line bg-editor"
     >
       {/* L'onglet d'aperçu : le fichier ouvert, sa position, de quoi passer au suivant. */}
-      <div className="flex items-center gap-3 border-b border-line-soft bg-ink-900 pr-2 font-mono text-[12px]">
+      <div className="flex items-center gap-2 border-b border-line-soft bg-ink-900 pr-1.5 font-mono text-[12px]">
         <span className="flex min-w-0 items-center gap-2 border-t-2 border-amber bg-editor px-3 py-2 text-fg-bright">
           <span aria-hidden className="h-2 w-2 shrink-0 rounded-sm bg-cyan/70" />
           <span className="truncate">
@@ -89,15 +104,26 @@ export function ShotGallery({
           </span>
         </span>
         {count > 1 ? (
-          <span className="ml-auto flex shrink-0 items-center gap-1 text-fg-muted">
-            <span className="tabular-nums" aria-live="polite">
+          <span className="ml-auto flex shrink-0 items-center gap-0.5 text-fg-muted">
+            <span className="mr-1 tabular-nums" aria-hidden>
               {index + 1}/{count}
             </span>
-            <button type="button" onClick={() => go(-1)} aria-label={prev} className="rounded px-1.5 py-0.5 hover:bg-ink-800 hover:text-amber">
-              ‹
+            {still ? null : (
+              <button
+                type="button"
+                onClick={() => setPaused((p) => !p)}
+                aria-label={paused ? t.play : t.pause}
+                aria-pressed={paused}
+                className={control}
+              >
+                <span aria-hidden>{paused ? '▶' : '❚❚'}</span>
+              </button>
+            )}
+            <button type="button" onClick={() => go(-1)} aria-label={t.prev} className={control}>
+              <span aria-hidden>‹</span>
             </button>
-            <button type="button" onClick={() => go(1)} aria-label={next} className="rounded px-1.5 py-0.5 hover:bg-ink-800 hover:text-amber">
-              ›
+            <button type="button" onClick={() => go(1)} aria-label={t.next} className={control}>
+              <span aria-hidden>›</span>
             </button>
           </span>
         ) : null}
@@ -136,10 +162,20 @@ export function ShotGallery({
         <span aria-hidden className="shot-corner bottom-3 right-3 border-b border-r" />
         <span key={`sweep-${index}`} aria-hidden className="shot-sweep pointer-events-none absolute inset-y-0 w-1/3" />
 
-        <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/95 via-ink-950/60 to-transparent px-4 pb-3 pt-10 font-mono text-[12.5px] leading-snug text-comment">
-          <span className="text-comment-mark">{'// '}</span>
+        {/* Annoncée quand on change d'image soi-même, pas à chaque tour du défilement. */}
+        <p
+          aria-live={playing ? 'off' : 'polite'}
+          aria-atomic
+          className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950 via-ink-950/80 to-transparent px-3 pb-2.5 pt-10 font-mono text-[12px] leading-snug text-comment sm:px-4 sm:pb-3 sm:text-[12.5px]"
+        >
+          <span className="sr-only">
+            {t.slide} {index + 1} {t.of} {count} :{' '}
+          </span>
+          <span aria-hidden className="text-comment-mark">
+            {'// '}
+          </span>
           {current.caption[lang]}
-        </figcaption>
+        </p>
 
         {playing ? (
           <span key={`bar-${index}`} aria-hidden className="shot-progress absolute bottom-0 left-0 h-[2px] bg-amber" />
@@ -147,7 +183,11 @@ export function ShotGallery({
       </div>
 
       {count > 1 ? (
-        <div className="flex gap-2 overflow-x-auto border-t border-line-soft bg-ink-900 p-2">
+        // Une seule ligne qui glisse au doigt, calée vignette par vignette.
+        <div
+          ref={strip}
+          className="shot-strip flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain scroll-smooth border-t border-line-soft bg-ink-900 p-2"
+        >
           {shots.map((shot, i) => (
             <button
               key={shot.file}
@@ -155,18 +195,27 @@ export function ShotGallery({
               onClick={() => setIndex(i)}
               aria-label={shot.caption[lang]}
               aria-current={i === index}
-              className={`relative aspect-[16/10] w-20 shrink-0 overflow-hidden rounded border transition-all duration-300 sm:w-24 ${
+              data-index={i}
+              className={`relative aspect-[16/10] w-24 shrink-0 snap-start overflow-hidden rounded border transition-[opacity,border-color,box-shadow] duration-300 sm:w-28 ${
                 i === index
                   ? 'border-amber shadow-[0_0_0_1px_var(--color-amber),0_0_18px_-4px_var(--color-amber)]'
-                  : 'border-line-soft opacity-55 hover:border-line hover:opacity-100'
+                  : 'border-line-soft opacity-60 hover:border-line hover:opacity-100 focus-visible:opacity-100'
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- miniature déjà réduite */}
-              <img src={src(shot.file, true)} alt="" width={640} height={400} decoding="async" className="h-full w-full object-cover" />
+              <img
+                src={src(shot.file, true)}
+                alt=""
+                width={320}
+                height={200}
+                loading={i < 8 ? undefined : 'lazy'}
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
             </button>
           ))}
         </div>
       ) : null}
-    </figure>
+    </section>
   )
 }

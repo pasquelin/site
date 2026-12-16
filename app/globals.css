@@ -35,16 +35,19 @@
     it sits well above the usual dimmed-grey an editor would use.
   */
   --color-comment: #93a79f;
-  --color-comment-mark: #5c7069;
+  /* Plus sombre que le commentaire, mais lisible : 4,6:1 au moins (WCAG AA). */
+  --color-comment-mark: #788c85;
 
   /* Gutter — legible on its own, never louder than the line it numbers. */
-  --color-gutter: #4d5a69;
+  /* Les numéros de ligne restent discrets, mais lisibles : 4,6:1 au moins. */
+  --color-gutter: #7c8998;
   --color-gutter-rule: #232b39;
 
   /* Text */
   --color-fg: #c6cfdb;
   --color-fg-bright: #eef2f7;
-  --color-fg-muted: #6c7a8d;
+  /* 4,7:1 au moins sur tous les fonds, ink-700 compris (WCAG AA). */
+  --color-fg-muted: #8694a7;
   --color-fg-faint: #47536280;
 
   /* Syntax family */
@@ -627,5 +630,21 @@ a[href] {
 @media (prefers-reduced-motion: reduce) {
   .group:hover .card-cover img {
     transform: none;
+  }
+}
+
+/* La bande de vignettes : une ligne qui glisse, fondue aux bords, sans barre de défilement. */
+.shot-strip {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  mask-image: linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent);
+  scroll-padding-inline: 8px;
+}
+.shot-strip::-webkit-scrollbar {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot-strip {
+    scroll-behavior: auto;
   }
 }

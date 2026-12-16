@@ -48,35 +48,39 @@ Skills: TypeScript, React, React Native, Three.js, WebGL, Electron, GraphQL, Nod
 
 https://www.pasquelin.com/en/experience/gosecure/
 
-Alban Pasquelin is co-founder and CTO of GoSecure, a public-safety platform in production since 2017 with companies, local authorities and transport operators, selected by the 2026 Propulse programme of the French Transport Innovation Agency.
+Alban Pasquelin is co-founder and CTO of GoSecure, a connected personal-safety platform in production since 2017: a mobile app, watches, a real-time operator console and a back office, selected by the 2026 Propulse programme of the French Transport Innovation Agency.
 
-GoSecure connects a person in danger to the teams who can reach them. After an accident, an incivility or harassment, a geolocated alert leaves the phone, carrying a photo or a video, and lands on a console where an operator receives it, assesses it and coordinates the response.
+GoSecure connects a person in danger to the teams who can reach them. A geolocated alert leaves the phone or the watch, carrying a photo, a video or a call, and lands on a console where an operator receives it, assesses it and coordinates the response.
 
-I designed the whole architecture, from the mobile app to the real-time backend, and have kept it in production for nine years. The hard part is guaranteeing that every message arrives, every single time, on a poor network, at three in the morning.
+I designed the whole architecture and have kept it in production since 2017. The hard part is guaranteeing that every message arrives, every single time, on a poor network, at three in the morning.
 
-The platform plugs into the systems a client already runs through APIs, and reports into management dashboards. It is deployed with companies, local authorities and transport operators, and was selected in 2026 by the Propulse programme of the French Transport Innovation Agency.
+The suite has six parts: a real-time GraphQL API, the iOS and Android app, Wear OS and watchOS apps (SOS and fall detection), the operator console, a multi-tenant back office, and a self-hosted map tile server.
 
-Results: 2017 in production since · 9 years running without a break · 2026 Propulse programme.
+On the operator side: nearby alerts are correlated into a single event, agents are dispatched by radius, live video and audio reach the person, crisis messages go out by zone (push, SMS, e-mail), and an AI assistant helps assess.
 
-Technologies: React Native, React, Node.js, Temps réel, SaaS.
+The platform plugs into the client’s systems through APIs and reports into dashboards. It was selected in 2026 by the Propulse programme of the French Transport Innovation Agency.
+
+Results: 2017 in production since · 6 apps in the suite · 2026 Propulse programme.
+
+Technologies: React Native, Expo, React 19, GraphQL, Node.js, MySQL, Redis, RabbitMQ, Socket.IO, LiveKit, Kotlin, Swift, Keycloak.
 
 ### RetroRoads · CTO (2026–present)
 
 https://www.pasquelin.com/en/experience/retroroads/
 
-Alban Pasquelin has been CTO of RetroRoads since May 2026, a consumer app for classic cars whose three parts he architected (a GraphQL API, an admin panel and an Expo mobile app), with content translated into twenty languages.
+Alban Pasquelin has been CTO of RetroRoads since May 2026, the social network for car enthusiasts, live on the App Store, whose three parts he architected: a GraphQL API, a back office and an Expo mobile app with turn-by-turn navigation, CarPlay and content in twenty languages.
 
-RetroRoads is a consumer app for classic-car enthusiasts: meet-up calendar, routes, editorial content and community. It is in private beta. Three parts: an API, an admin panel and a mobile app.
+RetroRoads is the social network for car enthusiasts: a digital garage, posts, stories, messaging with audio and video calls, clubs, a meet-up calendar and recorded drives that become shared routes. The app is live on the App Store.
 
 The GraphQL schema is the source of truth. Client apps consume a mirror of types generated from that schema. When the API changes, they find out at compile time, before any user hits an empty screen.
 
-Who can see which content, and when, is decided by a single service instead of being scattered across every query. A privacy rule changes in one place. Content is translated into twenty languages.
+Who can see which content (public, community, friends, private) is decided by a single service instead of being scattered across every query. A privacy rule changes in one place. Content is translated into twenty languages, the interface into seven.
 
-The mobile app carries native maps, GPS route recording, CarPlay and Android Auto, because a road log gets read at the wheel.
+The mobile app carries native maps, background GPS recording of drives, turn-by-turn navigation and CarPlay, because a road log gets read at the wheel. It keeps working offline and resyncs on its own.
 
-Results: 3 systems architected · 20 languages · 1 source of truth.
+Results: 3 systems architected · 20 content languages · iOS live on the App Store.
 
-Technologies: Express 5, Apollo, TypeGraphQL, TypeORM, MySQL, Redis, RabbitMQ, Expo SDK 57.
+Technologies: Expo, React Native, React 19, GraphQL, Apollo, TypeGraphQL, TypeORM, MySQL, Redis, RabbitMQ, Mapbox, CarPlay.
 
 ### Ardian · React front-end developer on an internal tool rebuild (2025–2026)
 
@@ -272,9 +276,27 @@ The work is split in two. A native Rust compiler reads the industry formats (glT
 
 No number is claimed without a measurement. An automated bench compares each version with the previous one, and with the same render done in plain Three.js, from the same viewpoints and under the same budget. A still camera redraws zero pages, and the bench measures it.
 
+Around the renderer, the engine has grown: a physics module wraps Jolt Physics behind a batched C API compiled to WebAssembly (characters, vehicles, active ragdolls, soft bodies, buoyancy), a full game editor runs in the browser, and a native Rust engine is under construction.
+
 Results: 128 triangles per cluster · 6 draw commands per frame, at most · 0 pages redrawn with a still camera.
 
-Technologies: Rust, TypeScript, WebGPU, WebGL2, WebAssembly, Playwright. Repository: https://github.com/pasquelin/Trillion3D.
+Technologies: Rust, TypeScript, WebGPU, WebGL2, WebAssembly, C++, Jolt Physics, Playwright. Repository: https://github.com/pasquelin/Trillion3D.
+
+### Trillion3D Editor · A game editor in the browser, every capability open to AI agents
+
+https://www.pasquelin.com/en/projects/trillion3d-editor/
+
+Trillion3D Editor is a video-game editor that runs in the browser on the Trillion3D WebGPU engine, built by Alban Pasquelin: levels, terrain, materials, lights, sky, physics, scripts, UI and play mode, with about 600 actions going through a single registry, also exposed to AI agents over MCP and WebMCP.
+
+Making a game usually means installing an editor of several gigabytes. Trillion3D Editor fits in a tab: open an address, pick a template (first person, third person, top-down, car), and build your level on the WebGPU engine, all the way to play mode and export.
+
+Every capability is an action declared once in a registry. The menu, the keyboard shortcut, the local MCP server and WebMCP all go through the same door: what a person does with the mouse, an AI agent does with a tool call, with the same validation and the same undo.
+
+The level file is the only source of truth, and one action is one undo step. The inspector forms are generated from the schema the engine publishes, so a property added to the engine shows up in the editor without a line of UI.
+
+Results: ~600 actions in a single registry · 15 interface languages · 981 test files.
+
+Technologies: TypeScript, React, WebGPU, MCP, WebMCP, Zod, Vite, Rust. Repository: https://github.com/pasquelin/Trillion3D-editor.
 
 ### map3D · Real-time 3D mapping for React
 
@@ -583,35 +605,39 @@ Skills: TypeScript, React, React Native, Three.js, WebGL, Electron, GraphQL, Nod
 
 https://www.pasquelin.com/fr/experience/gosecure/
 
-Alban Pasquelin est cofondateur et CTO de GoSecure, une plateforme de sécurité citoyenne en production depuis 2017 chez des entreprises, des collectivités et des opérateurs de transport, lauréate 2026 du programme Propulse de l'Agence Innovation pour les Transports.
+Alban Pasquelin est cofondateur et CTO de GoSecure, plateforme de sécurité personnelle connectée en production depuis 2017 : application mobile, montres, console opérateur temps réel et back-office, lauréate 2026 du programme Propulse de l'Agence Innovation pour les Transports.
 
-GoSecure relie une personne en danger aux équipes capables d'intervenir. En cas d'accident, d'incivilité ou de harcèlement, une alerte géolocalisée part du téléphone, avec photo ou vidéo, et arrive sur une console où un opérateur reçoit, qualifie et coordonne la réponse.
+GoSecure relie une personne en danger aux équipes capables d'intervenir. Une alerte géolocalisée part du téléphone ou de la montre, avec photo, vidéo ou appel, et arrive sur une console où un opérateur la reçoit, la qualifie et coordonne la réponse.
 
-J'en ai conçu l'architecture d'ensemble, du mobile jusqu'au backend temps réel, et je la tiens en production depuis neuf ans. Le plus difficile est de garantir que chaque message arrive, à chaque fois, même sur un mauvais réseau, même à trois heures du matin.
+J'en ai conçu l'architecture d'ensemble et je la tiens en production depuis 2017. Le plus difficile est de garantir que chaque message arrive, à chaque fois, même sur un mauvais réseau, même à trois heures du matin.
 
-La plateforme se branche par API sur les systèmes que le client utilise déjà, et remonte des tableaux de bord de pilotage. Elle est déployée chez des entreprises, des collectivités et des opérateurs de transport, et a été retenue en 2026 par le programme Propulse de l'Agence Innovation pour les Transports.
+La suite compte six briques : une API GraphQL temps réel, l'application iOS et Android, des applications Wear OS et watchOS (SOS et détection de chute), la console opérateur, un back-office multi-tenant, et un serveur de tuiles cartographiques auto-hébergé.
 
-Results: 2017 en production depuis · 9 ans d'exploitation continue · 2026 lauréate Propulse.
+Côté opérateur : corrélation des alertes proches en un seul événement, dispatch des agents par rayon, visio et audio en direct avec la personne, diffusion de crise par zone (notification, SMS, e-mail) et un assistant IA qui aide à qualifier.
 
-Technologies: React Native, React, Node.js, Temps réel, SaaS.
+La plateforme se branche par API sur les systèmes du client et remonte des tableaux de bord. Elle a été retenue en 2026 par le programme Propulse de l'Agence Innovation pour les Transports.
+
+Results: 2017 en production depuis · 6 applications dans la suite · 2026 lauréate Propulse.
+
+Technologies: React Native, Expo, React 19, GraphQL, Node.js, MySQL, Redis, RabbitMQ, Socket.IO, LiveKit, Kotlin, Swift, Keycloak.
 
 ### RetroRoads · CTO (2026–present)
 
 https://www.pasquelin.com/fr/experience/retroroads/
 
-Alban Pasquelin est CTO de RetroRoads depuis mai 2026, une application grand public dédiée à l'automobile de collection dont il a architecturé les trois briques (API GraphQL, panel d'administration et application mobile Expo), avec un contenu traduit en vingt langues.
+Alban Pasquelin est CTO de RetroRoads depuis mai 2026, le réseau social des passionnés d'automobile publié sur l'App Store, dont il a architecturé l'API GraphQL, le back-office et l'application mobile Expo, avec navigation guidée, CarPlay et vingt langues.
 
-RetroRoads est une application grand public pour les passionnés d'automobile de collection : agenda des rassemblements, parcours, contenus éditoriaux et communauté. Elle est en bêta privée. Trois briques : une API, un panel d'administration et une application mobile.
+RetroRoads est le réseau social des passionnés d'automobile : garage numérique, publications, stories, messagerie avec appels audio et vidéo, clubs, agenda des rassemblements et balades enregistrées qui deviennent des parcours partagés. L'application est publiée sur l'App Store.
 
 Le schéma GraphQL est la source de vérité. Les applications clientes consomment un miroir de types généré depuis ce schéma. Quand l'API change, elles le savent dès la compilation, avant qu'un utilisateur ne tombe sur un écran vide.
 
-Un service unique décide de la visibilité de chaque contenu (qui voit quoi, et quand), au lieu de la disperser dans chaque requête. Une règle de confidentialité se change à un seul endroit. Le contenu est traduit en vingt langues.
+Un service unique décide de la visibilité de chaque contenu (public, communauté, amis, privé), au lieu de la disperser dans chaque requête. Une règle de confidentialité se change à un seul endroit. Le contenu est traduit en vingt langues, l'interface en sept.
 
-L'application mobile embarque des cartes natives, l'enregistrement GPS des parcours, CarPlay et Android Auto, parce qu'un carnet de route se consulte au volant.
+L'application mobile embarque des cartes natives, l'enregistrement GPS des balades en arrière-plan, une navigation guidée virage par virage et CarPlay, parce qu'un carnet de route se consulte au volant. Elle reste utilisable hors ligne et se resynchronise d'elle-même.
 
-Results: 3 briques architecturées · 20 langues · 1 source de vérité.
+Results: 3 briques architecturées · 20 langues de contenu · iOS publiée sur l'App Store.
 
-Technologies: Express 5, Apollo, TypeGraphQL, TypeORM, MySQL, Redis, RabbitMQ, Expo SDK 57.
+Technologies: Expo, React Native, React 19, GraphQL, Apollo, TypeGraphQL, TypeORM, MySQL, Redis, RabbitMQ, Mapbox, CarPlay.
 
 ### Ardian · Développeur front-end React sur une refonte applicative (2025–2026)
 
@@ -807,9 +833,27 @@ Le travail est coupé en deux. Un compilateur natif en Rust lit les formats du m
 
 Aucun chiffre n'est affirmé sans mesure. Un banc automatisé compare chaque version à la précédente, et au même rendu fait avec Three.js seul, sur les mêmes points de vue et le même budget. Une caméra immobile ne redessine aucune page, et le banc le mesure.
 
+Autour du rendu, le moteur a grandi : un module physique branche Jolt Physics derrière une API C en lots, compilée en WebAssembly (personnages, véhicules, ragdolls actifs, corps souples, flottabilité), un éditeur de jeu complet tourne dans le navigateur, et un moteur natif en Rust est en construction.
+
 Results: 128 triangles par grappe · 6 commandes de dessin par image, au plus · 0 page redessinée caméra immobile.
 
-Technologies: Rust, TypeScript, WebGPU, WebGL2, WebAssembly, Playwright. Repository: https://github.com/pasquelin/Trillion3D.
+Technologies: Rust, TypeScript, WebGPU, WebGL2, WebAssembly, C++, Jolt Physics, Playwright. Repository: https://github.com/pasquelin/Trillion3D.
+
+### Trillion3D Editor · Un éditeur de jeu dans le navigateur, entièrement pilotable par une IA
+
+https://www.pasquelin.com/fr/projects/trillion3d-editor/
+
+Trillion3D Editor est un éditeur de jeu vidéo qui tourne dans le navigateur sur le moteur WebGPU Trillion3D, construit par Alban Pasquelin : niveaux, terrain, matériaux, lumières, ciel, physique, scripts, interface et mode jeu, avec environ 600 actions passant par un registre unique, exposées aussi par MCP et WebMCP à des agents IA.
+
+Faire un jeu demande d'ordinaire d'installer un éditeur de plusieurs gigaoctets. Trillion3D Editor tient dans un onglet : on ouvre une adresse, on choisit un modèle (première personne, troisième personne, vue de dessus, voiture), et l'on construit son niveau sur le moteur WebGPU, jusqu'au mode jeu et à l'export.
+
+Chaque capacité est une action déclarée une seule fois dans un registre. Le menu, le raccourci clavier, le serveur MCP local et WebMCP passent tous par la même porte : ce qu'un humain fait à la souris, un agent IA le fait par appel d'outil, avec la même validation et la même annulation.
+
+Le fichier de niveau est la seule source de vérité, et une action vaut une étape d'annulation. Les formulaires de l'inspecteur sont générés depuis le schéma que le moteur publie, si bien qu'une propriété ajoutée au moteur apparaît dans l'éditeur sans une ligne d'interface.
+
+Results: ~600 actions dans un registre unique · 15 langues d'interface · 981 fichiers de tests.
+
+Technologies: TypeScript, React, WebGPU, MCP, WebMCP, Zod, Vite, Rust. Repository: https://github.com/pasquelin/Trillion3D-editor.
 
 ### map3D · Cartographie 3D temps réel pour React
 

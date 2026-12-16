@@ -40,7 +40,7 @@ export function Article({
         <header className="mb-8">
         {mode === 'dev' ? (
           <p aria-hidden className="mb-5 font-mono text-[12px] text-fg-muted">
-            <span className="text-fg-faint">~/pasquelin/</span>
+            <span className="text-comment-mark">~/pasquelin/</span>
             {file}
           </p>
         ) : null}

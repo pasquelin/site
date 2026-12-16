@@ -1,6 +1,8 @@
 'use client'
 
 import { useState, type ReactNode } from 'react'
+import { UI } from '@/content/ui'
+import type { Lang } from '@/content/types'
 
 /**
  * The inspector, borrowed from AI Desktop Studio: a stack of collapsible
@@ -100,7 +102,7 @@ export function InspectorDownload({ href, children }: { href: string; children: 
   )
 }
 
-export function InspectorLink({ href, children }: { href: string; children: ReactNode }) {
+export function InspectorLink({ href, lang, children }: { href: string; lang: Lang; children: ReactNode }) {
   return (
     <a
       href={href}
@@ -108,7 +110,10 @@ export function InspectorLink({ href, children }: { href: string; children: Reac
       rel="noopener noreferrer"
       className="flex items-center justify-between gap-3 py-1.5 font-mono text-[13px] text-amber transition-colors hover:text-fg-bright"
     >
-      {children}
+      <span>
+        {children}
+        <span className="sr-only"> {UI.actions.newTab[lang]}</span>
+      </span>
       <svg viewBox="0 0 24 24" aria-hidden className="size-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8">
         <path d="M14 4h6v6M20 4l-9 9" strokeLinecap="round" />
       </svg>

@@ -78,7 +78,9 @@ export function ToolRail({ lang }: { lang: Lang }) {
             className={item(false)}
           >
             <Icon name={SOCIAL_ICONS[social.id]} />
-            <span className="sr-only">{social.label}</span>
+            <span className="sr-only">
+              {social.label} {lang === 'fr' ? '(nouvel onglet)' : '(opens in a new tab)'}
+            </span>
           </a>
         ))}
       </div>

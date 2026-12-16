@@ -52,7 +52,7 @@ export function TitleBar() {
               }`}
             >
               <Icon name={entry.icon} className="size-4" />
-              <span className="hidden md:inline">{entry.label[lang]}</span>
+              <span className="sr-only md:not-sr-only">{entry.label[lang]}</span>
             </Link>
           )
         })}

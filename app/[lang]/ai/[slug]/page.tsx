@@ -69,7 +69,7 @@ export default async function AiTopicPage({
           </InspectorSection>
           <InspectorSection label={UI.headings.links[lang]}>
             {topic.links.map((l) => (
-              <InspectorLink key={l.href} href={l.href}>
+              <InspectorLink lang={lang} key={l.href} href={l.href}>
                 {l.label}
               </InspectorLink>
             ))}

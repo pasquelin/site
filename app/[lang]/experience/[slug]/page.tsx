@@ -11,6 +11,7 @@ import {
   InspectorSection,
   InspectorTags,
 } from '@/components/ui/Inspector'
+import { ShotGallery } from '@/components/ui/ShotGallery'
 import { SourceSection } from '@/components/ui/SourceSection'
 import { BRANDS } from '@/content/brands'
 import { EXPERIENCE, experienceBySlug } from '@/content/experience'
@@ -75,7 +76,7 @@ export default async function ExperiencePage({
 
           {exp.url ? (
             <InspectorSection label={UI.headings.links[lang]}>
-              <InspectorLink href={exp.url}>{exp.company}</InspectorLink>
+              <InspectorLink lang={lang} href={exp.url}>{exp.company}</InspectorLink>
             </InspectorSection>
           ) : null}
         </InspectorPanel>
@@ -83,6 +84,7 @@ export default async function ExperiencePage({
     >
       <div className="space-y-8">
         <Answer>{exp.lead[lang]}</Answer>
+        {exp.shots?.length ? <ShotGallery slug={exp.slug} shots={exp.shots} lang={lang} label={exp.company} /> : null}
         <SourceSection
           signature={exp.fn}
           docTitle={[exp.company, exp.role[lang], period].filter(Boolean).join(' · ')}

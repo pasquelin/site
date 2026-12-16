@@ -37,8 +37,9 @@ export function TabBar({ catalog }: { catalog: readonly CatalogItem[] }) {
   if (open.length === 0) return null
 
   return (
-    <div
-      role="tablist"
+    // Des liens vers des pages, pas des onglets ARIA : aucun panneau ne leur répond.
+    <nav
+      data-tabbar
       data-analytics-area="tabs"
       aria-label={lang === 'fr' ? 'Pages ouvertes' : 'Open pages'}
       className="flex h-tabbar shrink-0 items-stretch overflow-x-auto border-b border-line-soft bg-ink-900 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -55,7 +56,7 @@ export function TabBar({ catalog }: { catalog: readonly CatalogItem[] }) {
             }`}
           >
             {active ? <span aria-hidden className="absolute mt-[-2.2rem] h-px w-0" /> : null}
-            <Link href={item.href} role="tab" aria-selected={active} className="py-2">
+            <Link href={item.href} aria-current={active ? 'page' : undefined} className="py-2">
               {mode === 'dev' ? item.file : item.label}
             </Link>
             <button
@@ -64,7 +65,7 @@ export function TabBar({ catalog }: { catalog: readonly CatalogItem[] }) {
               data-analytics-action="tab_close"
               data-analytics-target={item.path || 'profile'}
               aria-label={`${lang === 'fr' ? 'Fermer' : 'Close'} ${item.label}`}
-              className="flex size-5 items-center justify-center rounded text-fg-muted opacity-0 transition-opacity hover:bg-ink-700 hover:text-fg-bright focus-visible:opacity-100 group-hover:opacity-100"
+              className="flex size-6 items-center justify-center rounded text-fg-muted opacity-0 transition-opacity hover:bg-ink-700 hover:text-fg-bright focus-visible:opacity-100 group-hover:opacity-100"
             >
               <svg viewBox="0 0 16 16" className="size-3" aria-hidden>
                 <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.5" fill="none" />
@@ -73,6 +74,6 @@ export function TabBar({ catalog }: { catalog: readonly CatalogItem[] }) {
           </div>
         )
       })}
-    </div>
+    </nav>
   )
 }

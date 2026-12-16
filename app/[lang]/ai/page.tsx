@@ -43,13 +43,13 @@ export default async function AiPage({ params }: { params: Promise<{ lang: strin
             ))}
           </InspectorSection>
           <InspectorSection label={UI.headings.links[lang]}>
-            <InspectorLink href="https://github.com/pasquelin/AIDesktopStudio">
+            <InspectorLink lang={lang} href="https://github.com/pasquelin/AIDesktopStudio">
               AI Desktop Studio
             </InspectorLink>
-            <InspectorLink href="https://github.com/pasquelin/ai-desktop-studio-finetuning">
+            <InspectorLink lang={lang} href="https://github.com/pasquelin/ai-desktop-studio-finetuning">
               Fine-tuning
             </InspectorLink>
-            <InspectorLink href="https://github.com/pasquelin/Trillion3D-editor">
+            <InspectorLink lang={lang} href="https://github.com/pasquelin/Trillion3D-editor">
               Trillion3D Editor
             </InspectorLink>
           </InspectorSection>

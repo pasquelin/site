@@ -75,7 +75,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
 
           <InspectorSection label={UI.headings.elsewhere[lang]}>
             {SOCIALS.map((social) => (
-              <InspectorLink key={social.id} href={social.url}>
+              <InspectorLink lang={lang} key={social.id} href={social.url}>
                 {social.label}
               </InspectorLink>
             ))}
