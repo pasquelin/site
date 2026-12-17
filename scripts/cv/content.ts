@@ -108,7 +108,7 @@ export const CV: Record<Lang, Cv> = {
         title: 'CTO',
         org: 'RetroRoads',
         period: "2026 → aujourd'hui",
-        summary: "Application grand public dédiée à l'automobile de collection. Produit en bêta privée.",
+        summary: "Application grand public dédiée à l'automobile de collection, publiée sur l'App Store en novembre 2026.",
         bullets: [
           "Architecture des trois briques : API GraphQL, panel d'administration, application mobile",
           'Le schéma GraphQL est la source de vérité ; les clients consomment un miroir généré',
@@ -271,7 +271,7 @@ export const CV: Record<Lang, Cv> = {
         title: 'CTO',
         org: 'RetroRoads',
         period: '2026 → present',
-        summary: 'A consumer app for classic cars. Currently in private beta.',
+        summary: 'A consumer app for classic cars, released on the App Store in November 2026.',
         bullets: [
           'Architecture of all three parts: GraphQL API, admin panel, mobile app',
           'The GraphQL schema is the source of truth; clients consume a generated mirror',
