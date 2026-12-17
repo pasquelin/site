@@ -61,6 +61,11 @@ const splitLead = (line: string): { lead: string; rest: string } => {
 }
 
 const SECTION = 'mt-12 border-t border-line-soft pt-10'
+/* Le hero et le bandeau clients prennent toute la largeur de l'écran : seule
+   la marge grandit avec lui. Le reste garde une colonne fixe (COLUMN), pour
+   que cartes et captures ne grossissent pas sur un grand écran. */
+const PAGE = 'w-full px-5 sm:px-8 lg:px-12 2xl:px-20'
+const COLUMN = 'mx-auto w-full max-w-6xl px-5 sm:px-8'
 
 /** One line of the career list: logo slot, company, role, dates. */
 function CareerRow({
@@ -117,8 +122,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-ink-850"
         />
 
-        <div className="relative mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-          <div className="rise max-w-2xl">
+        <div className={`relative ${PAGE} py-16 sm:py-24 2xl:py-32`}>
+          <div className="rise max-w-2xl xl:max-w-3xl">
             <h1 className="text-balance text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.03em] text-fg-bright sm:text-[3.5rem]">
               {PERSON.name}
               {/* Le métier fait partie du h1 : le titre principal porte la requête, pas seulement le nom. */}
@@ -170,12 +175,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       {/* Every separator spans the content column. None above the client
           band: the scene fades out there on its own. */}
-      <div className="mx-auto w-full max-w-6xl px-5 pb-12 sm:px-8">
-        <section aria-label={UI.headings.trustedBy[lang]} className="pt-4">
-          <h2 className={HEADING}>{UI.headings.trustedBy[lang]}</h2>
-          <ClientMarquee />
-        </section>
+      <section aria-label={UI.headings.trustedBy[lang]} className={`${PAGE} pt-4`}>
+        <h2 className={HEADING}>{UI.headings.trustedBy[lang]}</h2>
+        <ClientMarquee />
+      </section>
 
+      <div className={`${COLUMN} pb-12`}>
         <section className={SECTION}>
           <h2 className={HEADING}>{UI.headings.edge[lang]}</h2>
           {/* Chaque carte occupe trois rangées partagées : titres, textes et
