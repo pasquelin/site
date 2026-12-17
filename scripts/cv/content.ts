@@ -234,7 +234,7 @@ export const CV: Record<Lang, Cv> = {
     education: 'Titre homologué en art graphique et multimédia (Orfiale, 2002). CFAcom.',
     languages: 'Français : langue maternelle. Anglais : capacité professionnelle complète.',
     terms:
-      '**Disponibilité** : immédiate, **en freelance ou en CDI**, à Paris et en Île-de-France (sur site ou hybride) ou à distance. **Tarif freelance** : 750 à 850 € par jour en France, CHF 1 000 à 1 150 en Suisse.',
+      '**Disponibilité** : immédiate, **en freelance ou en CDI**, à Paris et en Île-de-France (sur site ou hybride) ou à distance. **Tarif freelance** : 600 € par jour en France, CHF 1 000 à 1 150 en Suisse.',
   },
   en: {
     title: 'Alban Pasquelin – CV, lead front-end developer (React, TypeScript) and AI engineer',
@@ -392,6 +392,6 @@ export const CV: Record<Lang, Cv> = {
     education: 'Accredited degree in graphic and multimedia arts (Orfiale, 2002). CFAcom.',
     languages: 'French: native. English: full professional proficiency.',
     terms:
-      '**Availability**: immediate, **freelance or as a permanent hire**, in Paris and Île-de-France (on site or hybrid) or remote. **Freelance rate**: €750–850 per day in France, CHF 1,000–1,150 in Switzerland.',
+      '**Availability**: immediate, **freelance or as a permanent hire**, in Paris and Île-de-France (on site or hybrid) or remote. **Freelance rate**: €600 per day in France, CHF 1,000–1,150 in Switzerland.',
   },
 }
