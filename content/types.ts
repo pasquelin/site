@@ -165,6 +165,8 @@ export interface Project {
   readonly stack: readonly string[]
   readonly repo: string
   readonly demo?: string
+  /** Le site officiel du produit, quand c'en est un : le même ouvrage que la fiche (sameAs). */
+  readonly site?: string
   readonly license?: string
   readonly scene?: SceneKey
 }
