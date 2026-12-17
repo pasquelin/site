@@ -51,6 +51,7 @@ export const UI = {
   },
 
   headings: {
+    images: { fr: 'Images', en: 'Images' },
     experience: { fr: 'Parcours', en: 'Experience' },
     projects: { fr: 'Projets personnels', en: 'Personal projects' },
     projectsPage: { fr: 'Projets', en: 'Projects' },
@@ -82,6 +83,10 @@ export const UI = {
   },
 
   contact: {
+    imagesLicense: {
+      fr: "Les captures d'écran et les images de ce site sont © Alban Pasquelin, tous droits réservés. Pour en réutiliser une, écrivez-moi avec le formulaire ci-dessus.",
+      en: 'The screenshots and images on this site are © Alban Pasquelin, all rights reserved. To reuse one, write to me with the form above.',
+    },
     title: { fr: 'Parlons de votre projet', en: "Let's talk about your project" },
     ctaLead: {
       fr: 'Un produit à faire évoluer, une équipe à épauler ?',

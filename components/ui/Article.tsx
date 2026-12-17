@@ -88,9 +88,9 @@ export function Prose({ paragraphs }: { paragraphs: readonly string[] }) {
   )
 }
 
-export function Section({ title, children }: { title?: string; children: ReactNode }) {
+export function Section({ title, id, children }: { title?: string; id?: string; children: ReactNode }) {
   return (
-    <section className="mt-10 border-t border-line-soft pt-8">
+    <section id={id} className="mt-10 scroll-mt-20 border-t border-line-soft pt-8">
       {title ? (
         <h2 className="mb-4 font-mono text-[12px] text-fg-muted">{title}</h2>
       ) : null}
