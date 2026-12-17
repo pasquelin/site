@@ -70,6 +70,9 @@ export default async function ProjectPage({
 
           <InspectorSection label={UI.headings.links[lang]}>
             <InspectorLink lang={lang} href={project.repo}>{UI.actions.viewSource[lang]}</InspectorLink>
+            {project.site ? (
+              <InspectorLink lang={lang} href={project.site} own>{UI.actions.officialSite[lang]}</InspectorLink>
+            ) : null}
             {project.demo ? (
               <InspectorLink lang={lang} href={project.demo}>{UI.actions.liveDemo[lang]}</InspectorLink>
             ) : null}

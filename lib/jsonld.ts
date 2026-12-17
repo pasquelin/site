@@ -169,6 +169,8 @@ export function projectLd(p: Project, lang: Lang) {
     programmingLanguage: p.stack,
     isPartOf: { '@id': websiteId },
     author: { '@id': personId },
+    copyrightHolder: { '@id': personId },
+    ...(p.site ? { sameAs: [p.site] } : {}),
     ...(p.license ? { license: p.license } : {}),
   }
 }

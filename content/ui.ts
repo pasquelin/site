@@ -41,6 +41,7 @@ export const UI = {
     cvPdf: { fr: 'CV en PDF', en: 'CV as PDF' },
     viewSource: { fr: 'Voir le code source', en: 'View source' },
     liveDemo: { fr: 'Démo en ligne', en: 'Live demo' },
+    officialSite: { fr: 'Site officiel', en: 'Official site' },
     openScene: { fr: 'Visualiser', en: 'Visualise' },
     closeScene: { fr: 'Fermer la visualisation', en: 'Close visualisation' },
     openTerminal: { fr: 'Ouvrir le terminal', en: 'Open terminal' },

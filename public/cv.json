@@ -169,7 +169,7 @@
     {
       "name": "AI Desktop Studio",
       "description": "AI Desktop Studio is a generative creation desktop app (macOS, Windows, Linux) built solo by Alban Pasquelin since August 2026: seven workspaces, 45 local models, 15 interface languages and 310 actions an AI agent can drive over MCP.",
-      "url": "https://www.aidesktopstudio.com",
+      "url": "https://www.aidesktopstudio.com/",
       "keywords": [
         "Electron",
         "React 19",
@@ -184,7 +184,7 @@
     {
       "name": "Trillion3D",
       "description": "Trillion3D is a real-time 3D engine for the browser built by Alban Pasquelin since September 2026: virtualized geometry in 128-triangle clusters produced by a Rust compiler, WebGPU rendering in TypeScript, streaming under a fixed memory budget and Jolt physics.",
-      "url": "https://www.trillion3d.com",
+      "url": "https://www.trillion3d.com/",
       "keywords": [
         "Rust",
         "TypeScript",

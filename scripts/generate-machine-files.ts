@@ -253,7 +253,7 @@ function cvJson(): string {
       projects: PROJECTS.map((p) => ({
         name: p.name,
         description: p.answer.en,
-        url: p.demo ?? p.repo,
+        url: p.site ?? p.demo ?? p.repo,
         keywords: p.stack,
       })),
       skills: [{ name: 'Engineering', keywords: KNOWS_ABOUT }],

@@ -102,12 +102,13 @@ export function InspectorDownload({ href, children }: { href: string; children: 
   )
 }
 
-export function InspectorLink({ href, lang, children }: { href: string; lang: Lang; children: ReactNode }) {
+/** `own` : un site de l'auteur, qui voit d'où vient la visite (pas de noreferrer). */
+export function InspectorLink({ href, lang, own, children }: { href: string; lang: Lang; own?: boolean; children: ReactNode }) {
   return (
     <a
       href={href}
       target="_blank"
-      rel="noopener noreferrer"
+      rel={own ? 'noopener' : 'noopener noreferrer'}
       className="flex items-center justify-between gap-3 py-1.5 font-mono text-[13px] text-amber transition-colors hover:text-fg-bright"
     >
       <span>

@@ -51,7 +51,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     stack: ['Electron', 'React 19', 'Three.js', 'PixiJS', 'SQLite', 'TypeScript', 'MCP', 'llama.cpp'],
     repo: 'https://github.com/pasquelin/AIDesktopStudio',
-    demo: 'https://www.aidesktopstudio.com',
+    site: 'https://www.aidesktopstudio.com/',
     license: 'PolyForm Noncommercial 1.0.0',
     scene: 'mcpConstellation',
   },
@@ -127,7 +127,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     stack: ['Rust', 'TypeScript', 'WebGPU', 'WebAssembly', 'C++', 'Jolt Physics', 'Playwright'],
     repo: 'https://github.com/pasquelin/Trillion3D',
-    demo: 'https://www.trillion3d.com',
+    site: 'https://www.trillion3d.com/',
     license: 'PolyForm Noncommercial 1.0.0',
   },
   {
