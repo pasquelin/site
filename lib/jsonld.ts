@@ -10,7 +10,11 @@ import { abs, ogImageUrl } from './seo'
 const personId = `${SITE_URL}/#person`
 const websiteId = `${SITE_URL}/#website`
 
-/** Les captures d'un projet, décrites pour Google Images ; sa carte de partage sinon. */
+/** La section de la page contact qui dit la licence des images : tous droits réservés. */
+export const IMAGES_LICENSE_ANCHOR = 'images'
+
+/** Les captures d'un projet, décrites pour Google Images ; sa carte de partage sinon. La licence
+ *  est la section « Images » de la page contact, et c'est la page contact qui en donne le droit. */
 const shotImages = (slug: string, shots: readonly Shot[] | undefined, lang: Lang, path: string) =>
   shots?.length
     ? shots.map((s) => ({
@@ -23,6 +27,8 @@ const shotImages = (slug: string, shots: readonly Shot[] | undefined, lang: Lang
         creator: { '@id': personId },
         creditText: PERSON.name,
         copyrightNotice: `© ${PERSON.name}`,
+        license: `${abs(lang, 'contact')}#${IMAGES_LICENSE_ANCHOR}`,
+        acquireLicensePage: abs(lang, 'contact'),
       }))
     : ogImageUrl(lang, path)
 

@@ -25,7 +25,7 @@ import {
 import { UI } from '@/content/ui'
 import { isLang } from '@/lib/i18n'
 import { pageMeta } from '@/lib/seo'
-import { breadcrumbLd, contactPageLd } from '@/lib/jsonld'
+import { breadcrumbLd, contactPageLd, IMAGES_LICENSE_ANCHOR } from '@/lib/jsonld'
 
 export async function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }))
@@ -110,6 +110,9 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
             <li key={service}>{service}</li>
           ))}
         </ul>
+      </Section>
+      <Section id={IMAGES_LICENSE_ANCHOR} title={UI.headings.images[lang]}>
+        <p className="measure text-[14px] leading-[1.7] text-fg">{UI.contact.imagesLicense[lang]}</p>
       </Section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageLd(lang, UI.meta.contactTitle[lang], UI.contact.description[lang])) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(lang, [{ name: 'Contact', path: 'contact' }])) }} />
