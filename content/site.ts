@@ -39,7 +39,7 @@ export const SHOW_PHONE = true
 export const SHOW_RATES = true
 
 export const RATES = {
-  fr: { fr: '750 – 850 € / jour', en: '€750 – 850 per day' },
+  fr: { fr: '600 € / jour', en: '€600 per day' },
   ch: { fr: 'CHF 1 000 – 1 150 / jour', en: 'CHF 1,000 – 1,150 per day' },
   remote: { fr: '90 – 110 $ / heure', en: '$90 – 110 per hour' },
 } as const
