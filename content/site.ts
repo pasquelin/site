@@ -11,7 +11,7 @@ import type { Lang, Social } from './types'
 export const SITE_URL = 'https://www.pasquelin.com'
 
 /** Mise en ligne du site : `dateCreated` de la page de profil. */
-export const SITE_LAUNCH = '2026-09-10'
+export const SITE_LAUNCH = '2026-09-10T00:00:00+02:00'
 
 export const LANGS = ['fr', 'en'] as const satisfies readonly Lang[]
 export const DEFAULT_LANG: Lang = 'fr'
