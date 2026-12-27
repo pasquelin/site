@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { AI_TOPICS } from '@/content/ai-topics'
 import { EXPERIENCE } from '@/content/experience'
 import { NAV } from '@/content/nav'
+import { PRIVACY_PATH } from '@/content/privacy'
 import { PROJECTS } from '@/content/projects'
 import { LANGS, SITE_URL } from '@/content/site'
 import type { Lang } from '@/content/types'
@@ -20,6 +21,7 @@ const url = (lang: Lang, path: string) =>
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...NAV.map((n) => n.path),
+    PRIVACY_PATH,
     ...EXPERIENCE.map((e) => `experience/${e.slug}`),
     ...PROJECTS.map((p) => `projects/${p.slug}`),
     ...AI_TOPICS.map((t) => `ai/${t.slug}`),

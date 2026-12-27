@@ -49,7 +49,7 @@ Les dimensions créées ne retraitent pas les anciennes données. Les rapports s
 
 ## Consentement et limites
 
-Le choix est proposé en français et anglais, modifiable avec **Cookies** dans la barre inférieure, conservé 180 jours. Avant accord ou après refus, aucun événement GA4 n’est envoyé. GTM lui-même est chargé pour administrer la balise. Au retrait de l’accord, les cookies GA sont supprimés et la page rechargée pour arrêter les balises déjà actives.
+Le choix est proposé en français et anglais, modifiable avec **Cookies** dans la barre inférieure, conservé 180 jours. Avant accord ou après refus, aucun événement GA4 n’est envoyé. Google Tag Manager n’est pas non plus téléchargé (`loadTagManager` dans `lib/analytics.ts`), et `verify-seo` refuse une page qui le chargerait. Au retrait de l’accord, les cookies GA sont supprimés et la page rechargée pour arrêter les balises déjà actives.
 
 Aucun nom, e-mail, message, entreprise, recherche de palette ou texte libre du terminal n’est envoyé. Seuls les verbes autorisés et identifiants de jeux sont mesurés ; les autres commandes sont classées `other`. Les paramètres et fragments des URL sont retirés, y compris les paramètres de campagne UTM : l’attribution des campagnes via UTM n’est donc pas disponible dans cette configuration.
 

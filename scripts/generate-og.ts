@@ -19,6 +19,7 @@ import { THREE_D } from '../content/three-d.ts'
 import { AI_TOPICS } from '../content/ai-topics.ts'
 import { EXPERIENCE } from '../content/experience.ts'
 import { HEADLINE, HEADLINE_METRICS, SEO_TITLE } from '../content/profile.ts'
+import { PRIVACY, PRIVACY_PATH } from '../content/privacy.ts'
 import { PROJECTS } from '../content/projects.ts'
 import { LANGS, PERSON, SITE_URL } from '../content/site.ts'
 import type { Lang } from '../content/types.ts'
@@ -170,6 +171,7 @@ function cards(lang: Lang): Card[] {
     { lang, path: 'ai', section: section.ai, title: AI_SEO_TITLE[lang] },
     { lang, path: '3d', section: section.threeD, title: THREE_D.seoTitle[lang] },
     { lang, path: 'contact', section: section.contact, title: UI.meta.contactTitle[lang] },
+    { lang, path: PRIVACY_PATH, section: PRIVACY.footerLink[lang], title: PRIVACY.title[lang] },
     ...EXPERIENCE.map((e) => ({
       lang,
       path: `experience/${e.slug}`,
