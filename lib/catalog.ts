@@ -1,6 +1,7 @@
 import { AI_TOPICS } from '@/content/ai-topics'
 import { EXPERIENCE } from '@/content/experience'
 import { NAV } from '@/content/nav'
+import { PRIVACY, PRIVACY_PATH } from '@/content/privacy'
 import { PROJECTS } from '@/content/projects'
 import type { IconName } from '@/content/nav'
 import type { Lang } from '@/content/types'
@@ -38,6 +39,18 @@ export function buildCatalog(lang: Lang): readonly CatalogItem[] {
     group: 'section',
     icon: n.icon,
   }))
+
+  // Hors de NAV : une page à trouver, pas une rubrique du menu.
+  sections.push({
+    id: PRIVACY_PATH,
+    href: `/${lang}/${PRIVACY_PATH}/`,
+    path: PRIVACY_PATH,
+    file: 'privacy.md',
+    label: PRIVACY.footerLink[lang],
+    note: '',
+    group: 'section',
+    icon: 'user',
+  })
 
   const experiences: CatalogItem[] = EXPERIENCE.map((e) => ({
     id: `experience/${e.slug}`,

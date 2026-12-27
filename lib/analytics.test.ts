@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { safeUrl, linkEvent, consentFromCookie, track } from './analytics.ts'
+import { safeUrl, linkEvent, consentFromCookie, track, applyConsent } from './analytics.ts'
 
 test('URLs never expose query values, fragments or credentials', () => {
   assert.equal(safeUrl('https://user:secret@example.com/path?email=a@b.com#private'), 'https://example.com/path')
@@ -58,6 +58,35 @@ test('events are blocked before consent and optional data is reset between event
     doc.cookie = 'site-analytics=denied'
     track('page_view')
     assert.equal(dataLayer.length, 4)
+  } finally {
+    names.forEach((key, i) => {
+      if (original[i]) Object.defineProperty(globalThis, key, original[i]!)
+      else Reflect.deleteProperty(globalThis, key)
+    })
+  }
+})
+
+test('Google Tag Manager is downloaded once, and only after consent', () => {
+  const names = ['window', 'document', 'location'] as const
+  const original = names.map((key) => Object.getOwnPropertyDescriptor(globalThis, key))
+  const head: { id: string; src: string }[] = []
+  const dataLayer: { event?: string }[] = []
+  Object.defineProperty(globalThis, 'window', { configurable: true, value: { dataLayer } })
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: {
+    createElement: () => ({}),
+    getElementById: (id: string) => head.find((script) => script.id === id) ?? null,
+    head: { appendChild: (script: { id: string; src: string }) => head.push(script) },
+  } })
+  Object.defineProperty(globalThis, 'location', { configurable: true, value: { href: 'https://www.pasquelin.com/fr/' } })
+  try {
+    applyConsent('denied')
+    assert.equal(head.length, 0)
+    assert.equal(dataLayer.length, 0)
+    applyConsent('granted')
+    applyConsent('granted')
+    assert.equal(head.length, 1)
+    assert.match(head[0].src, /^https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-/)
+    assert.deepEqual(dataLayer.map((entry) => entry.event), ['gtm.js', 'site_consent_granted', 'site_consent_granted'])
   } finally {
     names.forEach((key, i) => {
       if (original[i]) Object.defineProperty(globalThis, key, original[i]!)

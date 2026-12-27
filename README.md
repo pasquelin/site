@@ -85,6 +85,7 @@ The [analytics guide (French)](docs/analytics.md) documents consent, terminal an
 | `/{fr,en}/projects/` and `/projects/[slug]/` | The 7 projects |
 | `/{fr,en}/ai/` | Working with AI |
 | `/{fr,en}/contact/` | Contact form |
+| `/{fr,en}/privacy/` | Privacy and legal notice |
 
 ## Written for machines
 
