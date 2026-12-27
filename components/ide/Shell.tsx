@@ -121,7 +121,9 @@ function Layout({ catalog, lang, children }: { catalog: readonly CatalogItem[]; 
         <ToolRail lang={lang} />
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           <TabBar catalog={catalog} />
-          <main id="content" className="flex-1 overflow-y-auto bg-ink-850">
+          {/* `relative` : sans lui, un texte `sr-only` se place par rapport à la
+              page, sort de cette zone et fait défiler toute l'interface. */}
+          <main id="content" className="relative flex-1 overflow-y-auto bg-ink-850">
             {children}
           </main>
           {/* `hidden md:flex` ne fait que masquer : la vue resterait montée
