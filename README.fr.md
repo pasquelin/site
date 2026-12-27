@@ -168,7 +168,7 @@ Trois interrupteurs relèvent d'une décision commerciale plutôt que technique 
 - `lib/seo.ts` pointe les cartes Open Graph et Twitter vers `/og.png`, qui **n'est pas** dans
   `public/`. Les aperçus sociaux tombent sur une image absente tant qu'elle n'est pas ajoutée.
 - `content/MISSING.md` liste les faits du CV encore inconnus : l'année du Grand prix Stratégies du
-  digital, les résultats RetroRoads (bêta privée) et une entrée Ardian trop mince.
+  digital, les résultats RetroRoads (sur l'App Store depuis novembre 2026) et une entrée Ardian trop mince.
 - Aucune suite de tests. `verify:crawl` est le seul garde-fou automatique, et il ne couvre que la
   lisibilité par un robot.
 
