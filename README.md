@@ -167,7 +167,7 @@ Three switches are business decisions rather than technical ones:
 - `lib/seo.ts` points Open Graph and Twitter cards at `/og.png`, which is **not** in `public/`.
   Social previews resolve to a missing image until it is added.
 - `content/MISSING.md` lists the CV facts still unknown: the year of the Grand prix Stratégies du
-  digital, RetroRoads results (private beta), and a thin Ardian entry.
+  digital, RetroRoads results (on the App Store since November 2026), and a thin Ardian entry.
 - No test suite. `verify:crawl` is the only automated guard, and it covers crawlability alone.
 
 ## License
