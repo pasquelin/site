@@ -4,6 +4,7 @@ export const CONSENT_EVENT = 'site-consent-change'
 export const SETTINGS_EVENT = 'site-cookie-settings'
 export const CONSENT_MAX_AGE = 60 * 60 * 24 * 180
 export const GA_MEASUREMENT_ID = 'G-SHZLE53XWT'
+export const GTM_CONTAINER_ID = 'GTM-TB35T4HS'
 
 type EventName = 'page_view' | 'navigation_click' | 'language_change' | 'outbound_click' | 'contact_click' | 'file_download' | 'ui_interaction' | 'scroll_depth' | 'form_start' | 'form_submit_attempt' | 'form_error' | 'generate_lead' | 'terminal_command' | 'mode_change' | 'palette_select' | 'easter_egg' | 'tool_toggle'
 type Parameters = { action?: string; target?: string; area?: string; percent_scrolled?: number; page_referrer?: string; display_mode?: 'dev' | 'human' }
@@ -76,10 +77,27 @@ export function track(name: EventName, parameters: Parameters = {}) {
   }
 }
 
+/**
+ * Télécharge Google Tag Manager, une seule fois, et jamais avant l'accord : la
+ * requête suffit à donner à Google l'adresse IP du visiteur.
+ */
+function loadTagManager() {
+  const id = 'google-tag-manager'
+  if (document.getElementById(id)) return
+  window.dataLayer = window.dataLayer ?? []
+  window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' })
+  const script = document.createElement('script')
+  script.id = id
+  script.async = true
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`
+  document.head.appendChild(script)
+}
+
 export function applyConsent(consent: Exclude<Consent, null>) {
   window[`ga-disable-${GA_MEASUREMENT_ID}`] = consent !== 'granted'
   window.gtag?.('consent', 'update', { analytics_storage: consent })
   if (consent === 'granted') {
+    loadTagManager()
     window.dataLayer?.push({ event: 'site_consent_granted', analytics: { page_location: safeUrl(location.href) } })
   }
 }

@@ -85,6 +85,7 @@ Le [guide des statistiques](docs/analytics.md) décrit le suivi Analytics, les �
 | `/{fr,en}/projects/` et `/projects/[slug]/` | Les 7 projets |
 | `/{fr,en}/ai/` | Travailler avec l'IA |
 | `/{fr,en}/contact/` | Formulaire de contact |
+| `/{fr,en}/privacy/` | Confidentialité et mentions légales |
 
 ## Écrit pour les machines
 

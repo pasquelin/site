@@ -1,7 +1,9 @@
 'use client'
 
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { PERSON } from '@/content/site'
+import { PRIVACY, PRIVACY_PATH } from '@/content/privacy'
 import { UI } from '@/content/ui'
 import type { CatalogItem } from '@/lib/catalog'
 import { useIde } from './ide-context'
@@ -28,6 +30,12 @@ export function StatusBar({ catalog }: { catalog: readonly CatalogItem[] }) {
       </span>
 
       <span className="flex-1" />
+      <Link
+        href={`/${lang}/${PRIVACY_PATH}/`}
+        className="inline-flex min-h-6 items-center rounded px-1.5 hover:bg-ink-800 hover:text-fg-bright"
+      >
+        {PRIVACY.footerLink[lang]}
+      </Link>
       <AnalyticsSettings />
 
       <span className="hidden text-green sm:inline">0 errors</span>

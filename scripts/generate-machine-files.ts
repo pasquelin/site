@@ -14,6 +14,7 @@ import { AI_ANSWER, AI_BODY, AI_METRICS, AI_TITLE } from '../content/ai.ts'
 import { AI_TOPICS } from '../content/ai-topics.ts'
 import { THREE_D } from '../content/three-d.ts'
 import { EXPERIENCE } from '../content/experience.ts'
+import { PRIVACY, PRIVACY_PATH, PRIVACY_SECTIONS } from '../content/privacy.ts'
 import { PROJECTS } from '../content/projects.ts'
 import * as PROFILE from '../content/profile.ts'
 import {
@@ -291,6 +292,7 @@ function writeLastmod(): void {
     ai: [AI, AI_TOPICS.map((t) => [t.slug, t.title, t.description])],
     '3d': THREE_D,
     contact: UI.contact,
+    [PRIVACY_PATH]: [PRIVACY, PRIVACY_SECTIONS],
   }
   for (const e of EXPERIENCE) sources[`experience/${e.slug}`] = e
   for (const p of PROJECTS) sources[`projects/${p.slug}`] = p
