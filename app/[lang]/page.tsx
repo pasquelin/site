@@ -269,7 +269,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <div className="grid gap-6 lg:grid-cols-2">
               {TESTIMONIALS.map((t) => (
                 <figure key={t.author} className="m-0 border-l-2 border-amber/40 pl-5">
-                  <blockquote lang={t.original} className="text-[15px] leading-[1.7] text-fg">
+                  <blockquote lang={lang} className="text-[15px] leading-[1.7] text-fg">
                     {keepTogether(t.quote[lang])}
                   </blockquote>
                   <figcaption className="mt-3 text-[13px] text-fg-muted">

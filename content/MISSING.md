@@ -7,8 +7,9 @@ s'affiche pas plutôt que d'être approximé.
 
 - **Grand prix Stratégies du digital** — année manquante. L'entrée s'affiche
   sans date dans la liste des distinctions.
-- **RetroRoads** — le produit est en bêta privée, donc les chiffres de
-  résultat manquent. La page tient sur l'architecture.
+- **RetroRoads** — l'application est publiée sur l'App Store depuis novembre
+  2026, mais les chiffres de résultat manquent. La page tient sur
+  l'architecture.
 - **Ardian** — deux lignes seulement dans le CV. C'est la page la plus mince
   du parcours ; un ou deux résultats chiffrés la mettraient à niveau.
 
