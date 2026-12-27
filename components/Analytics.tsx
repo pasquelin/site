@@ -1,8 +1,10 @@
 'use client'
 
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { Lang } from '@/content/types'
+import { PRIVACY, PRIVACY_PATH } from '@/content/privacy'
 import { applyConsent, CONSENT_EVENT, linkEvent, readConsent, safeUrl, saveConsent, SETTINGS_EVENT, track, type Consent } from '@/lib/analytics'
 
 function subscribe(callback: () => void) {
@@ -101,6 +103,7 @@ export function Analytics({ lang }: { lang: Lang }) {
         ? 'Avec votre accord, Google Analytics utilise des cookies pour mesurer les visites et les interactions avec ce site. Les informations saisies dans le formulaire et le terminal ne sont pas transmises à Google. Votre choix est conservé 6 mois et peut être modifié via « Cookies » en bas de page.'
         : 'With your permission, Google Analytics uses cookies to measure visits and interactions with this site. Information typed in the form and terminal is not sent to Google. Your choice is saved for 6 months and can be changed using “Cookies” at the bottom of the page.'}</p>
       <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-amber underline underline-offset-4">{fr ? 'Utilisation des données par Google' : 'How Google uses data'}<span className="sr-only">{fr ? ' (nouvel onglet)' : ' (opens in a new tab)'}</span></a>
+      <Link href={`/${lang}/${PRIVACY_PATH}/`} className="ml-4 mt-2 inline-block text-amber underline underline-offset-4">{PRIVACY.footerLink[lang]}</Link>
       <div className="mt-4 flex flex-wrap gap-3">
         <button type="button" onClick={() => choose('denied')} className="rounded border border-line px-4 py-2 text-fg-bright hover:bg-ink-800">{fr ? 'Refuser' : 'Decline'}</button>
         <button type="button" onClick={() => choose('granted')} className="rounded border border-line px-4 py-2 text-fg-bright hover:bg-ink-800">{fr ? 'Accepter' : 'Accept'}</button>

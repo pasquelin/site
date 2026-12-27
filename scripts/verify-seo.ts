@@ -12,6 +12,7 @@ import { join } from 'node:path'
 import { AI_TOPICS } from '../content/ai-topics.ts'
 import { EXPERIENCE } from '../content/experience.ts'
 import { NAV } from '../content/nav.ts'
+import { PRIVACY_PATH } from '../content/privacy.ts'
 import { PROJECTS } from '../content/projects.ts'
 import { LANGS, SITE_URL } from '../content/site.ts'
 import type { Lang } from '../content/types.ts'
@@ -32,6 +33,7 @@ const assert = (condition: boolean, message: string) => {
 
 const paths = [
   ...NAV.map((n) => n.path),
+  PRIVACY_PATH,
   ...EXPERIENCE.map((e) => `experience/${e.slug}`),
   ...PROJECTS.map((p) => `projects/${p.slug}`),
   ...AI_TOPICS.map((t) => `ai/${t.slug}`),
@@ -89,6 +91,12 @@ for (const lang of LANGS as readonly Lang[]) {
     if (image) {
       assert(existsSync(localAsset(image)), `${rel} — og:image introuvable dans le rendu : ${image}`)
     }
+
+    // Rien ne part vers Google avant l'accord : la page servie ne doit donc
+    // charger aucune de ses balises, même sans JavaScript.
+    assert(!/(?:src|href)="https:\/\/[^"]*(?:googletagmanager|google-analytics|googleapis|gstatic)\.com/.test(html), `${rel} — ressource Google chargée avant l'accord`)
+    assert(!html.includes('googletagmanager.com/gtm.js'), `${rel} — Google Tag Manager chargé avant l'accord`)
+    assert(html.includes(`href="/${lang}/${PRIVACY_PATH}/"`), `${rel} — lien de confidentialité absent`)
 
     for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
       checks++

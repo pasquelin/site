@@ -1,8 +1,10 @@
 'use client'
 
+import Link from 'next/link'
 import { useRef, useState } from 'react'
 import { readConsent, track } from '@/lib/analytics'
 import { CONTACT_ENDPOINT, PERSON } from '@/content/site'
+import { PRIVACY, PRIVACY_PATH } from '@/content/privacy'
 import { UI } from '@/content/ui'
 import type { Lang } from '@/content/types'
 
@@ -161,6 +163,13 @@ export function ContactForm({ lang }: { lang: Lang }) {
         aria-hidden="true"
         className="absolute left-[-9999px] size-px opacity-0"
       />
+
+      <p className="text-[13px] leading-relaxed text-fg-muted">
+        {PRIVACY.formNotice[lang]}{' '}
+        <Link href={`/${lang}/${PRIVACY_PATH}/`} className="text-amber underline underline-offset-4">
+          {PRIVACY.formLink[lang]}
+        </Link>
+      </p>
 
       <div className="flex flex-wrap items-center gap-4">
         <button
